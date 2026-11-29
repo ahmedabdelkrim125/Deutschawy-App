@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../feat/auth/ui/auth_screen.dart';
+import '../../feat/auth/ui/forget_password_screen.dart';
+import '../../feat/auth/ui/login_screen.dart';
+import '../../feat/auth/ui/otp_screen.dart';
+import '../../feat/auth/ui/register_screen.dart';
 import '../../feat/home/ui/home_screen.dart';
 import '../../feat/onboarding/ui/onboarding_screen.dart';
 import '../../feat/splash/ui/splash_screen.dart';
@@ -14,6 +18,17 @@ class AppRouter {
         return _fade(const OnboardingScreen(), settings, 800);
       case AppRoutes.auth:
         return _slideFade(const AuthScreen(), settings);
+      case AppRoutes.login:
+        return _slideFade(const LoginScreen(), settings);
+      case AppRoutes.register:
+        return _slideFade(const RegisterScreen(), settings);
+      case AppRoutes.forgetPassword:
+        return _slideFade(const ForgetPasswordScreen(), settings);
+      case AppRoutes.otp:
+        return _slideFade(
+          OtpScreen(email: settings.arguments as String? ?? ''),
+          settings,
+        );
       case AppRoutes.home:
         return _slideFade(const HomeScreen(), settings);
       case AppRoutes.splash:

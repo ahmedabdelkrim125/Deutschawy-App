@@ -47,6 +47,49 @@ class AppStrings {
   String get login => _t('login');
   String get createAccount => _t('createAccount');
 
+  String get loginTitle => _t('loginTitle');
+  String get loginSubtitle => _t('loginSubtitle');
+  String get registerTitle => _t('registerTitle');
+  String get registerSubtitle => _t('registerSubtitle');
+  String get fullName => _t('fullName');
+  String get fullNameHint => _t('fullNameHint');
+  String get email => _t('email');
+  String get emailHint => _t('emailHint');
+  String get password => _t('password');
+  String get passwordHint => _t('passwordHint');
+  String get confirmPassword => _t('confirmPassword');
+  String get confirmPasswordHint => _t('confirmPasswordHint');
+  String get forgotPassword => _t('forgotPassword');
+  String get noAccount => _t('noAccount');
+  String get haveAccount => _t('haveAccount');
+  String get forgetTitle => _t('forgetTitle');
+  String get forgetSubtitle => _t('forgetSubtitle');
+  String get sendLink => _t('sendLink');
+  String get checkEmailTitle => _t('checkEmailTitle');
+  String get checkEmailSubtitle => _t('checkEmailSubtitle');
+  String get backToLogin => _t('backToLogin');
+
+  String get fieldRequired => _t('fieldRequired');
+  String get invalidEmail => _t('invalidEmail');
+  String get invalidName => _t('invalidName');
+  String get passwordTooShort => _t('passwordTooShort');
+  String get passwordsMismatch => _t('passwordsMismatch');
+
+  String get passwordStrength => _t('passwordStrength');
+  String get strengthWeak => _t('strengthWeak');
+  String get strengthMedium => _t('strengthMedium');
+  String get strengthStrong => _t('strengthStrong');
+
+  String get otpTitle => _t('otpTitle');
+  String get otpSubtitle => _t('otpSubtitle');
+  String get verify => _t('verify');
+  String get didntGetCode => _t('didntGetCode');
+  String get resend => _t('resend');
+  String get resendIn => _t('resendIn');
+  String get accountCreatedTitle => _t('accountCreatedTitle');
+  String get accountCreatedSubtitle => _t('accountCreatedSubtitle');
+  String get startLearning => _t('startLearning');
+
   String get homeTitle => _t('homeTitle');
   String get homeWelcome => _t('homeWelcome');
 
@@ -72,6 +115,47 @@ class AppStrings {
           'سجّل دخولك أو اعمل حساب جديد وكمّل رحلتك في تعلم الألماني.',
       'login': 'تسجيل الدخول',
       'createAccount': 'إنشاء حساب',
+      'loginTitle': 'نورتنا من تاني',
+      'loginSubtitle':
+          'كمّل رحلتك في تعلم الألماني من نفس المكان اللي وقفت عنده.',
+      'registerTitle': 'ابدأ رحلتك معانا',
+      'registerSubtitle':
+          'حساب واحد وكل كورساتك وكلماتك وإنجازاتك في مكان واحد.',
+      'fullName': 'الاسم بالكامل',
+      'fullNameHint': 'اكتب اسمك',
+      'email': 'البريد الإلكتروني',
+      'emailHint': 'name@example.com',
+      'password': 'كلمة السر',
+      'passwordHint': 'اكتب كلمة السر',
+      'confirmPassword': 'تأكيد كلمة السر',
+      'confirmPasswordHint': 'اكتب كلمة السر تاني',
+      'forgotPassword': 'نسيت كلمة السر؟',
+      'noAccount': 'معندكش حساب؟',
+      'haveAccount': 'عندك حساب بالفعل؟',
+      'forgetTitle': 'استرجع حسابك',
+      'forgetSubtitle': 'اكتب بريدك وهنبعتلك لينك تختار منه كلمة سر جديدة.',
+      'sendLink': 'ابعتلي اللينك',
+      'checkEmailTitle': 'شوف إيميلك',
+      'checkEmailSubtitle': 'بعتنا لينك استرجاع كلمة السر على',
+      'backToLogin': 'الرجوع لتسجيل الدخول',
+      'fieldRequired': 'الحقل ده مطلوب',
+      'invalidEmail': 'البريد الإلكتروني مش صحيح',
+      'invalidName': 'اكتب اسمك بشكل صحيح',
+      'passwordTooShort': 'كلمة السر لازم تكون 8 حروف على الأقل',
+      'passwordsMismatch': 'كلمتين السر مش متطابقين',
+      'passwordStrength': 'قوة كلمة السر',
+      'strengthWeak': 'ضعيفة',
+      'strengthMedium': 'متوسطة',
+      'strengthStrong': 'قوية',
+      'otpTitle': 'أكد حسابك',
+      'otpSubtitle': 'دخلنا كود من 6 أرقام على',
+      'verify': 'تأكيد',
+      'didntGetCode': 'ماوصلكش الكود؟',
+      'resend': 'ابعت تاني',
+      'resendIn': 'ابعت تاني بعد',
+      'accountCreatedTitle': 'تم إنشاء حسابك بنجاح',
+      'accountCreatedSubtitle': 'أهلا بيك في دويتشاوي، يلا نبدأ نتعلم ألماني.',
+      'startLearning': 'يلا نتعلم',
       'homeTitle': 'الرئيسية',
       'homeWelcome': 'أهلا بيك في دويتشاوي، هنجهز كورساتك هنا قريب.',
     },
@@ -96,6 +180,48 @@ class AppStrings {
           'Log in or create an account to continue your German journey.',
       'login': 'Log in',
       'createAccount': 'Create account',
+      'loginTitle': 'Welcome back',
+      'loginSubtitle': 'Pick up your German journey right where you left off.',
+      'registerTitle': 'Start your journey',
+      'registerSubtitle':
+          'One account for your courses, words and achievements.',
+      'fullName': 'Full name',
+      'fullNameHint': 'Enter your name',
+      'email': 'Email',
+      'emailHint': 'name@example.com',
+      'password': 'Password',
+      'passwordHint': 'Enter your password',
+      'confirmPassword': 'Confirm password',
+      'confirmPasswordHint': 'Re-enter your password',
+      'forgotPassword': 'Forgot password?',
+      'noAccount': "Don't have an account?",
+      'haveAccount': 'Already have an account?',
+      'forgetTitle': 'Reset your password',
+      'forgetSubtitle':
+          "Enter your email and we'll send you a link to choose a new password.",
+      'sendLink': 'Send link',
+      'checkEmailTitle': 'Check your email',
+      'checkEmailSubtitle': 'We sent a password reset link to',
+      'backToLogin': 'Back to log in',
+      'fieldRequired': 'This field is required',
+      'invalidEmail': 'Enter a valid email address',
+      'invalidName': 'Enter your full name',
+      'passwordTooShort': 'Password must be at least 8 characters',
+      'passwordsMismatch': 'Passwords do not match',
+      'passwordStrength': 'Password strength',
+      'strengthWeak': 'Weak',
+      'strengthMedium': 'Medium',
+      'strengthStrong': 'Strong',
+      'otpTitle': 'Verify your account',
+      'otpSubtitle': 'We sent a 6-digit code to',
+      'verify': 'Verify',
+      'didntGetCode': "Didn't get the code?",
+      'resend': 'Resend',
+      'resendIn': 'Resend in',
+      'accountCreatedTitle': 'Account created successfully',
+      'accountCreatedSubtitle':
+          "Welcome to Deutschawy. Let's start learning German.",
+      'startLearning': 'Start learning',
       'homeTitle': 'Home',
       'homeWelcome':
           'Welcome to Deutschawy. Your courses will be set up here soon.',
@@ -121,6 +247,49 @@ class AppStrings {
           'Melde dich an oder erstelle ein Konto, um deine Deutsch-Reise fortzusetzen.',
       'login': 'Anmelden',
       'createAccount': 'Konto erstellen',
+      'loginTitle': 'Willkommen zurück',
+      'loginSubtitle':
+          'Setze deine Deutsch-Reise genau dort fort, wo du aufgehört hast.',
+      'registerTitle': 'Starte deine Reise',
+      'registerSubtitle': 'Ein Konto für deine Kurse, Wörter und Erfolge.',
+      'fullName': 'Vollständiger Name',
+      'fullNameHint': 'Gib deinen Namen ein',
+      'email': 'E-Mail',
+      'emailHint': 'name@example.com',
+      'password': 'Passwort',
+      'passwordHint': 'Gib dein Passwort ein',
+      'confirmPassword': 'Passwort bestätigen',
+      'confirmPasswordHint': 'Passwort erneut eingeben',
+      'forgotPassword': 'Passwort vergessen?',
+      'noAccount': 'Noch kein Konto?',
+      'haveAccount': 'Schon ein Konto?',
+      'forgetTitle': 'Passwort zurücksetzen',
+      'forgetSubtitle':
+          'Gib deine E-Mail ein und wir senden dir einen Link, um ein neues Passwort zu wählen.',
+      'sendLink': 'Link senden',
+      'checkEmailTitle': 'Prüfe dein Postfach',
+      'checkEmailSubtitle':
+          'Wir haben einen Link zum Zurücksetzen des Passworts gesendet an',
+      'backToLogin': 'Zurück zur Anmeldung',
+      'fieldRequired': 'Dieses Feld ist erforderlich',
+      'invalidEmail': 'Gib eine gültige E-Mail-Adresse ein',
+      'invalidName': 'Gib deinen vollständigen Namen ein',
+      'passwordTooShort': 'Das Passwort muss mindestens 8 Zeichen haben',
+      'passwordsMismatch': 'Die Passwörter stimmen nicht überein',
+      'passwordStrength': 'Passwortstärke',
+      'strengthWeak': 'Schwach',
+      'strengthMedium': 'Mittel',
+      'strengthStrong': 'Stark',
+      'otpTitle': 'Konto bestätigen',
+      'otpSubtitle': 'Wir haben einen 6-stelligen Code gesendet an',
+      'verify': 'Bestätigen',
+      'didntGetCode': 'Keinen Code erhalten?',
+      'resend': 'Erneut senden',
+      'resendIn': 'Erneut senden in',
+      'accountCreatedTitle': 'Konto erfolgreich erstellt',
+      'accountCreatedSubtitle':
+          'Willkommen bei Deutschawy. Lass uns Deutsch lernen.',
+      'startLearning': 'Jetzt lernen',
       'homeTitle': 'Start',
       'homeWelcome':
           'Willkommen bei Deutschawy. Hier richten wir bald deine Kurse ein.',

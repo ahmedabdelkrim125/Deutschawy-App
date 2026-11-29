@@ -1,33 +1,34 @@
-// import 'package:flutter/material.dart';
-// import 'package:arab_ora_app/core/utils/responsive_extension.dart';
+import 'package:flutter/material.dart';
 
-// class FadeSlideIn extends StatelessWidget {
-//   static const int _baseMs = 500;
-//   static const int _stepMs = 70;
+import '../utils/responsive_extension.dart';
 
-//   final int index;
-//   final Widget child;
+class FadeSlideIn extends StatelessWidget {
+  static const int _baseMs = 600;
+  static const int _stepMs = 80;
 
-//   const FadeSlideIn({super.key, required this.child, this.index = 0});
+  final int index;
+  final Widget child;
 
-//   @override
-//   Widget build(BuildContext context) {
-//     final totalMs = _baseMs + index * _stepMs;
+  const FadeSlideIn({super.key, required this.child, this.index = 0});
 
-//     return TweenAnimationBuilder<double>(
-//       tween: Tween<double>(begin: 0, end: 1),
-//       duration: Duration(milliseconds: totalMs),
-//       curve: Interval(index * _stepMs / totalMs, 1, curve: Curves.easeOutCubic),
-//       builder: (context, t, child) {
-//         return Opacity(
-//           opacity: t,
-//           child: Transform.translate(
-//             offset: Offset(0, (1 - t) * 24.h),
-//             child: child,
-//           ),
-//         );
-//       },
-//       child: child,
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    final totalMs = _baseMs + index * _stepMs;
+
+    return TweenAnimationBuilder<double>(
+      tween: Tween<double>(begin: 0, end: 1),
+      duration: Duration(milliseconds: totalMs),
+      curve: Interval(index * _stepMs / totalMs, 1, curve: Curves.easeOutCubic),
+      builder: (context, t, child) {
+        return Opacity(
+          opacity: t,
+          child: Transform.translate(
+            offset: Offset(0, (1 - t) * 24.h),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+  }
+}
