@@ -15,10 +15,12 @@ class HomeScreen extends StatelessWidget {
     final strings = context.strings;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
+        bottom: false,
         child: AdaptiveContentWrapper(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+            padding: EdgeInsets.fromLTRB(24.w, 12.h, 24.w, 110.h),
             child: Column(
               children: [
                 Row(

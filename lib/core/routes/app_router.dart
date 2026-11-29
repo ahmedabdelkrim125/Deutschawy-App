@@ -4,7 +4,7 @@ import '../../feat/auth/ui/forget_password_screen.dart';
 import '../../feat/auth/ui/login_screen.dart';
 import '../../feat/auth/ui/otp_screen.dart';
 import '../../feat/auth/ui/register_screen.dart';
-import '../../feat/home/ui/home_screen.dart';
+import '../../feat/main/ui/main_screen.dart';
 import '../../feat/onboarding/ui/onboarding_screen.dart';
 import '../../feat/splash/ui/splash_screen.dart';
 import 'app_routes.dart';
@@ -30,7 +30,7 @@ class AppRouter {
           settings,
         );
       case AppRoutes.home:
-        return _slideFade(const HomeScreen(), settings);
+        return _slideFade(const MainScreen(), settings);
       case AppRoutes.splash:
       default:
         return _fade(const SplashScreen(), settings, 400);
