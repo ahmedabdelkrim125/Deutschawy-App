@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/language_button.dart';
 import '../../../core/widgets/theme_toggle_button.dart';
@@ -29,7 +30,12 @@ class AuthScreen extends StatelessWidget {
                 const Spacer(),
                 const AuthHeader(),
                 const Spacer(),
-                const AuthActions(),
+                AuthActions(
+                  onLogin: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.login),
+                  onCreateAccount: () =>
+                      Navigator.of(context).pushNamed(AppRoutes.register),
+                ),
                 SizedBox(height: 8.h),
               ],
             ),
