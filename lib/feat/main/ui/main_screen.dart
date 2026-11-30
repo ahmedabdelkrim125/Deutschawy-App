@@ -9,7 +9,6 @@ import '../../home/ui/home_screen.dart';
 import '../../opportunities/ui/opportunities_screen.dart';
 import '../data/main_tabs.dart';
 import '../data/models/main_tab_model.dart';
-import 'widgets/main_ambient_background.dart';
 import 'widgets/main_tab_placeholder.dart';
 
 class MainScreen extends StatefulWidget {
@@ -50,7 +49,7 @@ class _MainScreenState extends State<MainScreen> {
     return Material(
       type: MaterialType.transparency,
       child: GlassScaffold(
-        background: const MainAmbientBackground(),
+        background: ColoredBox(color: palette.background),
         backgroundColor: palette.background,
         statusBarStyle: GlassStatusBarStyle.auto,
         body: Stack(

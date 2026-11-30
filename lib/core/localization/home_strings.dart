@@ -1,0 +1,382 @@
+import 'app_strings.dart';
+
+extension HomeStrings on AppStrings {
+  String _h(String key) => _homeValues[code]?[key] ?? _homeValues['en']![key]!;
+
+  /// Digits follow the language: Arabic-Indic for `ar`, Latin otherwise.
+  String n(Object value) {
+    final text = value.toString();
+    if (code != 'ar') return text;
+    const latin = '0123456789.';
+    const arabic = '٠١٢٣٤٥٦٧٨٩٫';
+    return text.split('').map((c) {
+      final i = latin.indexOf(c);
+      return i == -1 ? c : arabic[i];
+    }).join();
+  }
+
+  String hours(double value) {
+    final text = value == value.roundToDouble()
+        ? value.toInt().toString()
+        : value.toStringAsFixed(1);
+    return n(text);
+  }
+
+  String pct(int value) => code == 'ar' ? '${n(value)}٪' : '$value%';
+
+  String get defaultName => _h('defaultName');
+  String get greetSub => _h('greetSub');
+  String greeting(String name) => _h('greeting').replaceAll('{name}', name);
+  String get nameDialogTitle => _h('nameDialogTitle');
+  String get nameHint => _h('nameHint');
+
+  String get statStreak => _h('statStreak');
+  String get statWeekHours => _h('statWeekHours');
+  String get statBadges => _h('statBadges');
+
+  String get continueFrom => _h('continueFrom');
+  String get continueLecture => _h('continueLecture');
+  String get noCourseTitle => _h('noCourseTitle');
+  String get noCourseSub => _h('noCourseSub');
+  String get allCoursesDone => _h('allCoursesDone');
+  String nextLecture(int number, int minutes) => _h(
+    'nextLecture',
+  ).replaceAll('{n}', n(number)).replaceAll('{m}', n(minutes));
+  String progressLine(int percent, double hoursLeft) => _h(
+    'progressLine',
+  ).replaceAll('{p}', n(percent)).replaceAll('{h}', hours(hoursLeft));
+
+  String get planTitle => _h('planTitle');
+  String planCount(int done, int total) =>
+      _h('planCount').replaceAll('{d}', n(done)).replaceAll('{t}', n(total));
+  String taskReview(int count) => _h('taskReview').replaceAll('{c}', n(count));
+  String taskLecture(int minutes) =>
+      _h('taskLecture').replaceAll('{m}', n(minutes));
+  String get taskQuiz => _h('taskQuiz');
+  String get planAllDone => _h('planAllDone');
+  String get taskDoneHint => _h('taskDoneHint');
+
+  String get myCourses => _h('myCourses');
+  String get addCourse => _h('addCourse');
+  String get noCourses => _h('noCourses');
+  String courseLine(int done, int total, double hoursLeft) => _h('courseLine')
+      .replaceAll('{d}', n(done))
+      .replaceAll('{t}', n(total))
+      .replaceAll('{h}', hours(hoursLeft));
+
+  String get addCourseTitle => _h('addCourseTitle');
+  String get courseName => _h('courseName');
+  String get courseNameHint => _h('courseNameHint');
+  String get kindCourse => _h('kindCourse');
+  String get kindYoutube => _h('kindYoutube');
+  String get lecturesCount => _h('lecturesCount');
+  String get totalHours => _h('totalHours');
+  String get save => _h('save');
+  String get invalidNumber => _h('invalidNumber');
+  String get courseAdded => _h('courseAdded');
+
+  String get markLecture => _h('markLecture');
+  String get undoLecture => _h('undoLecture');
+  String get deleteCourse => _h('deleteCourse');
+  String get deleteConfirm => _h('deleteConfirm');
+  String get cancel => _h('cancel');
+  String get delete => _h('delete');
+  String get courseFinished => _h('courseFinished');
+
+  String lectureTitle(int number) =>
+      _h('lectureTitle').replaceAll('{n}', n(number));
+  String get studyMinutes => _h('studyMinutes');
+  String minutesUnit(int minutes) =>
+      _h('minutesUnit').replaceAll('{m}', n(minutes));
+  String get finishLecture => _h('finishLecture');
+  String get lectureSaved => _h('lectureSaved');
+
+  String wordsToReview(int count) =>
+      _h('wordsToReview').replaceAll('{c}', n(count));
+  String get stillLearning => _h('stillLearning');
+  String get iKnowIt => _h('iKnowIt');
+  String get listen => _h('listen');
+  String get ttsFailed => _h('ttsFailed');
+  String get allWordsKnown => _h('allWordsKnown');
+  String get startOver => _h('startOver');
+
+  String get thisWeek => _h('thisWeek');
+  String weekHours(double value) =>
+      _h('weekHours').replaceAll('{h}', hours(value));
+  String get noStudy => _h('noStudy');
+  String dayMinutes(int minutes) =>
+      _h('dayMinutes').replaceAll('{m}', n(minutes));
+  List<String> get dayLetters => _h('dayLetters').split(',');
+
+  String get lastBadge => _h('lastBadge');
+  String get allBadges => _h('allBadges');
+  String get noBadgesTitle => _h('noBadgesTitle');
+  String get noBadgesHint => _h('noBadgesHint');
+  String get badgeLocked => _h('badgeLocked');
+  String badgeTitle(String id) => _h('badge_$id');
+  String badgeDesc(String id) => _h('badgeDesc_$id');
+  String badgeUnlocked(String id) =>
+      _h('badgeUnlocked').replaceAll('{b}', badgeTitle(id));
+
+  String get quizTitle => _h('quizTitle');
+  String get quizQuestion => _h('quizQuestion');
+  String get quizNext => _h('quizNext');
+  String get quizFinish => _h('quizFinish');
+  String get quizClose => _h('quizClose');
+  String quizProgress(int i, int total) =>
+      _h('quizProgress').replaceAll('{i}', n(i)).replaceAll('{t}', n(total));
+  String quizResult(int score, int total) =>
+      _h('quizResult').replaceAll('{s}', n(score)).replaceAll('{t}', n(total));
+}
+
+const Map<String, Map<String, String>> _homeValues = {
+  'ar': {
+    'defaultName': 'صاحبي',
+    'greetSub': 'يلا نكمّل ألماني النهارده',
+    'greeting': 'أهلاً بيك يا {name}',
+    'nameDialogTitle': 'اسمك إيه؟',
+    'nameHint': 'اكتب اسمك',
+    'statStreak': 'يوم متواصل',
+    'statWeekHours': 'ساعة الأسبوع ده',
+    'statBadges': 'ألقاب',
+    'continueFrom': 'كمّل من حيث وقفت',
+    'continueLecture': 'كمّل المحاضرة',
+    'noCourseTitle': 'ابدأ أول كورس ليك',
+    'noCourseSub': 'ضيف كورس عشان تتابع تقدمك وتسجل محاضراتك.',
+    'allCoursesDone': 'خلصت كل كورساتك، عاش!',
+    'nextLecture': 'الجاية: محاضرة {n} · {m} دقيقة',
+    'progressLine': '{p}٪ · باقي {h} ساعة',
+    'planTitle': 'خطة النهارده',
+    'planCount': '{d} من {t}',
+    'taskReview': 'راجع {c} كلمات',
+    'taskLecture': 'خلّص محاضرة ({m} دقيقة)',
+    'taskQuiz': 'اختبار سريع ٥ أسئلة',
+    'planAllDone': 'خلصت خطة النهارده، كمّل بنفس الحماس!',
+    'taskDoneHint': 'المهمة دي خلصت النهارده',
+    'myCourses': 'كورساتي',
+    'addCourse': 'إضافة كورس',
+    'noCourses': 'لسه مفيش كورسات. دوس على "إضافة كورس".',
+    'courseLine': '{d} من {t} محاضرة · {h} ساعة باقية',
+    'addCourseTitle': 'إضافة كورس',
+    'courseName': 'اسم الكورس',
+    'courseNameHint': 'مثال: كورس ألماني A1',
+    'kindCourse': 'كورس',
+    'kindYoutube': 'قناة يوتيوب',
+    'lecturesCount': 'عدد المحاضرات',
+    'totalHours': 'إجمالي الساعات',
+    'save': 'حفظ',
+    'invalidNumber': 'اكتب رقم صحيح أكبر من صفر',
+    'courseAdded': 'اتضاف الكورس',
+    'markLecture': 'خلصت محاضرة',
+    'undoLecture': 'رجّع محاضرة',
+    'deleteCourse': 'حذف الكورس',
+    'deleteConfirm': 'متأكد إنك عايز تحذف الكورس ده؟',
+    'cancel': 'إلغاء',
+    'delete': 'حذف',
+    'courseFinished': 'الكورس ده خلص',
+    'lectureTitle': 'محاضرة {n}',
+    'studyMinutes': 'قعدت قد إيه؟',
+    'minutesUnit': '{m} دقيقة',
+    'finishLecture': 'خلصت المحاضرة',
+    'lectureSaved': 'اتسجلت المحاضرة',
+    'wordsToReview': 'كلمات للمراجعة · {c} كلمة',
+    'stillLearning': 'لسه بتعلمها',
+    'iKnowIt': 'عارفها',
+    'listen': 'اسمع النطق',
+    'ttsFailed': 'النطق مش شغال على جهازك',
+    'allWordsKnown': 'عرفت كل الكلمات، برافو!',
+    'startOver': 'ابدأ من الأول',
+    'thisWeek': 'الأسبوع ده',
+    'weekHours': '{h} ساعة',
+    'noStudy': 'مفيش مذاكرة',
+    'dayMinutes': '{m} دقيقة',
+    'dayLetters': 'س,ح,ن,ث,ر,خ,ج',
+    'lastBadge': 'آخر لقب حصلت عليه',
+    'allBadges': 'كل الألقاب',
+    'noBadgesTitle': 'لسه معندكش ألقاب',
+    'noBadgesHint': 'ضيف كورس وذاكر محاضرة وهتفتح أول لقب.',
+    'badgeLocked': 'مقفول',
+    'badge_starter': 'البداية',
+    'badge_flame': 'الشعلة',
+    'badge_falcon': 'الصقر',
+    'badge_scholar': 'العالِم',
+    'badgeDesc_starter': 'ضفت أول كورس ليك',
+    'badgeDesc_flame': 'ذاكرت ٣ أيام ورا بعض',
+    'badgeDesc_falcon': 'خلّصت ٥ محاضرات في أسبوع',
+    'badgeDesc_scholar': 'عرفت ١٠ كلمات',
+    'badgeUnlocked': 'لقب جديد: {b}',
+    'quizTitle': 'اختبار سريع',
+    'quizQuestion': 'إيه معنى الكلمة دي؟',
+    'quizNext': 'التالي',
+    'quizFinish': 'إنهاء',
+    'quizClose': 'تمام',
+    'quizProgress': '{i} / {t}',
+    'quizResult': 'جبت {s} من {t}',
+  },
+  'en': {
+    'defaultName': 'friend',
+    'greetSub': "Let's keep learning German today",
+    'greeting': 'Welcome back, {name}',
+    'nameDialogTitle': "What's your name?",
+    'nameHint': 'Type your name',
+    'statStreak': 'day streak',
+    'statWeekHours': 'hours this week',
+    'statBadges': 'badges',
+    'continueFrom': 'Continue where you stopped',
+    'continueLecture': 'Continue lecture',
+    'noCourseTitle': 'Start your first course',
+    'noCourseSub': 'Add a course to track progress and log lectures.',
+    'allCoursesDone': 'You finished all your courses!',
+    'nextLecture': 'Next: lecture {n} · {m} min',
+    'progressLine': '{p}% · {h} h left',
+    'planTitle': "Today's plan",
+    'planCount': '{d} of {t}',
+    'taskReview': 'Review {c} words',
+    'taskLecture': 'Finish a lecture ({m} min)',
+    'taskQuiz': 'Quick quiz, 5 questions',
+    'planAllDone': "Today's plan is done. Keep it up!",
+    'taskDoneHint': 'This task is already done today',
+    'myCourses': 'My courses',
+    'addCourse': 'Add course',
+    'noCourses': 'No courses yet. Tap "Add course".',
+    'courseLine': '{d} of {t} lectures · {h} h left',
+    'addCourseTitle': 'Add a course',
+    'courseName': 'Course name',
+    'courseNameHint': 'e.g. German A1 course',
+    'kindCourse': 'Course',
+    'kindYoutube': 'YouTube channel',
+    'lecturesCount': 'Number of lectures',
+    'totalHours': 'Total hours',
+    'save': 'Save',
+    'invalidNumber': 'Enter a number greater than zero',
+    'courseAdded': 'Course added',
+    'markLecture': 'Finished a lecture',
+    'undoLecture': 'Undo a lecture',
+    'deleteCourse': 'Delete course',
+    'deleteConfirm': 'Delete this course?',
+    'cancel': 'Cancel',
+    'delete': 'Delete',
+    'courseFinished': 'This course is finished',
+    'lectureTitle': 'Lecture {n}',
+    'studyMinutes': 'How long did you study?',
+    'minutesUnit': '{m} min',
+    'finishLecture': 'Finish lecture',
+    'lectureSaved': 'Lecture saved',
+    'wordsToReview': 'Words to review · {c}',
+    'stillLearning': 'Still learning',
+    'iKnowIt': 'I know it',
+    'listen': 'Listen',
+    'ttsFailed': 'Speech is not available on this device',
+    'allWordsKnown': 'You know all the words. Well done!',
+    'startOver': 'Start over',
+    'thisWeek': 'This week',
+    'weekHours': '{h} h',
+    'noStudy': 'No study',
+    'dayMinutes': '{m} min',
+    'dayLetters': 'Sat,Sun,Mon,Tue,Wed,Thu,Fri',
+    'lastBadge': 'Latest badge',
+    'allBadges': 'All badges',
+    'noBadgesTitle': 'No badges yet',
+    'noBadgesHint': 'Add a course and finish a lecture to unlock your first.',
+    'badgeLocked': 'Locked',
+    'badge_starter': 'Starter',
+    'badge_flame': 'Flame',
+    'badge_falcon': 'Falcon',
+    'badge_scholar': 'Scholar',
+    'badgeDesc_starter': 'Added your first course',
+    'badgeDesc_flame': 'Studied 3 days in a row',
+    'badgeDesc_falcon': 'Finished 5 lectures in a week',
+    'badgeDesc_scholar': 'Learned 10 words',
+    'badgeUnlocked': 'New badge: {b}',
+    'quizTitle': 'Quick quiz',
+    'quizQuestion': 'What does this word mean?',
+    'quizNext': 'Next',
+    'quizFinish': 'Finish',
+    'quizClose': 'Done',
+    'quizProgress': '{i} / {t}',
+    'quizResult': 'You got {s} of {t}',
+  },
+  'de': {
+    'defaultName': 'Freund',
+    'greetSub': 'Weiter geht’s mit Deutsch',
+    'greeting': 'Willkommen zurück, {name}',
+    'nameDialogTitle': 'Wie heißt du?',
+    'nameHint': 'Name eingeben',
+    'statStreak': 'Tage in Folge',
+    'statWeekHours': 'Std. diese Woche',
+    'statBadges': 'Abzeichen',
+    'continueFrom': 'Mach da weiter, wo du warst',
+    'continueLecture': 'Lektion fortsetzen',
+    'noCourseTitle': 'Starte deinen ersten Kurs',
+    'noCourseSub': 'Füge einen Kurs hinzu, um Fortschritt zu verfolgen.',
+    'allCoursesDone': 'Du hast alle Kurse abgeschlossen!',
+    'nextLecture': 'Nächste: Lektion {n} · {m} Min.',
+    'progressLine': '{p} % · noch {h} Std.',
+    'planTitle': 'Heutiger Plan',
+    'planCount': '{d} von {t}',
+    'taskReview': '{c} Wörter wiederholen',
+    'taskLecture': 'Eine Lektion beenden ({m} Min.)',
+    'taskQuiz': 'Kurztest, 5 Fragen',
+    'planAllDone': 'Plan für heute erledigt. Weiter so!',
+    'taskDoneHint': 'Diese Aufgabe ist heute schon erledigt',
+    'myCourses': 'Meine Kurse',
+    'addCourse': 'Kurs hinzufügen',
+    'noCourses': 'Noch keine Kurse. Tippe auf „Kurs hinzufügen“.',
+    'courseLine': '{d} von {t} Lektionen · noch {h} Std.',
+    'addCourseTitle': 'Kurs hinzufügen',
+    'courseName': 'Kursname',
+    'courseNameHint': 'z. B. Deutsch A1',
+    'kindCourse': 'Kurs',
+    'kindYoutube': 'YouTube-Kanal',
+    'lecturesCount': 'Anzahl der Lektionen',
+    'totalHours': 'Gesamtstunden',
+    'save': 'Speichern',
+    'invalidNumber': 'Gib eine Zahl größer als null ein',
+    'courseAdded': 'Kurs hinzugefügt',
+    'markLecture': 'Lektion erledigt',
+    'undoLecture': 'Lektion zurücknehmen',
+    'deleteCourse': 'Kurs löschen',
+    'deleteConfirm': 'Diesen Kurs löschen?',
+    'cancel': 'Abbrechen',
+    'delete': 'Löschen',
+    'courseFinished': 'Dieser Kurs ist abgeschlossen',
+    'lectureTitle': 'Lektion {n}',
+    'studyMinutes': 'Wie lange hast du gelernt?',
+    'minutesUnit': '{m} Min.',
+    'finishLecture': 'Lektion beenden',
+    'lectureSaved': 'Lektion gespeichert',
+    'wordsToReview': 'Wörter zur Wiederholung · {c}',
+    'stillLearning': 'Noch am Lernen',
+    'iKnowIt': 'Kenne ich',
+    'listen': 'Anhören',
+    'ttsFailed': 'Sprachausgabe ist auf diesem Gerät nicht verfügbar',
+    'allWordsKnown': 'Du kennst alle Wörter. Super!',
+    'startOver': 'Von vorn beginnen',
+    'thisWeek': 'Diese Woche',
+    'weekHours': '{h} Std.',
+    'noStudy': 'Kein Lernen',
+    'dayMinutes': '{m} Min.',
+    'dayLetters': 'Sa,So,Mo,Di,Mi,Do,Fr',
+    'lastBadge': 'Letztes Abzeichen',
+    'allBadges': 'Alle Abzeichen',
+    'noBadgesTitle': 'Noch keine Abzeichen',
+    'noBadgesHint': 'Füge einen Kurs hinzu und beende eine Lektion.',
+    'badgeLocked': 'Gesperrt',
+    'badge_starter': 'Start',
+    'badge_flame': 'Flamme',
+    'badge_falcon': 'Falke',
+    'badge_scholar': 'Gelehrter',
+    'badgeDesc_starter': 'Ersten Kurs hinzugefügt',
+    'badgeDesc_flame': '3 Tage in Folge gelernt',
+    'badgeDesc_falcon': '5 Lektionen in einer Woche',
+    'badgeDesc_scholar': '10 Wörter gelernt',
+    'badgeUnlocked': 'Neues Abzeichen: {b}',
+    'quizTitle': 'Kurztest',
+    'quizQuestion': 'Was bedeutet dieses Wort?',
+    'quizNext': 'Weiter',
+    'quizFinish': 'Beenden',
+    'quizClose': 'Fertig',
+    'quizProgress': '{i} / {t}',
+    'quizResult': '{s} von {t} richtig',
+  },
+};

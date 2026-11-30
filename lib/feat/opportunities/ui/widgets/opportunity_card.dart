@@ -52,7 +52,7 @@ class OpportunityCard extends StatelessWidget {
         margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 12.h),
         padding: EdgeInsets.all(16.r),
         decoration: BoxDecoration(
-          color: palette.card.withValues(alpha: isDark ? 0.72 : 0.86),
+          color: palette.card,
           borderRadius: BorderRadius.circular(22.r),
           border: Border.all(color: palette.border),
           boxShadow: [

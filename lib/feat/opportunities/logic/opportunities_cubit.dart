@@ -70,7 +70,9 @@ class OpportunitiesCubit extends Cubit<OpportunitiesState> {
   }
 
   void search(String text) {
-    emit(state.copyWith(query: text.trim(), ausbildungField: AusbildungField.all));
+    emit(
+      state.copyWith(query: text.trim(), ausbildungField: AusbildungField.all),
+    );
     load();
   }
 

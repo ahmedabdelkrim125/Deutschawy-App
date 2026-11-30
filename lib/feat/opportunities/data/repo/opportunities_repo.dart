@@ -188,7 +188,9 @@ class OpportunitiesRepo {
       location: location.isEmpty ? 'Remote' : location,
       url: url,
       kind: OpportunityKind.remote,
-      publishedAt: DateTime.tryParse(json['publication_date']?.toString() ?? ''),
+      publishedAt: DateTime.tryParse(
+        json['publication_date']?.toString() ?? '',
+      ),
       tags: [
         if (jobType.isNotEmpty) jobType,
         if (category.isNotEmpty) category,
@@ -205,7 +207,8 @@ class OpportunitiesRepo {
   void _sortByNewest(List<OpportunityModel> items) {
     final fallback = DateTime.fromMillisecondsSinceEpoch(0);
     items.sort(
-      (a, b) => (b.publishedAt ?? fallback).compareTo(a.publishedAt ?? fallback),
+      (a, b) =>
+          (b.publishedAt ?? fallback).compareTo(a.publishedAt ?? fallback),
     );
   }
 
