@@ -8,6 +8,18 @@ extension MainStrings on AppStrings {
   String get tabWords => _m('tabWords');
   String get tabOpportunities => _m('tabOpportunities');
   String get tabProfile => _m('tabProfile');
+  String get notificationsTitle => _m('notificationsTitle');
+  String get notificationsSubtitle => _m('notificationsSubtitle');
+  String get notificationsEmptyTitle => _m('notificationsEmptyTitle');
+  String get notificationsEmptyHint => _m('notificationsEmptyHint');
+  String get notificationsOpenWords => _m('notificationsOpenWords');
+  String get notificationsNext => _m('notificationsNext');
+  String notificationFrequency(int days) {
+    if (days == 1) return _m('notificationDaily');
+    if (days == 7) return _m('notificationWeekly');
+    return _m('notificationEveryDays').replaceAll('{n}', days.toString());
+  }
+
   String get comingSoon => _m('comingSoon');
 
   String get profileTitle => _m('profileTitle');
@@ -107,6 +119,15 @@ const Map<String, Map<String, String>> _mainValues = {
     'tabWords': 'الكلمات',
     'tabOpportunities': 'الفرص',
     'tabProfile': 'حسابي',
+    'notificationsTitle': 'الإشعارات',
+    'notificationsSubtitle': 'تذكيرات مراجعة كلماتك وجملك',
+    'notificationsEmptyTitle': 'مفيش تذكيرات لسه',
+    'notificationsEmptyHint': 'أضف تذكيرًا لكلمة أو جملة من صفحة الكلمات.',
+    'notificationsOpenWords': 'افتح الكلمات',
+    'notificationsNext': 'التذكير القادم',
+    'notificationDaily': 'يوميًا',
+    'notificationWeekly': 'أسبوعيًا',
+    'notificationEveryDays': 'كل {n} أيام',
     'profileTitle': 'حسابي',
     'profileSubtitle': 'تابع تقدمك واضبط تجربتك التعليمية',
     'profileProgress': 'إنجازاتك',
@@ -159,6 +180,16 @@ const Map<String, Map<String, String>> _mainValues = {
     'tabWords': 'Words',
     'tabOpportunities': 'Jobs',
     'tabProfile': 'Profile',
+    'notificationsTitle': 'Notifications',
+    'notificationsSubtitle': 'Reminders to review your saved words',
+    'notificationsEmptyTitle': 'No reminders yet',
+    'notificationsEmptyHint':
+        'Add a reminder to a word or phrase from the Words page.',
+    'notificationsOpenWords': 'Open words',
+    'notificationsNext': 'Next reminder',
+    'notificationDaily': 'Daily',
+    'notificationWeekly': 'Weekly',
+    'notificationEveryDays': 'Every {n} days',
     'profileTitle': 'Your profile',
     'profileSubtitle': 'Track your progress and personalize your learning',
     'profileProgress': 'Your progress',
@@ -212,6 +243,16 @@ const Map<String, Map<String, String>> _mainValues = {
     'tabWords': 'Wörter',
     'tabOpportunities': 'Chancen',
     'tabProfile': 'Profil',
+    'notificationsTitle': 'Benachrichtigungen',
+    'notificationsSubtitle': 'Erinnerungen zum Wiederholen deiner Wörter',
+    'notificationsEmptyTitle': 'Noch keine Erinnerungen',
+    'notificationsEmptyHint':
+        'Füge auf der Wörter-Seite eine Erinnerung hinzu.',
+    'notificationsOpenWords': 'Wörter öffnen',
+    'notificationsNext': 'Nächste Erinnerung',
+    'notificationDaily': 'Täglich',
+    'notificationWeekly': 'Wöchentlich',
+    'notificationEveryDays': 'Alle {n} Tage',
     'profileTitle': 'Dein Profil',
     'profileSubtitle': 'Verfolge deinen Fortschritt und passe die App an',
     'profileProgress': 'Dein Fortschritt',

@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:solar_icons/solar_icons.dart';
 
 import '../../../../core/const/app_images.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/home_strings.dart';
+import '../../../../core/localization/main_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../vocabulary/logic/vocab_cubit.dart';
+import '../../../vocabulary/logic/vocab_state.dart';
 import '../../logic/home_cubit.dart';
 import '../../logic/home_state.dart';
 
 class HomeHeader extends StatelessWidget {
-  const HomeHeader({super.key});
+  const HomeHeader({super.key, required this.onNotificationsTap});
+
+  final VoidCallback onNotificationsTap;
 
   Future<void> _editName(BuildContext context, String current) async {
     final strings = context.strings;
@@ -133,6 +139,75 @@ class HomeHeader extends StatelessWidget {
                     ],
                   ),
                 ),
+              ),
+              SizedBox(width: 6.w),
+              BlocBuilder<VocabCubit, VocabState>(
+                buildWhen: (previous, current) =>
+                    previous.entries.length != current.entries.length,
+                builder: (context, vocabState) {
+                  final reminderCount = vocabState.entries
+                      .where(
+                        (entry) =>
+                            entry.reminderEveryDays > 0 &&
+                            entry.nextReminderAt != null,
+                      )
+                      .length;
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Container(
+                        width: 44.r,
+                        height: 44.r,
+                        decoration: BoxDecoration(
+                          color: palette.card,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: palette.border),
+                        ),
+                        child: IconButton(
+                          onPressed: onNotificationsTap,
+                          tooltip: strings.notificationsTitle,
+                          padding: EdgeInsets.zero,
+                          icon: Icon(
+                            SolarIconsOutline.bell,
+                            color: palette.text,
+                            size: 22.r,
+                          ),
+                        ),
+                      ),
+                      if (reminderCount > 0)
+                        PositionedDirectional(
+                          top: -3.r,
+                          end: -3.r,
+                          child: Container(
+                            constraints: BoxConstraints(
+                              minWidth: 18.r,
+                              minHeight: 18.r,
+                            ),
+                            padding: EdgeInsets.symmetric(horizontal: 4.w),
+                            decoration: BoxDecoration(
+                              color: palette.accent,
+                              shape: BoxShape.rectangle,
+                              borderRadius: BorderRadius.circular(20.r),
+                              border: Border.all(
+                                color: palette.background,
+                                width: 1.5,
+                              ),
+                            ),
+                            alignment: Alignment.center,
+                            child: Text(
+                              reminderCount > 9 ? '9+' : '$reminderCount',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 9.sp,
+                                fontWeight: FontWeight.w700,
+                                height: 1,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
               SizedBox(width: 6.w),
               Opacity(

@@ -10,6 +10,8 @@ import '../../courses/data/models/course_track.dart';
 import '../../courses/logic/courses_cubit.dart';
 import '../../courses/ui/course_details_screen.dart';
 import '../../courses/ui/widgets/add_course_sheet.dart' as courses;
+import '../../notifications/ui/notifications_screen.dart';
+import '../../vocabulary/logic/vocab_cubit.dart';
 import '../logic/home_cubit.dart';
 import '../logic/home_state.dart';
 import 'sheets/badges_sheet.dart';
@@ -114,6 +116,18 @@ class _HomeViewState extends State<_HomeView> {
   void _openBadges() =>
       showHomeSheet<void>(context, builder: (_) => const BadgesSheet());
 
+  void _openNotifications() {
+    final vocabCubit = context.read<VocabCubit>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider.value(
+          value: vocabCubit,
+          child: NotificationsScreen(onOpenWords: widget.onOpenWords),
+        ),
+      ),
+    );
+  }
+
   void _openWeek() =>
       showHomeSheet<void>(context, builder: (_) => const HomeWeekChart());
 
@@ -145,7 +159,11 @@ class _HomeViewState extends State<_HomeView> {
                   physics: const BouncingScrollPhysics(),
                   child: Column(
                     children: [
-                      const FadeSlideIn(child: HomeHeader()),
+                      FadeSlideIn(
+                        child: HomeHeader(
+                          onNotificationsTap: _openNotifications,
+                        ),
+                      ),
                       FadeSlideIn(index: 1, child: const HomeGoalCard()),
                       FadeSlideIn(
                         index: 2,
