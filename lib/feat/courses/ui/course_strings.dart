@@ -1,0 +1,210 @@
+import 'package:flutter/widgets.dart';
+
+class CourseStrings {
+  const CourseStrings(this.code);
+
+  final String code;
+
+  static CourseStrings of(BuildContext context) =>
+      CourseStrings(Localizations.localeOf(context).languageCode);
+
+  String _value(String key) => _values[code]?[key] ?? _values['en']![key]!;
+
+  String get title => _value('title');
+  String get subtitle => _value('subtitle');
+  String get addCourse => _value('addCourse');
+  String get refresh => _value('refresh');
+  String get loading => _value('loading');
+  String get progress => _value('progress');
+  String get hours => _value('hours');
+  String get lesson => _value('lesson');
+  String get lessons => _value('lessons');
+  String get completed => _value('completed');
+  String get locked => _value('locked');
+  String get noLessons => _value('noLessons');
+  String get openSource => _value('openSource');
+  String get dwSource => _value('dwSource');
+  String get vhsSource => _value('vhsSource');
+  String get addTitle => _value('addTitle');
+  String get addSubtitle => _value('addSubtitle');
+  String get courseName => _value('courseName');
+  String get courseNameHint => _value('courseNameHint');
+  String get youtubeUrl => _value('youtubeUrl');
+  String get youtubeUrlHint => _value('youtubeUrlHint');
+  String get youtubeHint => _value('youtubeHint');
+  String get importing => _value('importing');
+  String get cancel => _value('cancel');
+  String get save => _value('save');
+  String get error => _value('error');
+  String get level => _value('level');
+  String get hoursDone => _value('hoursDone');
+  String get hoursTotal => _value('hoursTotal');
+  String get sourceUnavailable => _value('sourceUnavailable');
+  String get quizTitle => _value('quizTitle');
+  String get quizQuestion => _value('quizQuestion');
+  String get quizNext => _value('quizNext');
+  String get quizSubmit => _value('quizSubmit');
+  String get quizScore => _value('quizScore');
+  String get quizPassed => _value('quizPassed');
+  String get quizFailed => _value('quizFailed');
+  String get quizRetry => _value('quizRetry');
+  String get quizContinue => _value('quizContinue');
+  String get quizNeeded => _value('quizNeeded');
+  String get takeQuiz => _value('takeQuiz');
+  String get lessonPlayer => _value('lessonPlayer');
+  String get lessonPlayerSubtitle => _value('lessonPlayerSubtitle');
+  String get minutesWatched => _value('minutesWatched');
+  String get preparingVideo => _value('preparingVideo');
+  String get fullScreen => _value('fullScreen');
+  String get exitFullScreen => _value('exitFullScreen');
+
+  static const Map<String, Map<String, String>> _values = {
+    'ar': {
+      'title': 'كورساتي',
+      'subtitle': 'اختار مستواك وكمّل رحلتك في الألماني',
+      'addCourse': 'إضافة كورس جديد',
+      'refresh': 'تحديث القوائم',
+      'loading': 'جاري تحميل الدروس...',
+      'progress': 'تقدمك',
+      'hours': 'ساعة',
+      'lesson': 'درس',
+      'lessons': 'دروس',
+      'completed': 'مكتمل',
+      'locked': 'مقفل',
+      'noLessons': 'لا توجد دروس فيديو في هذا المستوى حالياً.',
+      'openSource': 'افتح محتوى المستوى',
+      'dwSource': 'DW Nicos Weg',
+      'vhsSource': 'VHS Lernportal',
+      'addTitle': 'إضافة كورس جديد',
+      'addSubtitle': 'أضف قائمة تشغيل أو فيديو وابدأ التعلّم',
+      'courseName': 'اسم الكورس',
+      'courseNameHint': 'مثال: الألمانية للمبتدئين',
+      'youtubeUrl': 'رابط يوتيوب',
+      'youtubeUrlHint': 'رابط قائمة تشغيل أو فيديو',
+      'youtubeHint': 'سنرتّب الدروس تلقائياً ونتابع تقدمك درسًا بعد درس.',
+      'importing': 'جارٍ استيراد وترتيب الدروس...',
+      'cancel': 'إلغاء',
+      'save': 'إضافة الكورس',
+      'error': 'تعذّر إكمال الطلب. تحقق من اتصال الإنترنت والرابط.',
+      'level': 'مستوى',
+      'hoursDone': 'منجزة',
+      'hoursTotal': 'من',
+      'sourceUnavailable': 'تعذر فتح الرابط.',
+      'quizTitle': 'اختبار الدرس',
+      'quizQuestion': 'السؤال',
+      'quizNext': 'التالي',
+      'quizSubmit': 'عرض النتيجة',
+      'quizScore': 'تقييمك',
+      'quizPassed': 'اجتزت الاختبار! تم فتح الدرس التالي.',
+      'quizFailed': 'تحتاج إلى ٨٠٪ على الأقل لإكمال الدرس وفتحه.',
+      'quizRetry': 'إعادة المحاولة',
+      'quizContinue': 'متابعة',
+      'quizNeeded': 'شاهدت الدرس · الاختبار مطلوب',
+      'takeQuiz': 'ابدأ اختبار الدرس',
+      'lessonPlayer': 'مشغل الدرس',
+      'lessonPlayerSubtitle': 'تابع الدرس من حيث توقفت',
+      'minutesWatched': 'دقيقة مشاهدة',
+      'preparingVideo': 'جاري تجهيز الفيديو...',
+      'fullScreen': 'ملء الشاشة',
+      'exitFullScreen': 'الخروج من ملء الشاشة',
+    },
+    'en': {
+      'title': 'My courses',
+      'subtitle': 'Choose a level and continue learning German',
+      'addCourse': 'Add a new course',
+      'refresh': 'Refresh playlists',
+      'loading': 'Loading lessons...',
+      'progress': 'Your progress',
+      'hours': 'hours',
+      'lesson': 'lesson',
+      'lessons': 'lessons',
+      'completed': 'Completed',
+      'locked': 'Locked',
+      'noLessons': 'No video lessons are available for this level yet.',
+      'openSource': 'Open level content',
+      'dwSource': 'DW Nicos Weg',
+      'vhsSource': 'VHS Lernportal',
+      'addTitle': 'Add a new course',
+      'addSubtitle': 'Add a playlist or video to start learning',
+      'courseName': 'Course name',
+      'courseNameHint': 'e.g. German for beginners',
+      'youtubeUrl': 'YouTube URL',
+      'youtubeUrlHint': 'Playlist or video URL',
+      'youtubeHint': 'Lessons are ordered automatically and tracked as you go.',
+      'importing': 'Importing and organizing lessons...',
+      'cancel': 'Cancel',
+      'save': 'Add course',
+      'error': 'Could not complete the request. Check the URL and connection.',
+      'level': 'Level',
+      'hoursDone': 'completed',
+      'hoursTotal': 'of',
+      'sourceUnavailable': 'Could not open the link.',
+      'quizTitle': 'Lesson quiz',
+      'quizQuestion': 'Question',
+      'quizNext': 'Next',
+      'quizSubmit': 'See result',
+      'quizScore': 'Your score',
+      'quizPassed': 'Quiz passed! The next lesson is unlocked.',
+      'quizFailed': 'Score at least 80% to complete and unlock the lesson.',
+      'quizRetry': 'Try again',
+      'quizContinue': 'Continue',
+      'quizNeeded': 'Watched · quiz required',
+      'takeQuiz': 'Take lesson quiz',
+      'lessonPlayer': 'Lesson player',
+      'lessonPlayerSubtitle': 'Continue where you left off',
+      'minutesWatched': 'minutes watched',
+      'preparingVideo': 'Preparing video...',
+      'fullScreen': 'Full screen',
+      'exitFullScreen': 'Exit full screen',
+    },
+    'de': {
+      'title': 'Meine Kurse',
+      'subtitle': 'Wähle ein Niveau und lerne weiter Deutsch',
+      'addCourse': 'Neuen Kurs hinzufügen',
+      'refresh': 'Playlists aktualisieren',
+      'loading': 'Lektionen werden geladen...',
+      'progress': 'Dein Fortschritt',
+      'hours': 'Stunden',
+      'lesson': 'Lektion',
+      'lessons': 'Lektionen',
+      'completed': 'Abgeschlossen',
+      'locked': 'Gesperrt',
+      'noLessons': 'Für dieses Niveau sind noch keine Videos verfügbar.',
+      'openSource': 'Inhalte öffnen',
+      'dwSource': 'DW Nicos Weg',
+      'vhsSource': 'VHS Lernportal',
+      'addTitle': 'Neuen Kurs hinzufügen',
+      'addSubtitle': 'Playlist oder Video hinzufügen und loslernen',
+      'courseName': 'Kursname',
+      'courseNameHint': 'z. B. Deutsch für Anfänger',
+      'youtubeUrl': 'YouTube-URL',
+      'youtubeUrlHint': 'Playlist- oder Video-URL',
+      'youtubeHint': 'Lektionen werden automatisch sortiert und verfolgt.',
+      'importing': 'Lektionen werden importiert und sortiert...',
+      'cancel': 'Abbrechen',
+      'save': 'Kurs hinzufügen',
+      'error': 'Anfrage fehlgeschlagen. Prüfe URL und Internetverbindung.',
+      'level': 'Niveau',
+      'hoursDone': 'abgeschlossen',
+      'hoursTotal': 'von',
+      'sourceUnavailable': 'Link konnte nicht geöffnet werden.',
+      'quizTitle': 'Lektionstest',
+      'quizQuestion': 'Frage',
+      'quizNext': 'Weiter',
+      'quizSubmit': 'Ergebnis anzeigen',
+      'quizScore': 'Dein Ergebnis',
+      'quizPassed': 'Test bestanden! Die nächste Lektion ist freigeschaltet.',
+      'quizFailed': 'Zum Abschluss brauchst du mindestens 80 Prozent.',
+      'quizRetry': 'Noch einmal',
+      'quizContinue': 'Weiter',
+      'quizNeeded': 'Angesehen · Test erforderlich',
+      'takeQuiz': 'Lektionstest starten',
+      'lessonPlayer': 'Lektionsplayer',
+      'lessonPlayerSubtitle': 'Setze dort fort, wo du aufgehört hast',
+      'minutesWatched': 'Minuten angesehen',
+      'preparingVideo': 'Video wird vorbereitet...',
+      'fullScreen': 'Vollbild',
+      'exitFullScreen': 'Vollbild beenden',
+    },
+  };
+}

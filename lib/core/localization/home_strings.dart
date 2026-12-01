@@ -39,6 +39,13 @@ extension HomeStrings on AppStrings {
   String get noCourseTitle => _h('noCourseTitle');
   String get noCourseSub => _h('noCourseSub');
   String get allCoursesDone => _h('allCoursesDone');
+  String get loadingCourses => _h('loadingCourses');
+  String get viewCourses => _h('viewCourses');
+  String courseProgressSummary(int done, int total, int percent) =>
+      _h('courseProgressSummary')
+          .replaceAll('{d}', n(done))
+          .replaceAll('{t}', n(total))
+          .replaceAll('{p}', pct(percent));
   String nextLecture(int number, int minutes) => _h(
     'nextLecture',
   ).replaceAll('{n}', n(number)).replaceAll('{m}', n(minutes));
@@ -108,6 +115,29 @@ extension HomeStrings on AppStrings {
       _h('dayMinutes').replaceAll('{m}', n(minutes));
   List<String> get dayLetters => _h('dayLetters').split(',');
 
+  String get goalToday => _h('goalToday');
+  String get goalUnit => _h('goalUnit');
+  String get goalLeftPre => _h('goalLeftPre');
+  String get goalLeftPost => _h('goalLeftPost');
+  String get goalReached => _h('goalReached');
+  String get startSession => _h('startSession');
+  String get sessionTitle => _h('sessionTitle');
+  String get sessionSubtitle => _h('sessionSubtitle');
+  String statStreakValue(int days) =>
+      _h('statStreakValue').replaceAll('{n}', n(days));
+  String statHoursValue(double value) =>
+      _h('statHoursValue').replaceAll('{h}', hours(value));
+  String get statWordsLabel => _h('statWordsLabel');
+  String get remainingPre => _h('remainingPre');
+  String get remainingHoursPost => _h('remainingHoursPost');
+  String get remainingLecturesPost => _h('remainingLecturesPost');
+  String get continueLearning => _h('continueLearning');
+  String get lettersSub => _h('lettersSub');
+  String get allLetters => _h('allLetters');
+  String letterTitle(String letter) =>
+      _h('letterTitle').replaceAll('{l}', letter);
+  String get letterSub => _h('letterSub');
+
   String get lastBadge => _h('lastBadge');
   String get allBadges => _h('allBadges');
   String get noBadgesTitle => _h('noBadgesTitle');
@@ -132,30 +162,30 @@ extension HomeStrings on AppStrings {
 const Map<String, Map<String, String>> _homeValues = {
   'ar': {
     'defaultName': 'صاحبي',
-    'greetSub': 'يلا نكمّل ألماني النهارده',
-    'greeting': 'أهلاً بيك يا {name}',
+    'greetSub': 'جاهز نكمل رحلتك؟',
+    'greeting': 'أهلاً يا {name}',
     'nameDialogTitle': 'اسمك إيه؟',
     'nameHint': 'اكتب اسمك',
-    'statStreak': 'يوم متواصل',
-    'statWeekHours': 'ساعة الأسبوع ده',
+    'statStreak': 'متتالية',
+    'statWeekHours': 'هذا الأسبوع',
     'statBadges': 'ألقاب',
-    'continueFrom': 'كمّل من حيث وقفت',
+    'continueFrom': 'كمّل من حيث توقفت',
     'continueLecture': 'كمّل المحاضرة',
     'noCourseTitle': 'ابدأ أول كورس ليك',
     'noCourseSub': 'ضيف كورس عشان تتابع تقدمك وتسجل محاضراتك.',
     'allCoursesDone': 'خلصت كل كورساتك، عاش!',
     'nextLecture': 'الجاية: محاضرة {n} · {m} دقيقة',
     'progressLine': '{p}٪ · باقي {h} ساعة',
-    'planTitle': 'خطة النهارده',
+    'planTitle': 'خطتك اليوم',
     'planCount': '{d} من {t}',
-    'taskReview': 'راجع {c} كلمات',
-    'taskLecture': 'خلّص محاضرة ({m} دقيقة)',
-    'taskQuiz': 'اختبار سريع ٥ أسئلة',
+    'taskReview': 'مراجعة {c} كلمات',
+    'taskLecture': 'مشاهدة محاضرة · {m} دقيقة',
+    'taskQuiz': 'اختبار سريع · ٥ أسئلة',
     'planAllDone': 'خلصت خطة النهارده، كمّل بنفس الحماس!',
     'taskDoneHint': 'المهمة دي خلصت النهارده',
     'myCourses': 'كورساتي',
     'addCourse': 'إضافة كورس',
-    'noCourses': 'لسه مفيش كورسات. دوس على "إضافة كورس".',
+    'noCourses': 'لسه مفيش كورسات، دوس على "إضافة كورس".',
     'courseLine': '{d} من {t} محاضرة · {h} ساعة باقية',
     'addCourseTitle': 'إضافة كورس',
     'courseName': 'اسم الكورس',
@@ -200,10 +230,10 @@ const Map<String, Map<String, String>> _homeValues = {
     'badge_flame': 'الشعلة',
     'badge_falcon': 'الصقر',
     'badge_scholar': 'العالِم',
-    'badgeDesc_starter': 'ضفت أول كورس ليك',
+    'badgeDesc_starter': 'خلصت أول درس في كورس',
     'badgeDesc_flame': 'ذاكرت ٣ أيام ورا بعض',
     'badgeDesc_falcon': 'خلّصت ٥ محاضرات في أسبوع',
-    'badgeDesc_scholar': 'عرفت ١٠ كلمات',
+    'badgeDesc_scholar': 'حفظت ١٠ كلمات أو جمل',
     'badgeUnlocked': 'لقب جديد: {b}',
     'quizTitle': 'اختبار سريع',
     'quizQuestion': 'إيه معنى الكلمة دي؟',
@@ -212,6 +242,28 @@ const Map<String, Map<String, String>> _homeValues = {
     'quizClose': 'تمام',
     'quizProgress': '{i} / {t}',
     'quizResult': 'جبت {s} من {t}',
+    'goalToday': 'هدف اليوم',
+    'goalUnit': 'دقيقة',
+    'goalLeftPre': 'باقي',
+    'goalLeftPost': 'دقيقة وتحقق هدفك',
+    'goalReached': 'حققت هدفك النهارده، برافو!',
+    'startSession': 'ابدأ جلسة مذاكرة',
+    'sessionTitle': 'جلسة مذاكرة جديدة',
+    'sessionSubtitle': 'خطوة صغيرة كل يوم تقرّبك من هدفك.',
+    'statStreakValue': '{n} أيام',
+    'statHoursValue': '{h} ساعات',
+    'statWordsLabel': 'كلمة محفوظة',
+    'loadingCourses': 'جاري تحميل كورساتك...',
+    'viewCourses': 'عرض الكورسات',
+    'courseProgressSummary': '{d} من {t} درس · {p} مكتمل',
+    'remainingPre': 'متبقي',
+    'remainingHoursPost': 'ساعات',
+    'remainingLecturesPost': 'محاضرات',
+    'continueLearning': 'متابعة التعلم',
+    'lettersSub': 'تعلم الحروف والنطق',
+    'allLetters': 'كل الحروف',
+    'letterTitle': 'حرف {l}',
+    'letterSub': 'صوت الحروف مع أمثلة بسيطة',
   },
   'en': {
     'defaultName': 'friend',
@@ -283,10 +335,10 @@ const Map<String, Map<String, String>> _homeValues = {
     'badge_flame': 'Flame',
     'badge_falcon': 'Falcon',
     'badge_scholar': 'Scholar',
-    'badgeDesc_starter': 'Added your first course',
+    'badgeDesc_starter': 'Completed your first course lesson',
     'badgeDesc_flame': 'Studied 3 days in a row',
     'badgeDesc_falcon': 'Finished 5 lectures in a week',
-    'badgeDesc_scholar': 'Learned 10 words',
+    'badgeDesc_scholar': 'Saved 10 vocabulary entries',
     'badgeUnlocked': 'New badge: {b}',
     'quizTitle': 'Quick quiz',
     'quizQuestion': 'What does this word mean?',
@@ -295,6 +347,28 @@ const Map<String, Map<String, String>> _homeValues = {
     'quizClose': 'Done',
     'quizProgress': '{i} / {t}',
     'quizResult': 'You got {s} of {t}',
+    'goalToday': "Today's goal",
+    'goalUnit': 'min',
+    'goalLeftPre': 'Only',
+    'goalLeftPost': 'min left to hit your goal',
+    'goalReached': 'Goal reached, well done!',
+    'startSession': 'Start a study session',
+    'sessionTitle': 'Start a study session',
+    'sessionSubtitle': 'A little practice today moves you closer to your goal.',
+    'statStreakValue': '{n} days',
+    'statHoursValue': '{h} h',
+    'statWordsLabel': 'saved words',
+    'loadingCourses': 'Loading your courses...',
+    'viewCourses': 'View courses',
+    'courseProgressSummary': '{d} of {t} lessons · {p} complete',
+    'remainingPre': 'Remaining',
+    'remainingHoursPost': 'hours',
+    'remainingLecturesPost': 'lectures',
+    'continueLearning': 'Continue learning',
+    'lettersSub': 'Learn letters and sounds',
+    'allLetters': 'All letters',
+    'letterTitle': 'Letter {l}',
+    'letterSub': 'Letter sounds with simple examples',
   },
   'de': {
     'defaultName': 'Freund',
@@ -366,10 +440,10 @@ const Map<String, Map<String, String>> _homeValues = {
     'badge_flame': 'Flamme',
     'badge_falcon': 'Falke',
     'badge_scholar': 'Gelehrter',
-    'badgeDesc_starter': 'Ersten Kurs hinzugefügt',
+    'badgeDesc_starter': 'Erste Kurslektion abgeschlossen',
     'badgeDesc_flame': '3 Tage in Folge gelernt',
     'badgeDesc_falcon': '5 Lektionen in einer Woche',
-    'badgeDesc_scholar': '10 Wörter gelernt',
+    'badgeDesc_scholar': '10 Vokabeleinträge gespeichert',
     'badgeUnlocked': 'Neues Abzeichen: {b}',
     'quizTitle': 'Kurztest',
     'quizQuestion': 'Was bedeutet dieses Wort?',
@@ -378,5 +452,27 @@ const Map<String, Map<String, String>> _homeValues = {
     'quizClose': 'Fertig',
     'quizProgress': '{i} / {t}',
     'quizResult': '{s} von {t} richtig',
+    'goalToday': 'Tagesziel',
+    'goalUnit': 'Min.',
+    'goalLeftPre': 'Noch',
+    'goalLeftPost': 'Min. bis zum Ziel',
+    'goalReached': 'Ziel erreicht, super!',
+    'startSession': 'Lernsitzung starten',
+    'sessionTitle': 'Neue Lerneinheit',
+    'sessionSubtitle': 'Ein wenig Übung heute bringt dich deinem Ziel näher.',
+    'statStreakValue': '{n} Tage',
+    'statHoursValue': '{h} Std.',
+    'statWordsLabel': 'gespeicherte Wörter',
+    'loadingCourses': 'Kurse werden geladen...',
+    'viewCourses': 'Kurse ansehen',
+    'courseProgressSummary': '{d} von {t} Lektionen · {p} abgeschlossen',
+    'remainingPre': 'Noch',
+    'remainingHoursPost': 'Std.',
+    'remainingLecturesPost': 'Lektionen',
+    'continueLearning': 'Weiterlernen',
+    'lettersSub': 'Buchstaben und Aussprache lernen',
+    'allLetters': 'Alle Buchstaben',
+    'letterTitle': 'Buchstabe {l}',
+    'letterSub': 'Laute mit einfachen Beispielen',
   },
 };

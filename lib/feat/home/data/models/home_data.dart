@@ -12,6 +12,7 @@ class HomeData {
   const HomeData({
     this.name = '',
     this.courses = const [],
+    this.savedVocabularyCount = 0,
     this.minutesByDay = const {},
     this.lecturesByDay = const {},
     this.streak = 0,
@@ -27,6 +28,7 @@ class HomeData {
 
   final String name;
   final List<CourseModel> courses;
+  final int savedVocabularyCount;
   final Map<String, int> minutesByDay;
   final Map<String, int> lecturesByDay;
   final int streak;
@@ -45,6 +47,7 @@ class HomeData {
   HomeData copyWith({
     String? name,
     List<CourseModel>? courses,
+    int? savedVocabularyCount,
     Map<String, int>? minutesByDay,
     Map<String, int>? lecturesByDay,
     int? streak,
@@ -60,6 +63,7 @@ class HomeData {
     return HomeData(
       name: name ?? this.name,
       courses: courses ?? this.courses,
+      savedVocabularyCount: savedVocabularyCount ?? this.savedVocabularyCount,
       minutesByDay: minutesByDay ?? this.minutesByDay,
       lecturesByDay: lecturesByDay ?? this.lecturesByDay,
       streak: streak ?? this.streak,
@@ -117,6 +121,7 @@ class HomeData {
   Map<String, dynamic> toJson() => {
     'name': name,
     'courses': [for (final c in courses) c.toJson()],
+    'savedVocabularyCount': savedVocabularyCount,
     'minutesByDay': minutesByDay,
     'lecturesByDay': lecturesByDay,
     'streak': streak,
@@ -137,6 +142,8 @@ class HomeData {
     };
     return HomeData(
       name: json['name'] as String? ?? '',
+      savedVocabularyCount:
+          (json['savedVocabularyCount'] as num?)?.toInt() ?? 0,
       courses: [
         for (final c in (json['courses'] as List? ?? []))
           CourseModel.fromJson(Map<String, dynamic>.from(c as Map)),

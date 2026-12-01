@@ -10,14 +10,25 @@ class ThemeCubit extends Cubit<ThemeMode> {
   final SharedPreferences _prefs;
 
   static ThemeMode _read(SharedPreferences prefs) {
-    return prefs.getString(_key) == 'dark' ? ThemeMode.dark : ThemeMode.light;
+    return switch (prefs.getString(_key)) {
+      'dark' => ThemeMode.dark,
+      'system' => ThemeMode.system,
+      _ => ThemeMode.light,
+    };
   }
 
   bool get isDark => state == ThemeMode.dark;
 
-  Future<void> toggle() async {
-    final next = isDark ? ThemeMode.light : ThemeMode.dark;
-    emit(next);
-    await _prefs.setString(_key, next == ThemeMode.dark ? 'dark' : 'light');
+  Future<void> setMode(ThemeMode mode) async {
+    if (mode == state) return;
+    emit(mode);
+    final value = switch (mode) {
+      ThemeMode.dark => 'dark',
+      ThemeMode.system => 'system',
+      ThemeMode.light => 'light',
+    };
+    await _prefs.setString(_key, value);
   }
+
+  Future<void> toggle() => setMode(isDark ? ThemeMode.light : ThemeMode.dark);
 }

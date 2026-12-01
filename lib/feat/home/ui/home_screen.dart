@@ -6,81 +6,116 @@ import '../../../core/localization/home_strings.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/fade_slide_in.dart';
-import '../data/repo/home_repo.dart';
+import '../../courses/data/models/course_track.dart';
+import '../../courses/logic/courses_cubit.dart';
+import '../../courses/ui/course_details_screen.dart';
+import '../../courses/ui/widgets/add_course_sheet.dart' as courses;
 import '../logic/home_cubit.dart';
 import '../logic/home_state.dart';
-import 'sheets/add_course_sheet.dart';
 import 'sheets/badges_sheet.dart';
-import 'sheets/course_sheet.dart';
-import 'sheets/lecture_sheet.dart';
-import 'sheets/quiz_sheet.dart';
 import 'widgets/home_badge_card.dart';
 import 'widgets/home_continue_card.dart';
-import 'widgets/home_courses.dart';
-import 'widgets/home_daily_plan.dart';
+import 'widgets/home_goal_card.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_stats_row.dart';
+import 'widgets/home_study_session_card.dart';
 import 'widgets/home_ui.dart';
-import 'widgets/home_vocab_card.dart';
 import 'widgets/home_week_chart.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({
+    super.key,
+    required this.onOpenCourses,
+    required this.onOpenWords,
+  });
+
+  final VoidCallback onOpenCourses;
+  final VoidCallback onOpenWords;
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<HomeCubit>(
-      create: (_) => HomeCubit(HomeRepo())..load(),
-      child: const _HomeView(),
-    );
+    return _HomeView(onOpenCourses: onOpenCourses, onOpenWords: onOpenWords);
   }
 }
 
 class _HomeView extends StatefulWidget {
-  const _HomeView();
+  const _HomeView({required this.onOpenCourses, required this.onOpenWords});
+
+  final VoidCallback onOpenCourses;
+  final VoidCallback onOpenWords;
 
   @override
   State<_HomeView> createState() => _HomeViewState();
 }
 
 class _HomeViewState extends State<_HomeView> {
-  final GlobalKey _vocabKey = GlobalKey();
-  final GlobalKey _chartKey = GlobalKey();
-
-  void _scrollTo(GlobalKey key) {
-    final target = key.currentContext;
-    if (target == null) return;
-    Scrollable.ensureVisible(
-      target,
-      duration: const Duration(milliseconds: 500),
-      curve: Curves.easeOutCubic,
-      alignment: 0.1,
+  Future<void> _addCourse() async {
+    final cubit = context.read<CoursesCubit>();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+      ),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: const courses.AddCourseSheet(),
+      ),
     );
   }
 
-  void _addCourse() =>
-      showHomeSheet<void>(context, builder: (_) => const AddCourseSheet());
+  void _openCourse(String id) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BlocProvider.value(
+          value: context.read<CoursesCubit>(),
+          child: CourseDetailsScreen(courseId: id),
+        ),
+      ),
+    );
+  }
 
-  void _openCourse(String id) =>
-      showHomeSheet<void>(context, builder: (_) => CourseSheet(courseId: id));
+  CourseTrack? _nextCourse() {
+    final courses = context.read<CoursesCubit>().state.courses;
+    for (final course in courses) {
+      if (course.hasProgress && course.completedLessons < course.totalLessons) {
+        return course;
+      }
+    }
+    for (final course in courses) {
+      if (course.totalLessons == 0 ||
+          course.completedLessons < course.totalLessons) {
+        return course;
+      }
+    }
+    return null;
+  }
 
-  void _logLecture(String id) =>
-      showHomeSheet<void>(context, builder: (_) => LectureSheet(courseId: id));
-
-  void _planLecture() {
-    final course = context.read<HomeCubit>().state.data.continueCourse;
+  Future<void> _startSession() async {
+    final coursesState = context.read<CoursesCubit>().state;
+    if (!coursesState.loaded) {
+      widget.onOpenCourses();
+      return;
+    }
+    final course = _nextCourse();
     if (course == null) {
-      _addCourse();
+      if (coursesState.courses.isEmpty) {
+        await _addCourse();
+      } else {
+        widget.onOpenCourses();
+      }
     } else {
-      _logLecture(course.id);
+      _openCourse(course.id);
     }
   }
 
   void _openBadges() =>
       showHomeSheet<void>(context, builder: (_) => const BadgesSheet());
 
-  void _openQuiz() =>
-      showHomeSheet<void>(context, builder: (_) => const QuizSheet());
+  void _openWeek() =>
+      showHomeSheet<void>(context, builder: (_) => const HomeWeekChart());
 
   @override
   Widget build(BuildContext context) {
@@ -111,8 +146,9 @@ class _HomeViewState extends State<_HomeView> {
                   child: Column(
                     children: [
                       const FadeSlideIn(child: HomeHeader()),
+                      FadeSlideIn(index: 1, child: const HomeGoalCard()),
                       FadeSlideIn(
-                        index: 1,
+                        index: 2,
                         child: HomeStatsRow(
                           onStreakTap: () {
                             final streak = context
@@ -120,53 +156,26 @@ class _HomeViewState extends State<_HomeView> {
                                 .state
                                 .data
                                 .streakAt(DateTime.now());
-                            homeToast(
-                              context,
-                              '${strings.n(streak)} ${strings.statStreak}',
-                            );
+                            homeToast(context, strings.statStreakValue(streak));
                           },
-                          onHoursTap: () => _scrollTo(_chartKey),
-                          onBadgesTap: _openBadges,
-                        ),
-                      ),
-                      FadeSlideIn(
-                        index: 2,
-                        child: HomeContinueCard(
-                          onContinue: _logLecture,
-                          onAddCourse: _addCourse,
+                          onWordsTap: widget.onOpenWords,
+                          onHoursTap: _openWeek,
                         ),
                       ),
                       FadeSlideIn(
                         index: 3,
-                        child: HomeDailyPlan(
-                          onReview: () => _scrollTo(_vocabKey),
-                          onLecture: _planLecture,
-                          onQuiz: _openQuiz,
-                        ),
+                        child: HomeStudySessionCard(onStart: _startSession),
                       ),
                       FadeSlideIn(
                         index: 4,
-                        child: HomeCourses(
-                          onAdd: _addCourse,
-                          onOpen: _openCourse,
+                        child: HomeContinueCard(
+                          onContinue: _openCourse,
+                          onAddCourse: _addCourse,
+                          onOpenCourses: widget.onOpenCourses,
                         ),
                       ),
                       FadeSlideIn(
                         index: 5,
-                        child: KeyedSubtree(
-                          key: _vocabKey,
-                          child: const HomeVocabCard(),
-                        ),
-                      ),
-                      FadeSlideIn(
-                        index: 6,
-                        child: KeyedSubtree(
-                          key: _chartKey,
-                          child: const HomeWeekChart(),
-                        ),
-                      ),
-                      FadeSlideIn(
-                        index: 6,
                         child: HomeBadgeCard(onAll: _openBadges),
                       ),
                       SizedBox(height: 120.h),

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/const/app_images.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/home_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
-import '../../../../core/widgets/language_button.dart';
-import '../../../../core/widgets/theme_toggle_button.dart';
 import '../../logic/home_cubit.dart';
 import '../../logic/home_state.dart';
 
@@ -68,6 +67,7 @@ class HomeHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
+    final palette = context.colors;
 
     return BlocBuilder<HomeCubit, HomeState>(
       buildWhen: (a, b) => a.data.name != b.data.name,
@@ -80,6 +80,32 @@ class HomeHeader extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 18.h),
           child: Row(
             children: [
+              Container(
+                width: 56.r,
+                height: 56.r,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: palette.accent.withValues(alpha: .10),
+                  border: Border.all(
+                    color: palette.accent.withValues(alpha: .2),
+                  ),
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    AppImages.homeAvatar,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => Center(
+                      child: Text(
+                        name.substring(0, 1).toUpperCase(),
+                        style: AppTextStyles.onboardingTitle(
+                          context,
+                        ).copyWith(color: palette.accent, fontSize: 23.sp),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              SizedBox(width: 12.w),
               Expanded(
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -93,21 +119,31 @@ class HomeHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.onboardingTitle(
                           context,
-                        ).copyWith(fontSize: 22.sp),
+                        ).copyWith(fontSize: 24.sp),
                       ),
                       SizedBox(height: 2.h),
                       Text(
                         strings.greetSub,
-                        style: AppTextStyles.caption(context),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTextStyles.caption(
+                          context,
+                        ).copyWith(fontSize: 14.sp),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(width: 10.w),
-              const LanguageButton(),
-              SizedBox(width: 10.w),
-              const ThemeToggleButton(),
+              SizedBox(width: 6.w),
+              Opacity(
+                opacity: .8,
+                child: Image.asset(
+                  AppImages.homeTower,
+                  width: 48.r,
+                  height: 60.r,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ],
           ),
         );

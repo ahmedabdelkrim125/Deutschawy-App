@@ -7,7 +7,27 @@ extension MainStrings on AppStrings {
   String get tabCourses => _m('tabCourses');
   String get tabWords => _m('tabWords');
   String get tabOpportunities => _m('tabOpportunities');
+  String get tabProfile => _m('tabProfile');
   String get comingSoon => _m('comingSoon');
+
+  String get profileTitle => _m('profileTitle');
+  String get profileSubtitle => _m('profileSubtitle');
+  String get profileProgress => _m('profileProgress');
+  String get profileLessons => _m('profileLessons');
+  String get profileStudyHours => _m('profileStudyHours');
+  String get profileSettings => _m('profileSettings');
+  String get profileAppearance => _m('profileAppearance');
+  String get profileAppearanceHint => _m('profileAppearanceHint');
+  String get themeLight => _m('themeLight');
+  String get themeDark => _m('themeDark');
+  String get themeSystem => _m('themeSystem');
+  String get profileLanguage => _m('profileLanguage');
+  String get profileLanguageHint => _m('profileLanguageHint');
+  String get profileFeedback => _m('profileFeedback');
+  String get profileFeedbackHint => _m('profileFeedbackHint');
+  String get profileFeedbackSetup => _m('profileFeedbackSetup');
+  String get profileFeedbackNotSent => _m('profileFeedbackNotSent');
+  String get profileEditName => _m('profileEditName');
 
   String get opportunitiesTitle => _m('opportunitiesTitle');
   String get opportunitiesSubtitle => _m('opportunitiesSubtitle');
@@ -34,6 +54,7 @@ extension MainStrings on AppStrings {
   String get emptyMessage => _m('emptyMessage');
   String get sourceBa => _m('sourceBa');
   String get sourceRemotive => _m('sourceRemotive');
+  String get cachedOffline => _m('cachedOffline');
 
   String lastDays(int days) {
     return switch (code) {
@@ -85,6 +106,26 @@ const Map<String, Map<String, String>> _mainValues = {
     'tabCourses': 'كورساتي',
     'tabWords': 'الكلمات',
     'tabOpportunities': 'الفرص',
+    'tabProfile': 'حسابي',
+    'profileTitle': 'حسابي',
+    'profileSubtitle': 'تابع تقدمك واضبط تجربتك التعليمية',
+    'profileProgress': 'إنجازاتك',
+    'profileLessons': 'دروس مكتملة',
+    'profileStudyHours': 'ساعات مذاكرة',
+    'profileSettings': 'تخصيص التطبيق',
+    'profileAppearance': 'مظهر التطبيق',
+    'profileAppearanceHint': 'اختر الشكل المناسب لك',
+    'themeLight': 'فاتح',
+    'themeDark': 'داكن',
+    'themeSystem': 'النظام',
+    'profileLanguage': 'لغة التطبيق',
+    'profileLanguageHint': 'اختر لغة الواجهة',
+    'profileFeedback': 'شاركنا رأيك',
+    'profileFeedbackHint': 'اقتراحك يساعدنا نطوّر Deutschawy',
+    'profileFeedbackSetup': 'إعداد Firebase مطلوب',
+    'profileFeedbackNotSent':
+        'إرسال الملاحظات غير متاح حاليًا. اربط Firebase أولًا، ولم يتم إرسال أي شيء.',
+    'profileEditName': 'تعديل الاسم',
     'comingSoon': 'هتتضاف قريب',
     'opportunitiesTitle': 'فرص الأوسبيلدونغ والشغل',
     'opportunitiesSubtitle':
@@ -110,12 +151,33 @@ const Map<String, Map<String, String>> _mainValues = {
     'emptyMessage': 'جرّب مجال تاني أو وسّع فترة البحث.',
     'sourceBa': 'Bundesagentur für Arbeit',
     'sourceRemotive': 'Remotive',
+    'cachedOffline': 'بتعرض بيانات محفوظة؛ مفيش اتصال حاليًا.',
   },
   'en': {
     'tabHome': 'Home',
     'tabCourses': 'Courses',
     'tabWords': 'Words',
     'tabOpportunities': 'Jobs',
+    'tabProfile': 'Profile',
+    'profileTitle': 'Your profile',
+    'profileSubtitle': 'Track your progress and personalize your learning',
+    'profileProgress': 'Your progress',
+    'profileLessons': 'Lessons completed',
+    'profileStudyHours': 'Study hours',
+    'profileSettings': 'App preferences',
+    'profileAppearance': 'Appearance',
+    'profileAppearanceHint': 'Choose the look that works for you',
+    'themeLight': 'Light',
+    'themeDark': 'Dark',
+    'themeSystem': 'System',
+    'profileLanguage': 'App language',
+    'profileLanguageHint': 'Choose your interface language',
+    'profileFeedback': 'Share feedback',
+    'profileFeedbackHint': 'Help us improve Deutschawy',
+    'profileFeedbackSetup': 'Firebase setup required',
+    'profileFeedbackNotSent':
+        'Feedback cannot be submitted yet. Connect Firebase first; nothing was sent.',
+    'profileEditName': 'Edit name',
     'comingSoon': 'Coming soon',
     'opportunitiesTitle': 'Ausbildung & work',
     'opportunitiesSubtitle':
@@ -142,12 +204,33 @@ const Map<String, Map<String, String>> _mainValues = {
     'emptyMessage': 'Try another field or a longer period.',
     'sourceBa': 'Bundesagentur für Arbeit',
     'sourceRemotive': 'Remotive',
+    'cachedOffline': 'Showing saved results; currently offline.',
   },
   'de': {
     'tabHome': 'Start',
     'tabCourses': 'Kurse',
     'tabWords': 'Wörter',
     'tabOpportunities': 'Chancen',
+    'tabProfile': 'Profil',
+    'profileTitle': 'Dein Profil',
+    'profileSubtitle': 'Verfolge deinen Fortschritt und passe die App an',
+    'profileProgress': 'Dein Fortschritt',
+    'profileLessons': 'Abgeschlossene Lektionen',
+    'profileStudyHours': 'Lernstunden',
+    'profileSettings': 'App-Einstellungen',
+    'profileAppearance': 'Darstellung',
+    'profileAppearanceHint': 'Wähle dein bevorzugtes Design',
+    'themeLight': 'Hell',
+    'themeDark': 'Dunkel',
+    'themeSystem': 'System',
+    'profileLanguage': 'App-Sprache',
+    'profileLanguageHint': 'Sprache der Oberfläche auswählen',
+    'profileFeedback': 'Feedback senden',
+    'profileFeedbackHint': 'Hilf uns, Deutschawy zu verbessern',
+    'profileFeedbackSetup': 'Firebase-Einrichtung erforderlich',
+    'profileFeedbackNotSent':
+        'Feedback kann noch nicht gesendet werden. Verbinde zuerst Firebase; es wurde nichts gesendet.',
+    'profileEditName': 'Name bearbeiten',
     'comingSoon': 'Kommt bald',
     'opportunitiesTitle': 'Ausbildung & Arbeit',
     'opportunitiesSubtitle':
@@ -174,5 +257,6 @@ const Map<String, Map<String, String>> _mainValues = {
     'emptyMessage': 'Versuche ein anderes Feld oder einen längeren Zeitraum.',
     'sourceBa': 'Bundesagentur für Arbeit',
     'sourceRemotive': 'Remotive',
+    'cachedOffline': 'Gespeicherte Ergebnisse – derzeit offline.',
   },
 };

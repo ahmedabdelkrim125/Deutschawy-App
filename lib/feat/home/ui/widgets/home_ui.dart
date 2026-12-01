@@ -107,6 +107,7 @@ class HomeButton extends StatelessWidget {
     this.icon,
     this.filled = true,
     this.danger = false,
+    this.pill = false,
   });
 
   final String label;
@@ -114,6 +115,7 @@ class HomeButton extends StatelessWidget {
   final IconData? icon;
   final bool filled;
   final bool danger;
+  final bool pill;
 
   @override
   Widget build(BuildContext context) {
@@ -124,14 +126,15 @@ class HomeButton extends StatelessWidget {
     final fg = filled
         ? (danger ? Colors.white : palette.onPrimary)
         : palette.text;
+    final radius = BorderRadius.circular(pill ? 100.r : 18.r);
 
     return Opacity(
       opacity: enabled ? 1 : 0.45,
       child: Material(
         color: bg,
-        borderRadius: BorderRadius.circular(18.r),
+        borderRadius: radius,
         child: InkWell(
-          borderRadius: BorderRadius.circular(18.r),
+          borderRadius: radius,
           onTap: onTap,
           child: Container(
             height: 52.h,
@@ -139,7 +142,7 @@ class HomeButton extends StatelessWidget {
             decoration: filled
                 ? null
                 : BoxDecoration(
-                    borderRadius: BorderRadius.circular(18.r),
+                    borderRadius: radius,
                     border: Border.all(color: palette.border),
                   ),
             alignment: Alignment.center,

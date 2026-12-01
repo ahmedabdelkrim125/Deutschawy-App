@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/opportunity_filters.dart';
 import '../models/opportunity_model.dart';
@@ -33,6 +34,7 @@ class OpportunitiesRepo {
   static const String _remotePath = '/api/remote-jobs';
   static const Duration _remoteTtl = Duration(minutes: 15);
   static const Duration _timeout = Duration(seconds: 20);
+  static const String _persistentCachePrefix = 'opportunity_http_cache_';
 
   static const List<String> _egyptFriendly = [
     'worldwide',
@@ -48,11 +50,13 @@ class OpportunitiesRepo {
 
   final http.Client _client;
   final Map<String, _CacheEntry> _remoteCache = {};
+  bool lastResponseWasStale = false;
 
   Future<List<OpportunityModel>> fetchAusbildung({
     String? keyword,
     required int withinDays,
   }) async {
+    lastResponseWasStale = false;
     final params = <String, String>{
       'angebotsart': '4',
       'page': '1',
@@ -64,15 +68,10 @@ class OpportunitiesRepo {
     if (text.isNotEmpty) params['was'] = text;
 
     final uri = Uri.https(_baHost, _baPath, params);
-    final response = await _client
-        .get(uri, headers: {'X-API-Key': _baKey, 'Accept': 'application/json'})
-        .timeout(_timeout);
-
-    if (response.statusCode != 200) {
-      throw OpportunitiesException('BA ${response.statusCode}');
-    }
-
-    final data = jsonDecode(utf8.decode(response.bodyBytes));
+    final data = await _requestJson(uri, {
+      'X-API-Key': _baKey,
+      'Accept': 'application/json',
+    });
     final list = data is Map<String, dynamic> ? data['stellenangebote'] : null;
     if (list is! List) return const [];
 
@@ -92,6 +91,7 @@ class OpportunitiesRepo {
     required int withinDays,
     required bool egyptOnly,
   }) async {
+    lastResponseWasStale = false;
     final all = await _loadRemote(field);
     final now = DateTime.now();
     final items = all.where((item) {
@@ -118,15 +118,7 @@ class OpportunitiesRepo {
     };
 
     final uri = Uri.https(_remoteHost, _remotePath, params);
-    final response = await _client
-        .get(uri, headers: {'Accept': 'application/json'})
-        .timeout(_timeout);
-
-    if (response.statusCode != 200) {
-      throw OpportunitiesException('Remotive ${response.statusCode}');
-    }
-
-    final data = jsonDecode(utf8.decode(response.bodyBytes));
+    final data = await _requestJson(uri, const {'Accept': 'application/json'});
     final list = data is Map<String, dynamic> ? data['jobs'] : null;
     final items = <OpportunityModel>[];
     if (list is List) {
@@ -140,6 +132,55 @@ class OpportunitiesRepo {
 
     _remoteCache[field.name] = _CacheEntry(items, DateTime.now());
     return items;
+  }
+
+  Future<dynamic> _requestJson(Uri uri, Map<String, String> headers) async {
+    final preferences = await SharedPreferences.getInstance();
+    final cacheKey =
+        '$_persistentCachePrefix${base64Url.encode(utf8.encode(uri.toString()))}';
+    final rawCache = preferences.getString(cacheKey);
+    String? cachedBody;
+    DateTime? cachedAt;
+    if (rawCache != null) {
+      final decodedCache = jsonDecode(rawCache);
+      if (decodedCache is Map<String, dynamic>) {
+        cachedBody = decodedCache['body'] as String?;
+        cachedAt = DateTime.tryParse(decodedCache['savedAt'] as String? ?? '');
+      }
+    }
+
+    if (cachedBody != null &&
+        cachedAt != null &&
+        DateTime.now().difference(cachedAt) < _remoteTtl) {
+      return jsonDecode(cachedBody);
+    }
+
+    late final http.Response response;
+    try {
+      response = await _client.get(uri, headers: headers).timeout(_timeout);
+    } catch (_) {
+      if (cachedBody != null) {
+        lastResponseWasStale = true;
+        return jsonDecode(cachedBody);
+      }
+      rethrow;
+    }
+
+    if (response.statusCode != 200) {
+      if (cachedBody == null) {
+        throw OpportunitiesException('HTTP ${response.statusCode}');
+      }
+      lastResponseWasStale = true;
+      return jsonDecode(cachedBody);
+    }
+
+    final body = utf8.decode(response.bodyBytes);
+    final data = jsonDecode(body);
+    await preferences.setString(
+      cacheKey,
+      jsonEncode({'savedAt': DateTime.now().toIso8601String(), 'body': body}),
+    );
+    return data;
   }
 
   OpportunityModel? _parseAusbildung(Map<String, dynamic> json) {

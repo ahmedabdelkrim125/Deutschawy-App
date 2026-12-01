@@ -17,7 +17,8 @@ class BadgeModel {
     BadgeModel(
       id: 'starter',
       icon: Icons.flag_rounded,
-      isUnlocked: (d, now) => d.courses.isNotEmpty,
+      isUnlocked: (d, now) =>
+          d.courses.any((course) => course.doneLectures > 0),
     ),
     BadgeModel(
       id: 'flame',
@@ -32,7 +33,7 @@ class BadgeModel {
     BadgeModel(
       id: 'scholar',
       icon: Icons.menu_book_rounded,
-      isUnlocked: (d, now) => d.knownWords.length >= 10,
+      isUnlocked: (d, now) => d.savedVocabularyCount >= 10,
     ),
   ];
 

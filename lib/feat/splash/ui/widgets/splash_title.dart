@@ -12,14 +12,11 @@ class SplashTitle extends StatelessWidget {
 
   final Animation<double> animation;
 
-  static const List<double> _stops = [0, 0.3333, 0.3333, 0.6666, 0.6666, 1];
-
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
     final palette = context.colors;
     final style = AppTextStyles.appName(context).copyWith(color: Colors.white);
-    final direction = Directionality.of(context);
 
     return AnimatedBuilder(
       animation: animation,
@@ -30,32 +27,11 @@ class SplashTitle extends StatelessWidget {
           0.72,
           curve: Curves.easeOutCubic,
         ).transform(v);
-        final ignite = const Interval(
-          0.62,
-          0.9,
-          curve: Curves.easeInOut,
-        ).transform(v);
         final blur = 10 * (1 - reveal);
-
-        final first = palette.text;
-        final second = Color.lerp(palette.text, palette.accent, ignite)!;
-        final third = Color.lerp(palette.text, palette.gold, ignite)!;
-
-        Widget title = ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: (bounds) {
-            return LinearGradient(
-              begin: AlignmentDirectional.centerStart,
-              end: AlignmentDirectional.centerEnd,
-              colors: [first, first, second, second, third, third],
-              stops: _stops,
-            ).createShader(bounds, textDirection: direction);
-          },
-          child: Text(
-            '${strings.appNamePrefix}${strings.appNameAccent}',
-            textAlign: TextAlign.center,
-            style: style,
-          ),
+        Widget title = Text(
+          '${strings.appNamePrefix}${strings.appNameAccent}',
+          textAlign: TextAlign.center,
+          style: style.copyWith(color: palette.accent),
         );
 
         if (blur > 0.2) {

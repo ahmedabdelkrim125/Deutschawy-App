@@ -23,7 +23,6 @@ class AppButton extends StatefulWidget {
   final double? radius;
   final EdgeInsetsGeometry? padding;
   final Color? backgroundColor;
-  final Gradient? gradient;
   final Color? foregroundColor;
   final Color? borderColor;
   final double? borderWidth;
@@ -46,7 +45,6 @@ class AppButton extends StatefulWidget {
     this.radius,
     this.padding,
     this.backgroundColor,
-    this.gradient,
     this.foregroundColor,
     this.borderColor,
     this.borderWidth,
@@ -113,8 +111,7 @@ class _AppButtonState extends State<AppButton> {
           width: widget.width ?? double.infinity,
           height: widget.height ?? 58.h,
           decoration: BoxDecoration(
-            color: widget.gradient == null ? colors.background : null,
-            gradient: widget.gradient,
+            color: colors.background,
             borderRadius: radius,
             border: colors.border == null
                 ? null

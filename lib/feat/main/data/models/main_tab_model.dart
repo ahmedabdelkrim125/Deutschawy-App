@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../../../../core/localization/app_strings.dart';
 
-enum MainTabId { home, courses, words, opportunities }
+enum MainTabId { home, courses, words, opportunities, profile }
 
 class MainTabModel {
   const MainTabModel({

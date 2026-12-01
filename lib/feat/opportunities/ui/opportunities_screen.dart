@@ -72,6 +72,7 @@ class _OpportunitiesView extends StatelessWidget {
   Widget _content(BuildContext context, OpportunitiesState state) {
     final strings = context.strings;
     final cubit = context.read<OpportunitiesCubit>();
+    final palette = context.colors;
 
     switch (state.status) {
       case OpportunitiesStatus.loading:
@@ -96,11 +97,43 @@ class _OpportunitiesView extends StatelessWidget {
           );
         }
         return SliverList.builder(
-          itemCount: state.items.length,
+          itemCount: state.items.length + (state.staleCache ? 1 : 0),
           itemBuilder: (context, index) {
+            if (state.staleCache && index == 0) {
+              return Container(
+                margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 12.h),
+                padding: EdgeInsets.symmetric(horizontal: 13.w, vertical: 10.h),
+                decoration: BoxDecoration(
+                  color: palette.card,
+                  borderRadius: BorderRadius.circular(13.r),
+                  border: Border.all(color: palette.border),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.cloud_off_rounded,
+                      size: 17.r,
+                      color: palette.textSecondary,
+                    ),
+                    SizedBox(width: 8.w),
+                    Expanded(
+                      child: Text(
+                        strings.cachedOffline,
+                        style: TextStyle(
+                          color: palette.textSecondary,
+                          fontSize: 12.sp,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }
             return FadeSlideIn(
-              index: math.min(index, 6),
-              child: OpportunityCard(item: state.items[index]),
+              index: math.min(index - (state.staleCache ? 1 : 0), 6),
+              child: OpportunityCard(
+                item: state.items[index - (state.staleCache ? 1 : 0)],
+              ),
             );
           },
         );

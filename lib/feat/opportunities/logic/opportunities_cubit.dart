@@ -14,7 +14,9 @@ class OpportunitiesCubit extends Cubit<OpportunitiesState> {
   Future<void> load() async {
     final current = state;
     final id = ++_request;
-    emit(current.copyWith(status: OpportunitiesStatus.loading));
+    emit(
+      current.copyWith(status: OpportunitiesStatus.loading, staleCache: false),
+    );
 
     try {
       final List<OpportunityModel> items;
@@ -32,7 +34,13 @@ class OpportunitiesCubit extends Cubit<OpportunitiesState> {
         );
       }
       if (isClosed || id != _request) return;
-      emit(state.copyWith(status: OpportunitiesStatus.success, items: items));
+      emit(
+        state.copyWith(
+          status: OpportunitiesStatus.success,
+          items: items,
+          staleCache: _repo.lastResponseWasStale,
+        ),
+      );
     } catch (_) {
       if (isClosed || id != _request) return;
       emit(

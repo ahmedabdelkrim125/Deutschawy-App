@@ -13,6 +13,7 @@ class OpportunitiesState {
     this.query = '',
     this.status = OpportunitiesStatus.loading,
     this.items = const [],
+    this.staleCache = false,
   });
 
   final OpportunityKind kind;
@@ -23,6 +24,7 @@ class OpportunitiesState {
   final String query;
   final OpportunitiesStatus status;
   final List<OpportunityModel> items;
+  final bool staleCache;
 
   OpportunitiesState copyWith({
     OpportunityKind? kind,
@@ -33,6 +35,7 @@ class OpportunitiesState {
     String? query,
     OpportunitiesStatus? status,
     List<OpportunityModel>? items,
+    bool? staleCache,
   }) {
     return OpportunitiesState(
       kind: kind ?? this.kind,
@@ -43,6 +46,7 @@ class OpportunitiesState {
       query: query ?? this.query,
       status: status ?? this.status,
       items: items ?? this.items,
+      staleCache: staleCache ?? this.staleCache,
     );
   }
 }

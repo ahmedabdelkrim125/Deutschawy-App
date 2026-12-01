@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
@@ -7,53 +8,38 @@ import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
 import '../../../../core/widgets/app_button.dart';
 
-class OpportunitiesSkeleton extends StatefulWidget {
+class OpportunitiesSkeleton extends StatelessWidget {
   const OpportunitiesSkeleton({super.key});
-
-  @override
-  State<OpportunitiesSkeleton> createState() => _OpportunitiesSkeletonState();
-}
-
-class _OpportunitiesSkeletonState extends State<OpportunitiesSkeleton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1100),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
 
-    return AnimatedBuilder(
-      animation: _pulse,
-      builder: (context, _) {
-        final opacity = 0.35 + 0.45 * Curves.easeInOut.transform(_pulse.value);
-
-        return Opacity(
-          opacity: opacity,
-          child: Column(
-            children: [
-              for (var i = 0; i < 5; i++)
-                Container(
-                  height: 128.h,
-                  margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 12.h),
-                  decoration: BoxDecoration(
-                    color: palette.card.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(22.r),
-                    border: Border.all(color: palette.border),
-                  ),
-                ),
-            ],
-          ),
-        );
-      },
+    return Skeletonizer(
+      effect: SolidColorEffect(color: palette.border),
+      child: Column(
+        children: [
+          for (var i = 0; i < 5; i++)
+            Container(
+              height: 128.h,
+              margin: EdgeInsets.fromLTRB(20.w, 0, 20.w, 12.h),
+              padding: EdgeInsets.all(16.r),
+              decoration: BoxDecoration(
+                color: palette.card,
+                borderRadius: BorderRadius.circular(22.r),
+                border: Border.all(color: palette.border),
+              ),
+              child: const Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Ausbildung Elektroniker'),
+                  Spacer(),
+                  Text('Unternehmen · Standort Deutschland'),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

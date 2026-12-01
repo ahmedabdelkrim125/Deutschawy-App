@@ -11,10 +11,32 @@ class HomeCubit extends Cubit<HomeState> {
   HomeCubit(this._repo) : super(const HomeState());
 
   final HomeRepo _repo;
+  int? _pendingVocabularyCount;
 
   Future<void> load() async {
-    final data = await _repo.load();
+    var data = await _repo.load();
+    final pendingVocabularyCount = _pendingVocabularyCount;
+    if (pendingVocabularyCount != null) {
+      data = data.copyWith(savedVocabularyCount: pendingVocabularyCount);
+    }
     emit(HomeState(loaded: true, data: data));
+    if (pendingVocabularyCount != null) {
+      _pendingVocabularyCount = null;
+      await _commit(data, DateTime.now());
+    }
+  }
+
+  Future<void> syncSavedVocabularyCount(int count) async {
+    if (count < 0) throw RangeError.value(count, 'count');
+    if (!state.loaded) {
+      _pendingVocabularyCount = count;
+      return;
+    }
+    if (state.data.savedVocabularyCount == count) return;
+    await _commit(
+      state.data.copyWith(savedVocabularyCount: count),
+      DateTime.now(),
+    );
   }
 
   // ---- words -------------------------------------------------------------
@@ -128,6 +150,53 @@ class HomeCubit extends Cubit<HomeState> {
       lectureDoneDate: key,
     );
     await _commit(_touch(data, now), now);
+  }
+
+  Future<void> completeTrackedCourseLesson({
+    required String courseId,
+    required String title,
+    required int totalLectures,
+    required double totalHours,
+    required int minutes,
+  }) async {
+    final now = DateTime.now();
+    final key = dayKey(now);
+    final existing = state.data.courses.where(
+      (course) => course.id == courseId,
+    );
+    final previous = existing.isEmpty ? null : existing.first;
+    final doneLectures = ((previous?.doneLectures ?? 0) + 1).clamp(
+      0,
+      totalLectures,
+    );
+    final trackedCourse = CourseModel(
+      id: courseId,
+      title: title,
+      kind: CourseKind.youtube,
+      totalLectures: totalLectures,
+      totalHours: totalHours,
+      doneLectures: doneLectures,
+      touchedAt: now.millisecondsSinceEpoch,
+    );
+    final courses = [
+      for (final course in state.data.courses)
+        if (course.id != courseId) course,
+      trackedCourse,
+    ];
+    var data = state.data.copyWith(
+      courses: courses,
+      minutesByDay: {
+        ...state.data.minutesByDay,
+        key: state.data.minutesOn(now) + minutes,
+      },
+      lecturesByDay: {
+        ...state.data.lecturesByDay,
+        key: (state.data.lecturesByDay[key] ?? 0) + 1,
+      },
+      lectureDoneDate: key,
+    );
+    data = _touch(data, now);
+    await _commit(data, now);
   }
 
   // ---- quiz / misc -------------------------------------------------------

@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/const/app_colors.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
 
 class HomeProgressBar extends StatelessWidget {
-  const HomeProgressBar({super.key, required this.value, this.flag = false});
+  const HomeProgressBar({
+    super.key,
+    required this.value,
+    this.color,
+    this.height,
+  });
 
   final double value;
 
-  /// Use the German-flag gradient (black / red / gold) for the filled part.
-  final bool flag;
+  final Color? color;
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +23,7 @@ class HomeProgressBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(100.r),
       child: Container(
-        height: 8.h,
+        height: height ?? 8.h,
         color: palette.border,
         alignment: AlignmentDirectional.centerStart,
         child: TweenAnimationBuilder<double>(
@@ -31,20 +35,7 @@ class HomeProgressBar extends StatelessWidget {
               widthFactor: v,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: flag ? null : palette.text,
-                  gradient: flag
-                      ? const LinearGradient(
-                          begin: AlignmentDirectional.centerStart,
-                          end: AlignmentDirectional.centerEnd,
-                          colors: [
-                            AppColors.ink,
-                            AppColors.ink,
-                            AppColors.red,
-                            AppColors.gold,
-                          ],
-                          stops: [0, 0.4, 0.7, 1],
-                        )
-                      : null,
+                  color: color ?? palette.accent,
                   borderRadius: BorderRadius.circular(100.r),
                 ),
                 child: const SizedBox.expand(),

@@ -32,7 +32,7 @@ class OnboardingBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final alpha = dark ? 0.22 : 0.34;
+    final alpha = dark ? 0.06 : 0.04;
     final size = MediaQuery.sizeOf(context);
     final blob = size.width * 1.05;
 
@@ -75,10 +75,7 @@ class _Blob extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 }

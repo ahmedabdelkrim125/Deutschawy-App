@@ -13,10 +13,7 @@ class OnboardingHalo extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: RadialGradient(
-          colors: [color, color.withValues(alpha: 0)],
-          stops: const [0.35, 1],
-        ),
+        color: color.withValues(alpha: .10),
       ),
     );
   }

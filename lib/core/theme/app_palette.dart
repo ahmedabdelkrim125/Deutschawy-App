@@ -41,14 +41,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color scrim;
 
   static const AppPalette light = AppPalette(
-    background: AppColors.cream,
-    surface: AppColors.creamDeep,
+    background: Color(0xFFF9FAFB),
+    surface: Color(0xFFF1F3F5),
     card: Colors.white,
     text: Color(0xFF17171A),
     textSecondary: Color(0xFF6A665D),
     hint: Color(0xFF9C978B),
-    border: Color(0xFFE8E0D0),
-    fieldFill: Color(0xFFF6F1E6),
+    border: Color(0xFFE4E7EC),
+    fieldFill: Color(0xFFF3F5F7),
     primary: AppColors.ink,
     onPrimary: AppColors.cream,
     accent: AppColors.red,

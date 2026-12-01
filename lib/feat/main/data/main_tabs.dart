@@ -31,5 +31,11 @@ class MainTabs {
       icon: SolarIconsOutline.global,
       activeIcon: SolarIconsBold.earth,
     ),
+    MainTabModel(
+      id: MainTabId.profile,
+      label: (strings) => strings.tabProfile,
+      icon: SolarIconsOutline.userCircle,
+      activeIcon: SolarIconsBold.userCircle,
+    ),
   ];
 }
