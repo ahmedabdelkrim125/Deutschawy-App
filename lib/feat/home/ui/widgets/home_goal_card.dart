@@ -49,14 +49,17 @@ class HomeGoalCard extends StatelessWidget {
             borderRadius: radius,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                final imageWidth = constraints.maxWidth < 360.w ? 88.w : 126.w;
+                final imageWidth = (constraints.maxWidth * .34)
+                    .clamp(88.r, 122.r)
+                    .toDouble();
+                final imageHeight = imageWidth * 1.17;
                 return Stack(
                   children: [
                     PositionedDirectional(
-                      end: -6.w,
-                      bottom: -6.h,
+                      end: 0,
+                      bottom: 0,
                       width: imageWidth,
-                      height: 140.h,
+                      height: imageHeight,
                       child: IgnorePointer(
                         child: Image.asset(
                           AppImages.homeGoal,
@@ -68,7 +71,7 @@ class HomeGoalCard extends StatelessWidget {
                       padding: EdgeInsetsDirectional.fromSTEB(
                         18.w,
                         18.h,
-                        imageWidth * .72,
+                        imageWidth * .76,
                         18.h,
                       ),
                       child: Column(

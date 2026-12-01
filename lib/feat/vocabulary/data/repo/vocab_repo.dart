@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -12,10 +13,10 @@ class VocabRepo {
   static const _entriesKey = 'vocabulary_entries_v1';
   static const _translationCacheKey = 'vocabulary_translation_cache_v1';
   static const _audioCacheKey = 'vocabulary_audio_cache_v1';
-  static const _missingAudioMarker = '__no_recording__';
   static const _timeout = Duration(seconds: 15);
 
   final http.Client _client;
+  final Map<String, HumanAudio> _audioBytesCache = {};
 
   Future<List<VocabEntry>> load() async {
     final prefs = await SharedPreferences.getInstance();
@@ -76,14 +77,59 @@ class VocabRepo {
     return decoded;
   }
 
-  Future<String?> findHumanAudio(String text) async {
+  Future<HumanAudio?> findHumanAudio(String text) async {
     final normalized = text.trim();
     if (normalized.isEmpty) return null;
+    final cacheKey = normalized.toLowerCase();
+    final cachedBytes = _audioBytesCache[cacheKey];
+    if (cachedBytes != null) return cachedBytes;
+
+    final url = await _findHumanAudioUrl(normalized);
+    if (url == null) return null;
+
+    final response = await _audioGet(Uri.parse(url));
+    if (response.statusCode == 404) return null;
+    if (response.statusCode != 200) {
+      throw VocabException('Audio file returned ${response.statusCode}');
+    }
+    if (response.bodyBytes.isEmpty) {
+      throw const VocabException('Audio file was empty');
+    }
+
+    final contentType = response.headers['content-type']
+        ?.split(';')
+        .first
+        .trim();
+    final audio = HumanAudio(
+      bytes: Uint8List.fromList(response.bodyBytes),
+      mimeType: contentType?.startsWith('audio/') == true
+          ? contentType!
+          : _mimeTypeFromUrl(url),
+    );
+    _audioBytesCache[cacheKey] = audio;
+    return audio;
+  }
+
+  Future<String?> _findHumanAudioUrl(String normalized) async {
     final prefs = await SharedPreferences.getInstance();
     final cache = _decodeStringMap(prefs.getString(_audioCacheKey));
-    final cached = cache[normalized.toLowerCase()];
-    if (cached == _missingAudioMarker) return null;
-    if (cached != null) return cached;
+    final key = normalized.toLowerCase();
+    final cached = cache[key];
+    if (cached == '__no_recording__') {
+      cache.remove(key);
+      await prefs.setString(_audioCacheKey, jsonEncode(cache));
+    } else if (cached != null) {
+      return cached;
+    }
+
+    Future<String?> searchCommons() async {
+      final url = await _findCommonsAudioUrl(normalized);
+      if (url != null) {
+        cache[key] = url;
+        await prefs.setString(_audioCacheKey, jsonEncode(cache));
+      }
+      return url;
+    }
 
     final filename = await _findWiktionaryFilename(
       'de.wiktionary.org',
@@ -93,9 +139,7 @@ class VocabRepo {
         filename ??
         await _findWiktionaryFilename('en.wiktionary.org', normalized);
     if (selectedFilename == null) {
-      cache[normalized.toLowerCase()] = _missingAudioMarker;
-      await prefs.setString(_audioCacheKey, jsonEncode(cache));
-      return null;
+      return searchCommons();
     }
 
     final fileUri = Uri.https('commons.wikimedia.org', '/w/api.php', {
@@ -105,9 +149,10 @@ class VocabRepo {
       'iiprop': 'url',
       'format': 'json',
     });
-    final fileResponse = await _client
-        .get(fileUri, headers: _wiktionaryHeaders)
-        .timeout(_timeout);
+    final fileResponse = await _audioGet(fileUri);
+    if (fileResponse.statusCode == 404) {
+      return searchCommons();
+    }
     if (fileResponse.statusCode != 200) {
       throw VocabException(
         'Wikimedia audio returned ${fileResponse.statusCode}',
@@ -129,15 +174,86 @@ class VocabRepo {
       if (first is Map<dynamic, dynamic>) url = first['url']?.toString();
     }
     if (url == null || Uri.tryParse(url)?.hasAbsolutePath != true) {
-      cache[normalized.toLowerCase()] = _missingAudioMarker;
-      await prefs.setString(_audioCacheKey, jsonEncode(cache));
-      return null;
+      return searchCommons();
     }
 
-    cache[normalized.toLowerCase()] = url;
+    cache[key] = url;
     await prefs.setString(_audioCacheKey, jsonEncode(cache));
     return url;
   }
+
+  Future<String?> _findCommonsAudioUrl(String phrase) async {
+    final searchPhrase = phrase.replaceAll(RegExp(r'["\r\n]'), ' ').trim();
+    if (searchPhrase.isEmpty) return null;
+    final uri = Uri.https('commons.wikimedia.org', '/w/api.php', {
+      'action': 'query',
+      'generator': 'search',
+      'gsrsearch': 'intitle:"$searchPhrase" filetype:audio',
+      'gsrnamespace': '6',
+      'gsrlimit': '10',
+      'prop': 'imageinfo',
+      'iiprop': 'url',
+      'format': 'json',
+    });
+    final response = await _audioGet(uri);
+    if (response.statusCode == 404) return null;
+    if (response.statusCode != 200) {
+      throw VocabException('Wikimedia search returned ${response.statusCode}');
+    }
+
+    final json = jsonDecode(utf8.decode(response.bodyBytes));
+    final query = json is Map<dynamic, dynamic> ? json['query'] : null;
+    final pages = query is Map<dynamic, dynamic> ? query['pages'] : null;
+    if (pages is! Map<dynamic, dynamic>) return null;
+    final normalizedPhrase = _normalizeAudioTitle(searchPhrase);
+    final matchingPages = pages.values.whereType<Map<dynamic, dynamic>>().where(
+      (page) {
+        final title = page['title']?.toString() ?? '';
+        final normalizedTitle = _normalizeAudioTitle(title);
+        return ' $normalizedTitle '.contains(' $normalizedPhrase ');
+      },
+    ).toList();
+    if (matchingPages.isEmpty) return null;
+
+    matchingPages.sort((first, second) {
+      final firstGerman = _hasGermanAudioPrefix(first['title']?.toString());
+      final secondGerman = _hasGermanAudioPrefix(second['title']?.toString());
+      if (firstGerman == secondGerman) return 0;
+      return firstGerman ? -1 : 1;
+    });
+    for (final page in matchingPages) {
+      final imageInfo = page['imageinfo'];
+      if (imageInfo is List && imageInfo.isNotEmpty) {
+        final first = imageInfo.first;
+        final url = first is Map<dynamic, dynamic>
+            ? first['url']?.toString()
+            : null;
+        if (url != null && Uri.tryParse(url)?.hasAbsolutePath == true) {
+          return url;
+        }
+      }
+    }
+    return null;
+  }
+
+  String _normalizeAudioTitle(String title) {
+    final withoutFilePrefix = title.replaceFirst(
+      RegExp(r'^File:', caseSensitive: false),
+      '',
+    );
+    final withoutExtension = withoutFilePrefix.replaceFirst(
+      RegExp(r'\.(?:ogg|oga|mp3|wav)$', caseSensitive: false),
+      '',
+    );
+    return withoutExtension
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9äöüß]+'), ' ')
+        .trim();
+  }
+
+  bool _hasGermanAudioPrefix(String? title) =>
+      title != null &&
+      RegExp(r'^File:de[-_ ]', caseSensitive: false).hasMatch(title);
 
   Future<String?> _findWiktionaryFilename(String host, String word) async {
     final uri = Uri.https(host, '/w/api.php', {
@@ -148,9 +264,7 @@ class VocabRepo {
       'rvslots': 'main',
       'format': 'json',
     });
-    final response = await _client
-        .get(uri, headers: _wiktionaryHeaders)
-        .timeout(_timeout);
+    final response = await _audioGet(uri);
     if (response.statusCode == 404) return null;
     if (response.statusCode != 200) {
       throw VocabException('Wiktionary returned ${response.statusCode}');
@@ -185,6 +299,34 @@ class VocabRepo {
     final match =
         audioTemplate.firstMatch(content) ?? fileLink.firstMatch(content);
     return match?.group(1)?.trim().replaceAll('_', ' ');
+  }
+
+  Future<http.Response> _audioGet(Uri uri) async {
+    try {
+      final response = await _client
+          .get(uri, headers: _wiktionaryHeaders)
+          .timeout(_timeout);
+      if (response.statusCode < 200 ||
+          (response.statusCode >= 400 && response.statusCode != 404)) {
+        throw AudioNetworkException('HTTP ${response.statusCode}');
+      }
+      return response;
+    } on AudioNetworkException {
+      rethrow;
+    } on http.ClientException catch (error) {
+      throw AudioNetworkException(error);
+    } on TimeoutException catch (error) {
+      throw AudioNetworkException(error);
+    }
+  }
+
+  String _mimeTypeFromUrl(String url) {
+    final extension = Uri.parse(url).path.toLowerCase().split('.').last;
+    return switch (extension) {
+      'mp3' => 'audio/mpeg',
+      'wav' => 'audio/wav',
+      _ => 'audio/ogg',
+    };
   }
 
   Map<String, String> _decodeStringMap(String? raw) {
@@ -237,4 +379,20 @@ class VocabException implements Exception {
 
   @override
   String toString() => message;
+}
+
+class AudioNetworkException implements Exception {
+  const AudioNetworkException(this.cause);
+
+  final Object cause;
+
+  @override
+  String toString() => 'Audio network request failed: $cause';
+}
+
+class HumanAudio {
+  const HumanAudio({required this.bytes, required this.mimeType});
+
+  final Uint8List bytes;
+  final String mimeType;
 }

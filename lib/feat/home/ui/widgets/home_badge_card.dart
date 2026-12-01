@@ -52,7 +52,20 @@ class HomeBadgeCard extends StatelessWidget {
                 padding: EdgeInsets.all(16.r),
                 child: Row(
                   children: [
-                    Image.asset(AppImages.homeMedal, width: 84.r, height: 98.r),
+                    Container(
+                      width: 76.r,
+                      height: 76.r,
+                      padding: EdgeInsets.all(4.r),
+                      decoration: BoxDecoration(
+                        color: palette.fieldFill,
+                        borderRadius: BorderRadius.circular(18.r),
+                        border: Border.all(color: palette.border),
+                      ),
+                      child: Image.asset(
+                        AppImages.homeMedal,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
                     SizedBox(width: 10.w),
                     Expanded(
                       child: Column(

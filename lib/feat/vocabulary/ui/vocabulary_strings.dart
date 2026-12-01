@@ -25,6 +25,9 @@ class VocabularyStrings {
       'emptyHint': 'أضف أول كلمة أو جملة وابدأ تكوّن حصيلتك.',
       'listen': 'استمع للنطق البشري',
       'audioMissing': 'لا يتوفر تسجيل بشري لهذه الكلمة.',
+      'audioNetworkError':
+          'تعذّر الاتصال بمصدر الصوت. تأكد من الإنترنت وحاول مرة أخرى.',
+      'audioPlaybackError': 'تعذّر تشغيل التسجيل الصوتي. حاول مرة أخرى.',
       'translationMissing': 'تعذرت الترجمة الآن. جرّب مرة أخرى.',
       'translation': 'ترجمة',
       'delete': 'حذف',
@@ -62,6 +65,9 @@ class VocabularyStrings {
           'Add your first word or phrase to start building your vocabulary.',
       'listen': 'Play human pronunciation',
       'audioMissing': 'No human recording is available for this entry.',
+      'audioNetworkError':
+          'Could not reach the audio source. Check your internet connection and retry.',
+      'audioPlaybackError': 'The audio could not be played. Please try again.',
       'translationMissing': 'Translation failed. Please try again.',
       'translation': 'Translate',
       'delete': 'Delete',
@@ -100,6 +106,10 @@ class VocabularyStrings {
       'listen': 'Menschliche Aussprache abspielen',
       'audioMissing':
           'Keine menschliche Aufnahme für diesen Eintrag verfügbar.',
+      'audioNetworkError':
+          'Die Audioquelle ist nicht erreichbar. Prüfe deine Internetverbindung.',
+      'audioPlaybackError':
+          'Die Aufnahme konnte nicht abgespielt werden. Bitte versuche es erneut.',
       'translationMissing':
           'Übersetzung fehlgeschlagen. Bitte erneut versuchen.',
       'translation': 'Übersetzen',

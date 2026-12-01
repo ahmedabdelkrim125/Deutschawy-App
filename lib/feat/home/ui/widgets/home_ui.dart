@@ -4,33 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../logic/home_cubit.dart';
 
-/// Floating message that sits above the glass tab bar.
 void homeToast(BuildContext context, String message) {
-  final palette = context.colors;
-  final messenger = ScaffoldMessenger.maybeOf(context);
-  if (messenger == null) return;
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: palette.text,
-        elevation: 0,
-        margin: EdgeInsets.fromLTRB(24.w, 0, 24.w, 112.h),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16.r),
-        ),
-        duration: const Duration(milliseconds: 2200),
-        content: Text(
-          message,
-          style: AppTextStyles.menuItem(
-            context,
-          ).copyWith(color: palette.background),
-        ),
-      ),
-    );
+  AppSnackBar.show(context, message);
 }
 
 /// Bottom sheet that keeps access to the [HomeCubit].

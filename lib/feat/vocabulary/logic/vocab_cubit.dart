@@ -147,7 +147,7 @@ class VocabCubit extends Cubit<VocabState> {
     }
   }
 
-  Future<String?> findAudio(String text) => _repo.findHumanAudio(text);
+  Future<HumanAudio?> findAudio(String text) => _repo.findHumanAudio(text);
 
   void selectLevel(String level) {
     emit(state.copyWith(selectedLevel: level));

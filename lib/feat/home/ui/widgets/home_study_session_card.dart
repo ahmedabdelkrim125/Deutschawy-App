@@ -62,11 +62,19 @@ class HomeStudySessionCard extends StatelessWidget {
                 ),
               ),
               SizedBox(width: 8.w),
-              Image.asset(
-                AppImages.homeBooksStack,
-                width: 76.r,
-                height: 76.r,
-                fit: BoxFit.contain,
+              Container(
+                width: 84.r,
+                height: 84.r,
+                padding: EdgeInsets.all(4.r),
+                decoration: BoxDecoration(
+                  color: palette.fieldFill,
+                  borderRadius: BorderRadius.circular(20.r),
+                  border: Border.all(color: palette.border),
+                ),
+                child: Image.asset(
+                  AppImages.homeBooksStack,
+                  fit: BoxFit.contain,
+                ),
               ),
             ],
           ),

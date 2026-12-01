@@ -9,6 +9,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/course_lesson.dart';
 import '../logic/courses_cubit.dart';
 import 'course_strings.dart';
@@ -235,9 +236,7 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
       return true;
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${CourseStrings.of(context).error} $error')),
-        );
+        AppSnackBar.show(context, '${CourseStrings.of(context).error} $error');
       }
       return false;
     }
@@ -285,15 +284,11 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
       );
       if (passed == true && mounted) {
         _completionSent = true;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(CourseStrings.of(context).completed)),
-        );
+        AppSnackBar.show(context, CourseStrings.of(context).completed);
       }
     } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('${CourseStrings.of(context).error} $error')),
-        );
+        AppSnackBar.show(context, '${CourseStrings.of(context).error} $error');
       }
     } finally {
       _quizPromptShowing = false;

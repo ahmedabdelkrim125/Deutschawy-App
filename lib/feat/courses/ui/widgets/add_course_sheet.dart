@@ -5,6 +5,7 @@ import 'package:solar_icons/solar_icons.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_snackbar.dart';
 import '../../data/youtube_course_url.dart';
 import '../../logic/courses_cubit.dart';
 import '../../logic/courses_state.dart';
@@ -39,9 +40,7 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(error.toString())));
+      AppSnackBar.show(context, error.toString());
     }
   }
 

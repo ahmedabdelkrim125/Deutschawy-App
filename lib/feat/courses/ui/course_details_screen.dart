@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../data/course_catalog.dart';
 import '../data/models/course_level.dart';
 import '../data/models/course_lesson.dart';
@@ -27,9 +28,7 @@ class CourseDetailsScreen extends StatelessWidget {
       mode: LaunchMode.externalApplication,
     );
     if (!success && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(CourseStrings.of(context).sourceUnavailable)),
-      );
+      AppSnackBar.show(context, CourseStrings.of(context).sourceUnavailable);
     }
   }
 

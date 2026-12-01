@@ -10,7 +10,9 @@ import '../../../core/const/app_text_styles.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/vocab_entry.dart';
+import '../data/repo/vocab_repo.dart';
 import '../logic/vocab_cubit.dart';
 import '../logic/vocab_state.dart';
 import 'vocab_entry_sheet.dart';
@@ -369,9 +371,7 @@ class _VocabularyViewState extends State<_VocabularyView>
   }
 
   void _showMessage(BuildContext context, String message) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    AppSnackBar.show(context, message);
   }
 }
 
@@ -565,17 +565,23 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
         );
         return;
       }
-      final url = await context.read<VocabCubit>().findAudio(germanText);
+      final audio = await context.read<VocabCubit>().findAudio(germanText);
       if (!mounted) return;
-      if (url == null) {
+      if (audio == null) {
         _message(VocabularyStrings.text(context.strings, 'audioMissing'));
         return;
       }
       await _player.setPlaybackRate(_rate);
-      await _player.play(UrlSource(url));
-    } catch (_) {
+      await _player.play(BytesSource(audio.bytes, mimeType: audio.mimeType));
+    } on AudioNetworkException catch (error) {
+      debugPrint('Human pronunciation request failed: $error');
       if (mounted) {
-        _message(VocabularyStrings.text(context.strings, 'audioMissing'));
+        _message(VocabularyStrings.text(context.strings, 'audioNetworkError'));
+      }
+    } catch (error) {
+      debugPrint('Human pronunciation playback failed: $error');
+      if (mounted) {
+        _message(VocabularyStrings.text(context.strings, 'audioPlaybackError'));
       }
     } finally {
       if (mounted) setState(() => _loadingAudio = false);
@@ -593,7 +599,7 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
   }
 
   void _message(String text) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+    AppSnackBar.show(context, text);
   }
 
   String _languageLabel(VocabularyLanguage language) => switch (language) {

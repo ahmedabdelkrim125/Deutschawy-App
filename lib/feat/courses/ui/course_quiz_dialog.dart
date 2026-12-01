@@ -4,6 +4,7 @@ import 'package:solar_icons/solar_icons.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/course_lesson.dart';
 import 'course_strings.dart';
 
@@ -62,9 +63,7 @@ class _CourseQuizDialogState extends State<CourseQuizDialog> {
     } catch (error) {
       if (mounted) {
         setState(() => _submitting = false);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(error.toString())));
+        AppSnackBar.show(context, error.toString());
       }
     }
   }
