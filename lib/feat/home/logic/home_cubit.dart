@@ -199,6 +199,19 @@ class HomeCubit extends Cubit<HomeState> {
     await _commit(data, now);
   }
 
+  Future<void> addStudyMinutes(int minutes) async {
+    if (minutes <= 0) return;
+    final now = DateTime.now();
+    final key = dayKey(now);
+    final data = state.data.copyWith(
+      minutesByDay: {
+        ...state.data.minutesByDay,
+        key: state.data.minutesOn(now) + minutes,
+      },
+    );
+    await _commit(_touch(data, now), now);
+  }
+
   // ---- quiz / misc -------------------------------------------------------
 
   Future<void> completeQuiz() async {

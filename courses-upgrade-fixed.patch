@@ -1,0 +1,4134 @@
+diff --git a/lib/feat/courses/data/course_continue.dart b/lib/feat/courses/data/course_continue.dart
+new file mode 100644
+index 0000000..23534c8
+--- /dev/null
++++ b/lib/feat/courses/data/course_continue.dart
+@@ -0,0 +1,63 @@
++import 'models/course_lesson.dart';
++import 'models/course_level.dart';
++import 'models/course_track.dart';
++
++class LessonRef {
++  const LessonRef({
++    required this.course,
++    required this.level,
++    required this.lesson,
++  });
++
++  final CourseTrack course;
++  final CourseLevel level;
++  final CourseLesson lesson;
++}
++
++LessonRef? findContinueTarget(List<CourseTrack> courses) {
++  LessonRef? recent;
++  LessonRef? first;
++  for (final course in courses) {
++    for (final level in course.levels) {
++      for (final lesson in level.lessons) {
++        if (lesson.isLocked || lesson.isCompleted) continue;
++        final ref = LessonRef(course: course, level: level, lesson: lesson);
++        first ??= ref;
++        if (lesson.touchedAt > 0 &&
++            (recent == null || lesson.touchedAt > recent.lesson.touchedAt)) {
++          recent = ref;
++        }
++      }
++    }
++  }
++  return recent ?? first;
++}
++
++LessonRef? currentLessonOf(CourseTrack course) {
++  for (final level in course.levels) {
++    for (final lesson in level.lessons) {
++      if (!lesson.isLocked && !lesson.isCompleted) {
++        return LessonRef(course: course, level: level, lesson: lesson);
++      }
++    }
++  }
++  return null;
++}
++
++LessonRef? nextLessonAfter(
++  CourseTrack course,
++  String levelId,
++  String lessonId,
++) {
++  var found = false;
++  for (final level in course.levels) {
++    for (final lesson in level.lessons) {
++      if (found) {
++        if (lesson.isLocked) return null;
++        return LessonRef(course: course, level: level, lesson: lesson);
++      }
++      if (level.id == levelId && lesson.id == lessonId) found = true;
++    }
++  }
++  return null;
++}
+diff --git a/lib/feat/courses/data/models/course_lesson.dart b/lib/feat/courses/data/models/course_lesson.dart
+index 702a3dd..04681cb 100644
+--- a/lib/feat/courses/data/models/course_lesson.dart
++++ b/lib/feat/courses/data/models/course_lesson.dart
+@@ -1,3 +1,5 @@
++import 'watch_coverage.dart';
++
+ class CourseLesson {
+   const CourseLesson({
+     required this.id,
+@@ -9,6 +11,9 @@ class CourseLesson {
+     this.watchedSeconds = 0,
+     this.quizAttempts = 0,
+     this.bestQuizPercent = 0,
++    this.segments = '',
++    this.resumeSeconds = 0,
++    this.touchedAt = 0,
+   });
+ 
+   static const int quizPassPercent = 80;
+@@ -22,6 +27,17 @@ class CourseLesson {
+   final int watchedSeconds;
+   final int quizAttempts;
+   final int bestQuizPercent;
++  final String segments;
++  final int resumeSeconds;
++  final int touchedAt;
++
++  WatchCoverage get coverage => segments.isNotEmpty
++      ? WatchCoverage.decode(segments)
++      : WatchCoverage.upTo(watchedSeconds);
++
++  double get watchedFraction => durationSeconds <= 0
++      ? 0
++      : (watchedSeconds / durationSeconds).clamp(0.0, 1.0).toDouble();
+ 
+   bool get hasWatchedEnough =>
+       durationSeconds > 0 && watchedSeconds >= (durationSeconds * .9).ceil();
+@@ -39,6 +55,9 @@ class CourseLesson {
+     int? watchedSeconds,
+     int? quizAttempts,
+     int? bestQuizPercent,
++    String? segments,
++    int? resumeSeconds,
++    int? touchedAt,
+   }) {
+     return CourseLesson(
+       id: id,
+@@ -50,6 +69,9 @@ class CourseLesson {
+       watchedSeconds: watchedSeconds ?? this.watchedSeconds,
+       quizAttempts: quizAttempts ?? this.quizAttempts,
+       bestQuizPercent: bestQuizPercent ?? this.bestQuizPercent,
++      segments: segments ?? this.segments,
++      resumeSeconds: resumeSeconds ?? this.resumeSeconds,
++      touchedAt: touchedAt ?? this.touchedAt,
+     );
+   }
+ 
+@@ -63,6 +85,9 @@ class CourseLesson {
+     'watchedSeconds': watchedSeconds,
+     'quizAttempts': quizAttempts,
+     'bestQuizPercent': bestQuizPercent,
++    'segments': segments,
++    'resumeSeconds': resumeSeconds,
++    'touchedAt': touchedAt,
+   };
+ 
+   factory CourseLesson.fromJson(Map<String, dynamic> json) => CourseLesson(
+@@ -75,5 +100,8 @@ class CourseLesson {
+     watchedSeconds: (json['watchedSeconds'] as num?)?.toInt() ?? 0,
+     quizAttempts: (json['quizAttempts'] as num?)?.toInt() ?? 0,
+     bestQuizPercent: (json['bestQuizPercent'] as num?)?.toInt() ?? 0,
++    segments: json['segments'] as String? ?? '',
++    resumeSeconds: (json['resumeSeconds'] as num?)?.toInt() ?? 0,
++    touchedAt: (json['touchedAt'] as num?)?.toInt() ?? 0,
+   );
+ }
+diff --git a/lib/feat/courses/data/models/watch_coverage.dart b/lib/feat/courses/data/models/watch_coverage.dart
+new file mode 100644
+index 0000000..e6ebd77
+--- /dev/null
++++ b/lib/feat/courses/data/models/watch_coverage.dart
+@@ -0,0 +1,86 @@
++import 'dart:convert';
++import 'dart:typed_data';
++
++class WatchCoverage {
++  WatchCoverage._(this._bytes);
++
++  factory WatchCoverage.empty() => WatchCoverage._(Uint8List(0));
++
++  factory WatchCoverage.decode(String encoded) {
++    if (encoded.isEmpty) return WatchCoverage.empty();
++    try {
++      return WatchCoverage._(Uint8List.fromList(base64Decode(encoded)));
++    } catch (_) {
++      return WatchCoverage.empty();
++    }
++  }
++
++  factory WatchCoverage.upTo(int seconds) {
++    final coverage = WatchCoverage.empty();
++    coverage.mark(0, seconds);
++    return coverage;
++  }
++
++  Uint8List _bytes;
++  int _count = -1;
++
++  int get seconds {
++    if (_count >= 0) return _count;
++    var total = 0;
++    for (final byte in _bytes) {
++      var value = byte;
++      while (value != 0) {
++        value &= value - 1;
++        total++;
++      }
++    }
++    _count = total;
++    return total;
++  }
++
++  bool has(int second) {
++    if (second < 0) return false;
++    final index = second >> 3;
++    if (index >= _bytes.length) return false;
++    return (_bytes[index] & (1 << (second & 7))) != 0;
++  }
++
++  bool mark(int from, int to) {
++    if (to <= from) return false;
++    final start = from < 0 ? 0 : from;
++    final needed = (to + 7) >> 3;
++    if (needed > _bytes.length) {
++      final grown = Uint8List(needed)..setRange(0, _bytes.length, _bytes);
++      _bytes = grown;
++    }
++    var changed = false;
++    for (var second = start; second < to; second++) {
++      final index = second >> 3;
++      final bit = 1 << (second & 7);
++      if ((_bytes[index] & bit) == 0) {
++        _bytes[index] |= bit;
++        changed = true;
++      }
++    }
++    if (changed) _count = -1;
++    return changed;
++  }
++
++  List<(int, int)> ranges(int limit) {
++    final result = <(int, int)>[];
++    final end = limit < _bytes.length * 8 ? limit : _bytes.length * 8;
++    var start = -1;
++    for (var second = 0; second < end; second++) {
++      if (has(second)) {
++        if (start == -1) start = second;
++      } else if (start != -1) {
++        result.add((start, second));
++        start = -1;
++      }
++    }
++    if (start != -1) result.add((start, end));
++    return result;
++  }
++
++  String encode() => _bytes.isEmpty ? '' : base64Encode(_bytes);
++}
+diff --git a/lib/feat/courses/data/repo/courses_repo.dart b/lib/feat/courses/data/repo/courses_repo.dart
+index 917bab7..1cffdb2 100644
+--- a/lib/feat/courses/data/repo/courses_repo.dart
++++ b/lib/feat/courses/data/repo/courses_repo.dart
+@@ -99,6 +99,9 @@ class CoursesRepo {
+                 watchedSeconds: previous.watchedSeconds,
+                 quizAttempts: previous.quizAttempts,
+                 bestQuizPercent: previous.bestQuizPercent,
++                segments: previous.segments,
++                resumeSeconds: previous.resumeSeconds,
++                touchedAt: previous.touchedAt,
+               ),
+       );
+     }
+@@ -241,6 +244,9 @@ class CoursesRepo {
+           watchedSeconds: previous[lesson.videoId]?.watchedSeconds ?? 0,
+           quizAttempts: previous[lesson.videoId]?.quizAttempts ?? 0,
+           bestQuizPercent: previous[lesson.videoId]?.bestQuizPercent ?? 0,
++          segments: previous[lesson.videoId]?.segments ?? '',
++          resumeSeconds: previous[lesson.videoId]?.resumeSeconds ?? 0,
++          touchedAt: previous[lesson.videoId]?.touchedAt ?? 0,
+         ),
+     ];
+ 
+diff --git a/lib/feat/courses/logic/courses_cubit.dart b/lib/feat/courses/logic/courses_cubit.dart
+index 9288d84..7defddd 100644
+--- a/lib/feat/courses/logic/courses_cubit.dart
++++ b/lib/feat/courses/logic/courses_cubit.dart
+@@ -104,6 +104,53 @@ class CoursesCubit extends Cubit<CoursesState> {
+     );
+   }
+ 
++  Future<void> recordPlayback({
++    required String courseId,
++    required String levelId,
++    required String lessonId,
++    required String segments,
++    required int watchedSeconds,
++    required int resumeSeconds,
++    required int durationSeconds,
++  }) async {
++    final (course, levelIndex, lessonIndex, lesson) = _findLesson(
++      courseId,
++      levelId,
++      lessonId,
++    );
++    if (lesson.isLocked) return;
++    final touched = DateTime.now().millisecondsSinceEpoch;
++    if (lesson.isCompleted) {
++      await _replaceLesson(
++        course,
++        levelIndex,
++        lessonIndex,
++        lesson.copyWith(resumeSeconds: resumeSeconds, touchedAt: touched),
++      );
++      return;
++    }
++    final duration = durationSeconds > 0
++        ? durationSeconds
++        : lesson.durationSeconds;
++    var watched = watchedSeconds < 0 ? 0 : watchedSeconds;
++    if (duration > 0 && watched > duration) watched = duration;
++    if (watched < lesson.watchedSeconds) watched = lesson.watchedSeconds;
++    await _replaceLesson(
++      course,
++      levelIndex,
++      lessonIndex,
++      lesson.copyWith(
++        durationSeconds: duration,
++        watchedSeconds: watched,
++        segments: segments,
++        resumeSeconds: resumeSeconds,
++        touchedAt: touched,
++      ),
++    );
++  }
++
++  Future<void> addStudyMinutes(int minutes) => _homeCubit.addStudyMinutes(minutes);
++
+   Future<bool> submitLessonQuiz({
+     required String courseId,
+     required String levelId,
+@@ -145,7 +192,7 @@ class CoursesCubit extends Cubit<CoursesState> {
+         title: course.title,
+         totalLectures: updatedCourse.totalLessons,
+         totalHours: updatedCourse.totalHours,
+-        minutes: (lesson.durationSeconds * .9 / 60).ceil().clamp(1, 9999),
++        minutes: 0,
+       );
+     }
+     return passed;
+diff --git a/lib/feat/courses/ui/course_details_screen.dart b/lib/feat/courses/ui/course_details_screen.dart
+index 05b843e..80bdec1 100644
+--- a/lib/feat/courses/ui/course_details_screen.dart
++++ b/lib/feat/courses/ui/course_details_screen.dart
+@@ -8,30 +8,46 @@ import '../../../core/theme/app_palette.dart';
+ import '../../../core/utils/responsive_extension.dart';
+ import '../../../core/widgets/app_snackbar.dart';
+ import '../data/course_catalog.dart';
++import '../data/course_continue.dart';
+ import '../data/models/course_level.dart';
+ import '../data/models/course_lesson.dart';
+ import '../data/models/course_track.dart';
+ import '../logic/courses_cubit.dart';
+ import '../logic/courses_state.dart';
++import 'course_navigation.dart';
+ import 'course_strings.dart';
+-import 'widgets/course_progress_bar.dart';
+-import 'youtube_video_screen.dart';
++import 'widgets/course_motion.dart';
++import 'widgets/watch_ring.dart';
+ 
+-class CourseDetailsScreen extends StatelessWidget {
++class CourseDetailsScreen extends StatefulWidget {
+   const CourseDetailsScreen({super.key, required this.courseId});
+ 
+   final String courseId;
+ 
+-  Future<void> _openLink(BuildContext context, String link) async {
++  @override
++  State<CourseDetailsScreen> createState() => _CourseDetailsScreenState();
++}
++
++class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
++  final Set<String> _expanded = {};
++  bool _seeded = false;
++
++  Future<void> _openLink(String link) async {
+     final success = await launchUrl(
+       Uri.parse(link),
+       mode: LaunchMode.externalApplication,
+     );
+-    if (!success && context.mounted) {
++    if (!success && mounted) {
+       AppSnackBar.show(context, CourseStrings.of(context).sourceUnavailable);
+     }
+   }
+ 
++  void _toggle(String levelId) {
++    setState(() {
++      if (!_expanded.remove(levelId)) _expanded.add(levelId);
++    });
++  }
++
+   @override
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+@@ -51,51 +67,39 @@ class CourseDetailsScreen extends StatelessWidget {
+         top: false,
+         child: BlocBuilder<CoursesCubit, CoursesState>(
+           builder: (context, state) {
+-            final course = context.read<CoursesCubit>().courseById(courseId);
++            final course = context.read<CoursesCubit>().courseById(
++              widget.courseId,
++            );
+             if (course == null) {
+               return Center(child: Text(strings.noLessons));
+             }
++            final current = currentLessonOf(course);
++            if (!_seeded && course.levels.isNotEmpty) {
++              _seeded = true;
++              _expanded.add(current?.level.id ?? course.levels.first.id);
++            }
++
+             return AdaptiveContentWrapper(
+-              child: ListView(
+-                padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 32.h),
+-                children: [
+-                  _CourseSummary(course: course),
+-                  SizedBox(height: 18.h),
++              child: CustomScrollView(
++                physics: const BouncingScrollPhysics(),
++                slivers: [
++                  SliverPadding(
++                    padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 16.h),
++                    sliver: SliverToBoxAdapter(
++                      child: Reveal(child: _CourseSummary(course: course)),
++                    ),
++                  ),
+                   for (var index = 0; index < course.levels.length; index++)
+-                    Padding(
+-                      padding: EdgeInsets.only(bottom: 12.h),
+-                      child: _LevelCard(
+-                        course: course,
+-                        level: course.levels[index],
+-                        locked: course.isLevelLocked(index),
+-                        loading: state.loading,
+-                        onRetry: () => context
+-                            .read<CoursesCubit>()
+-                            .refreshPlaylists(onlyMissing: true),
+-                        onOpenLesson: (lesson) => Navigator.of(context).push(
+-                          MaterialPageRoute<void>(
+-                            builder: (_) => BlocProvider.value(
+-                              value: context.read<CoursesCubit>(),
+-                              child: YoutubeVideoScreen(
+-                                courseId: course.id,
+-                                levelId: course.levels[index].id,
+-                                lesson: lesson,
+-                              ),
+-                            ),
+-                          ),
+-                        ),
+-                        onOpenSource: course.levels[index].sourceUrl == null
+-                            ? null
+-                            : () => _openLink(
+-                                context,
+-                                course.levels[index].sourceUrl!,
+-                              ),
+-                        onOpenVhs: course.id == 'german-government'
+-                            ? () =>
+-                                  _openLink(context, CourseCatalog.vhsPortalUrl)
+-                            : null,
+-                      ),
++                    ..._levelSlivers(
++                      context,
++                      course: course,
++                      level: course.levels[index],
++                      index: index,
++                      locked: course.isLevelLocked(index),
++                      loading: state.loading,
++                      currentId: current?.lesson.id,
+                     ),
++                  SliverToBoxAdapter(child: SizedBox(height: 32.h)),
+                 ],
+               ),
+             );
+@@ -104,6 +108,92 @@ class CourseDetailsScreen extends StatelessWidget {
+       ),
+     );
+   }
++
++  List<Widget> _levelSlivers(
++    BuildContext context, {
++    required CourseTrack course,
++    required CourseLevel level,
++    required int index,
++    required bool locked,
++    required bool loading,
++    required String? currentId,
++  }) {
++    final strings = CourseStrings.of(context);
++    final open = _expanded.contains(level.id) && !locked;
++    return [
++      SliverPadding(
++        padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 10.h),
++        sliver: SliverToBoxAdapter(
++          child: Reveal(
++            index: index + 1,
++            child: _LevelHeader(
++              level: level,
++              locked: locked,
++              open: open,
++              onTap: locked ? null : () => _toggle(level.id),
++            ),
++          ),
++        ),
++      ),
++      if (open && level.sourceUrl != null)
++        SliverPadding(
++          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 10.h),
++          sliver: SliverToBoxAdapter(
++            child: Column(
++              children: [
++                _SourceButton(
++                  icon: SolarIconsOutline.global,
++                  label: strings.dwSource,
++                  onTap: () => _openLink(level.sourceUrl!),
++                ),
++                if (course.id == 'german-government') ...[
++                  SizedBox(height: 8.h),
++                  _SourceButton(
++                    icon: SolarIconsOutline.squareAcademicCap,
++                    label: strings.vhsSource,
++                    onTap: () => _openLink(CourseCatalog.vhsPortalUrl),
++                  ),
++                ],
++              ],
++            ),
++          ),
++        ),
++      if (open && level.lessons.isEmpty)
++        SliverPadding(
++          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 12.h),
++          sliver: SliverToBoxAdapter(
++            child: _EmptyLevel(
++              loading: loading,
++              onRetry: () => context.read<CoursesCubit>().refreshPlaylists(
++                onlyMissing: true,
++              ),
++            ),
++          ),
++        ),
++      if (open && level.lessons.isNotEmpty)
++        SliverPadding(
++          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 8.h),
++          sliver: SliverList.builder(
++            itemCount: level.lessons.length,
++            itemBuilder: (context, i) {
++              final lesson = level.lessons[i];
++              final tile = _LessonTile(
++                number: i + 1,
++                lesson: lesson,
++                current: lesson.id == currentId,
++                onTap: () => openLesson(
++                  context,
++                  courseId: course.id,
++                  levelId: level.id,
++                  lesson: lesson,
++                ),
++              );
++              return i < 8 ? Reveal(index: i, dy: 12, child: tile) : tile;
++            },
++          ),
++        ),
++    ];
++  }
+ }
+ 
+ class _CourseSummary extends StatelessWidget {
+@@ -115,46 +205,90 @@ class _CourseSummary extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+     final strings = CourseStrings.of(context);
+-    final doneHours = course.completedHours;
+-    final totalHours = course.totalHours;
++    final isDark = Theme.of(context).brightness == Brightness.dark;
++    final deep = Color.lerp(palette.accent, Colors.black, .38) ?? palette.accent;
++    final percent = (course.progress * 100).round();
+ 
+     return Container(
+       padding: EdgeInsets.all(18.r),
+       decoration: BoxDecoration(
+-        color: palette.card,
+-        borderRadius: BorderRadius.circular(22.r),
++        borderRadius: BorderRadius.circular(26.r),
++        gradient: LinearGradient(
++          begin: AlignmentDirectional.topStart,
++          end: AlignmentDirectional.bottomEnd,
++          colors: isDark
++              ? [palette.card, palette.card]
++              : [palette.accent, deep],
++        ),
++        border: isDark ? Border.all(color: palette.border) : null,
+         boxShadow: [
+           BoxShadow(
+-            color: Colors.black.withValues(alpha: .05),
+-            blurRadius: 16.r,
+-            offset: Offset(0, 5.h),
++            color: palette.accent.withValues(alpha: isDark ? .12 : .30),
++            blurRadius: 24.r,
++            offset: Offset(0, 10.h),
+           ),
+         ],
+       ),
+-      child: Column(
+-        crossAxisAlignment: CrossAxisAlignment.start,
++      child: Row(
+         children: [
+-          Text(course.title, style: AppTextStyles.cardTitle(context)),
+-          SizedBox(height: 5.h),
+-          Text(course.subtitle, style: AppTextStyles.caption(context)),
+-          SizedBox(height: 18.h),
+-          CourseProgressBar(value: course.progress),
+-          SizedBox(height: 9.h),
+-          Row(
+-            children: [
+-              Expanded(
+-                child: Text(
+-                  '${strings.progress} · ${(course.progress * 100).round()}%',
+-                  style: AppTextStyles.fieldLabel(
+-                    context,
+-                  ).copyWith(color: palette.accent, fontSize: 13.sp),
+-                ),
++          WatchRing(
++            value: course.progress,
++            size: 78,
++            stroke: 8,
++            color: isDark ? palette.accent : Colors.white,
++            trackColor: isDark
++                ? palette.accent.withValues(alpha: .14)
++                : Colors.white.withValues(alpha: .25),
++            child: Text(
++              '$percent%',
++              style: AppTextStyles.fieldLabel(context).copyWith(
++                color: isDark ? palette.accent : Colors.white,
++                fontSize: 15.sp,
++                fontWeight: FontWeight.w800,
+               ),
+-              Text(
+-                '${doneHours.toStringAsFixed(1)} ${strings.hoursDone} ${strings.hoursTotal} ${totalHours.toStringAsFixed(1)} ${strings.hours}',
+-                style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
+-              ),
+-            ],
++            ),
++          ),
++          SizedBox(width: 16.w),
++          Expanded(
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              children: [
++                Text(
++                  course.title,
++                  maxLines: 2,
++                  overflow: TextOverflow.ellipsis,
++                  style: AppTextStyles.fieldLabel(context).copyWith(
++                    color: isDark ? palette.text : Colors.white,
++                    fontSize: 17.sp,
++                    fontWeight: FontWeight.w800,
++                    height: 1.35,
++                  ),
++                ),
++                SizedBox(height: 6.h),
++                Text(
++                  strings.lessonsDone(
++                    course.completedLessons,
++                    course.totalLessons,
++                  ),
++                  style: AppTextStyles.caption(context).copyWith(
++                    color: isDark
++                        ? palette.textSecondary
++                        : Colors.white.withValues(alpha: .85),
++                    fontSize: 12.sp,
++                  ),
++                ),
++                SizedBox(height: 2.h),
++                Text(
++                  '${course.completedHours.toStringAsFixed(1)} ${strings.hoursDone} ${strings.hoursTotal} ${course.totalHours.toStringAsFixed(1)} ${strings.hours}',
++                  style: AppTextStyles.caption(context).copyWith(
++                    color: isDark
++                        ? palette.textSecondary
++                        : Colors.white.withValues(alpha: .85),
++                    fontSize: 11.sp,
++                  ),
++                ),
++              ],
++            ),
+           ),
+         ],
+       ),
+@@ -162,123 +296,132 @@ class _CourseSummary extends StatelessWidget {
+   }
+ }
+ 
+-class _LevelCard extends StatelessWidget {
+-  const _LevelCard({
+-    required this.course,
++class _LevelHeader extends StatelessWidget {
++  const _LevelHeader({
+     required this.level,
+     required this.locked,
+-    required this.loading,
+-    required this.onRetry,
+-    required this.onOpenLesson,
+-    required this.onOpenSource,
+-    required this.onOpenVhs,
++    required this.open,
++    required this.onTap,
+   });
+ 
+-  final CourseTrack course;
+   final CourseLevel level;
+   final bool locked;
++  final bool open;
++  final VoidCallback? onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = CourseStrings.of(context);
++
++    return Pressable(
++      onTap: onTap,
++      child: Container(
++        padding: EdgeInsets.all(14.r),
++        decoration: BoxDecoration(
++          color: palette.card,
++          borderRadius: BorderRadius.circular(22.r),
++          border: Border.all(
++            color: open ? palette.accent.withValues(alpha: .45) : palette.border,
++          ),
++        ),
++        child: Row(
++          children: [
++            WatchRing(
++              value: locked ? 0 : level.progress,
++              size: 46,
++              stroke: 5,
++              child: Icon(
++                locked ? SolarIconsBold.lock : SolarIconsBold.playCircle,
++                size: 18.r,
++                color: locked ? palette.hint : palette.accent,
++              ),
++            ),
++            SizedBox(width: 12.w),
++            Expanded(
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.start,
++                children: [
++                  Text(
++                    level.title,
++                    maxLines: 2,
++                    overflow: TextOverflow.ellipsis,
++                    style: AppTextStyles.fieldLabel(context).copyWith(
++                      fontSize: 15.sp,
++                      color: locked ? palette.textSecondary : palette.text,
++                    ),
++                  ),
++                  SizedBox(height: 2.h),
++                  Text(
++                    locked
++                        ? strings.locked
++                        : '${level.lessons.length} ${strings.lessons} · ${(level.progress * 100).round()}%',
++                    style: AppTextStyles.caption(
++                      context,
++                    ).copyWith(fontSize: 12.sp),
++                  ),
++                ],
++              ),
++            ),
++            if (!locked)
++              AnimatedRotation(
++                turns: open ? .5 : 0,
++                duration: const Duration(milliseconds: 260),
++                curve: Curves.easeOutCubic,
++                child: Icon(
++                  SolarIconsOutline.altArrowDown,
++                  color: palette.textSecondary,
++                  size: 22.r,
++                ),
++              ),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class _EmptyLevel extends StatelessWidget {
++  const _EmptyLevel({required this.loading, required this.onRetry});
++
+   final bool loading;
+   final VoidCallback onRetry;
+-  final ValueChanged<CourseLesson> onOpenLesson;
+-  final VoidCallback? onOpenSource;
+-  final VoidCallback? onOpenVhs;
+ 
+   @override
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+     final strings = CourseStrings.of(context);
+-
+     return Container(
++      padding: EdgeInsets.all(14.r),
+       decoration: BoxDecoration(
+         color: palette.card,
+-        borderRadius: BorderRadius.circular(20.r),
+-        boxShadow: [
+-          BoxShadow(
+-            color: Colors.black.withValues(alpha: .035),
+-            blurRadius: 12.r,
+-            offset: Offset(0, 3.h),
+-          ),
+-        ],
++        borderRadius: BorderRadius.circular(18.r),
++        border: Border.all(color: palette.border),
+       ),
+-      child: Theme(
+-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+-        child: ExpansionTile(
+-          enabled: !locked,
+-          tilePadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 3.h),
+-          childrenPadding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 12.h),
+-          iconColor: palette.accent,
+-          collapsedIconColor: palette.textSecondary,
+-          trailing: locked
+-              ? Icon(SolarIconsBold.lock, color: palette.hint, size: 20.r)
+-              : null,
+-          title: Text(
+-            level.title,
+-            style: AppTextStyles.fieldLabel(context).copyWith(
+-              fontSize: 15.sp,
+-              color: locked ? palette.textSecondary : palette.text,
++      child: Column(
++        children: [
++          if (loading)
++            Padding(
++              padding: EdgeInsets.only(bottom: 10.h),
++              child: LinearProgressIndicator(
++                color: palette.accent,
++                backgroundColor: palette.accent.withValues(alpha: .12),
++              ),
+             ),
++          Text(
++            loading ? strings.loading : strings.noLessons,
++            style: AppTextStyles.caption(context),
++            textAlign: TextAlign.center,
+           ),
+-          subtitle: Text(
+-            locked
+-                ? strings.locked
+-                : '${level.lessons.length} ${strings.lessons} · ${(level.progress * 100).round()}%',
+-            style: AppTextStyles.caption(context).copyWith(fontSize: 12.sp),
+-          ),
+-          children: [
+-            if (!locked && level.sourceUrl != null) ...[
+-              _SourceButton(
+-                icon: SolarIconsOutline.global,
+-                label: strings.dwSource,
+-                onTap: onOpenSource!,
+-              ),
+-              SizedBox(height: 8.h),
+-              _SourceButton(
+-                icon: SolarIconsOutline.squareAcademicCap,
+-                label: strings.vhsSource,
+-                onTap: onOpenVhs!,
+-              ),
+-              SizedBox(height: 10.h),
+-            ],
+-            if (level.lessons.isEmpty)
+-              Padding(
+-                padding: EdgeInsets.all(12.r),
+-                child: Column(
+-                  children: [
+-                    if (loading)
+-                      Padding(
+-                        padding: EdgeInsets.only(bottom: 10.h),
+-                        child: LinearProgressIndicator(
+-                          color: palette.accent,
+-                          backgroundColor: palette.accent.withValues(
+-                            alpha: .12,
+-                          ),
+-                        ),
+-                      ),
+-                    Text(
+-                      loading ? strings.loading : strings.noLessons,
+-                      style: AppTextStyles.caption(context),
+-                      textAlign: TextAlign.center,
+-                    ),
+-                    if (!loading) ...[
+-                      SizedBox(height: 8.h),
+-                      TextButton.icon(
+-                        onPressed: onRetry,
+-                        icon: const Icon(SolarIconsOutline.refresh),
+-                        label: Text(strings.refresh),
+-                      ),
+-                    ],
+-                  ],
+-                ),
+-              )
+-            else
+-              for (var index = 0; index < level.lessons.length; index++)
+-                _LessonTile(
+-                  number: index + 1,
+-                  lesson: level.lessons[index],
+-                  onTap: () => onOpenLesson(level.lessons[index]),
+-                ),
++          if (!loading) ...[
++            SizedBox(height: 8.h),
++            TextButton.icon(
++              onPressed: onRetry,
++              icon: const Icon(SolarIconsOutline.refresh),
++              label: Text(strings.refresh),
++            ),
+           ],
+-        ),
++        ],
+       ),
+     );
+   }
+@@ -298,15 +441,18 @@ class _SourceButton extends StatelessWidget {
+   @override
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+-    return OutlinedButton.icon(
+-      onPressed: onTap,
+-      icon: Icon(icon, size: 18.r),
+-      label: Text(label),
+-      style: OutlinedButton.styleFrom(
+-        foregroundColor: palette.accent,
+-        side: BorderSide(color: palette.accent.withValues(alpha: .35)),
+-        shape: RoundedRectangleBorder(
+-          borderRadius: BorderRadius.circular(13.r),
++    return SizedBox(
++      width: double.infinity,
++      child: OutlinedButton.icon(
++        onPressed: onTap,
++        icon: Icon(icon, size: 18.r),
++        label: Text(label),
++        style: OutlinedButton.styleFrom(
++          foregroundColor: palette.accent,
++          side: BorderSide(color: palette.accent.withValues(alpha: .35)),
++          shape: RoundedRectangleBorder(
++            borderRadius: BorderRadius.circular(14.r),
++          ),
+         ),
+       ),
+     );
+@@ -317,11 +463,13 @@ class _LessonTile extends StatelessWidget {
+   const _LessonTile({
+     required this.number,
+     required this.lesson,
++    required this.current,
+     required this.onTap,
+   });
+ 
+   final int number;
+   final CourseLesson lesson;
++  final bool current;
+   final VoidCallback onTap;
+ 
+   String _duration(int seconds) {
+@@ -340,50 +488,118 @@ class _LessonTile extends StatelessWidget {
+     final palette = context.colors;
+     final strings = CourseStrings.of(context);
+     final enabled = !lesson.isLocked;
+-    final icon = lesson.isCompleted
+-        ? SolarIconsBold.checkCircle
++    final partial = !lesson.isCompleted && lesson.watchedSeconds > 0;
++
++    final badgeColor = lesson.isLocked ? palette.hint : palette.accent;
++    final Widget badgeChild = lesson.isCompleted
++        ? Icon(SolarIconsBold.checkCircle, size: 20.r, color: Colors.white)
+         : lesson.isLocked
+-        ? SolarIconsBold.lock
+-        : SolarIconsBold.playCircle;
++        ? Icon(SolarIconsBold.lock, size: 16.r, color: Colors.white)
++        : current
++        ? Icon(SolarIconsBold.play, size: 16.r, color: Colors.white)
++        : Text(
++            '$number',
++            style: AppTextStyles.fieldLabel(
++              context,
++            ).copyWith(color: palette.accent, fontSize: 13.sp),
++          );
++    final filledBadge = lesson.isCompleted || lesson.isLocked || current;
++
++    final status = lesson.isLocked
++        ? strings.locked
++        : lesson.isCompleted
++        ? '${strings.completed} · ${lesson.bestQuizPercent}%'
++        : lesson.hasWatchedEnough
++        ? strings.quizNeeded
++        : partial
++        ? '${(lesson.watchedFraction * 100).round()}%'
++        : current
++        ? strings.currentLesson
++        : '${strings.lesson} $number';
+ 
+     return Padding(
+-      padding: EdgeInsets.only(bottom: 5.h),
+-      child: Material(
+-        color: lesson.isCompleted
+-            ? palette.accent.withValues(alpha: .055)
+-            : Colors.transparent,
+-        borderRadius: BorderRadius.circular(13.r),
+-        child: ListTile(
+-          enabled: enabled,
+-          onTap: enabled ? onTap : null,
+-          dense: true,
+-          leading: Icon(
+-            icon,
+-            color: lesson.isLocked ? palette.hint : palette.accent,
+-            size: 22.r,
+-          ),
+-          title: Text(
+-            lesson.title,
+-            maxLines: 2,
+-            overflow: TextOverflow.ellipsis,
+-            style: AppTextStyles.fieldText(context).copyWith(
+-              color: lesson.isLocked ? palette.textSecondary : palette.text,
+-              fontSize: 13.sp,
+-            ),
+-          ),
+-          subtitle: Text(
+-            lesson.isLocked
+-                ? strings.locked
++      padding: EdgeInsets.only(bottom: 8.h),
++      child: Pressable(
++        onTap: enabled ? onTap : null,
++        child: AnimatedContainer(
++          duration: const Duration(milliseconds: 250),
++          padding: EdgeInsets.all(12.r),
++          decoration: BoxDecoration(
++            color: current
++                ? palette.accent.withValues(alpha: .08)
+                 : lesson.isCompleted
+-                ? strings.completed
+-                : lesson.hasWatchedEnough
+-                ? strings.quizNeeded
+-                : '${strings.lesson} $number',
+-            style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
++                ? palette.accent.withValues(alpha: .04)
++                : palette.card,
++            borderRadius: BorderRadius.circular(18.r),
++            border: Border.all(
++              color: current
++                  ? palette.accent.withValues(alpha: .55)
++                  : palette.border,
++            ),
+           ),
+-          trailing: Text(
+-            _duration(lesson.durationSeconds),
+-            style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
++          child: Row(
++            children: [
++              Container(
++                width: 38.r,
++                height: 38.r,
++                alignment: Alignment.center,
++                decoration: BoxDecoration(
++                  shape: BoxShape.circle,
++                  color: filledBadge
++                      ? badgeColor
++                      : palette.accent.withValues(alpha: .10),
++                ),
++                child: badgeChild,
++              ),
++              SizedBox(width: 12.w),
++              Expanded(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    Text(
++                      lesson.title,
++                      maxLines: 2,
++                      overflow: TextOverflow.ellipsis,
++                      style: AppTextStyles.fieldText(context).copyWith(
++                        color: lesson.isLocked
++                            ? palette.textSecondary
++                            : palette.text,
++                        fontSize: 13.sp,
++                        fontWeight: FontWeight.w600,
++                      ),
++                    ),
++                    SizedBox(height: 4.h),
++                    if (partial) ...[
++                      ClipRRect(
++                        borderRadius: BorderRadius.circular(99.r),
++                        child: LinearProgressIndicator(
++                          value: lesson.watchedFraction,
++                          minHeight: 4.h,
++                          color: palette.accent,
++                          backgroundColor: palette.accent.withValues(
++                            alpha: .14,
++                          ),
++                        ),
++                      ),
++                      SizedBox(height: 5.h),
++                    ],
++                    Text(
++                      status,
++                      style: AppTextStyles.caption(
++                        context,
++                      ).copyWith(fontSize: 11.sp),
++                    ),
++                  ],
++                ),
++              ),
++              SizedBox(width: 8.w),
++              Text(
++                _duration(lesson.durationSeconds),
++                style: AppTextStyles.caption(
++                  context,
++                ).copyWith(fontSize: 11.sp),
++              ),
++            ],
+           ),
+         ),
+       ),
+diff --git a/lib/feat/courses/ui/course_navigation.dart b/lib/feat/courses/ui/course_navigation.dart
+new file mode 100644
+index 0000000..b40c328
+--- /dev/null
++++ b/lib/feat/courses/ui/course_navigation.dart
+@@ -0,0 +1,68 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_bloc/flutter_bloc.dart';
++
++import '../data/models/course_lesson.dart';
++import '../logic/courses_cubit.dart';
++import 'course_details_screen.dart';
++import 'youtube_video_screen.dart';
++
++Route<T> courseRoute<T>(Widget page) {
++  return PageRouteBuilder<T>(
++    transitionDuration: const Duration(milliseconds: 340),
++    reverseTransitionDuration: const Duration(milliseconds: 260),
++    pageBuilder: (_, _, _) => page,
++    transitionsBuilder: (_, animation, _, child) {
++      final curved = CurvedAnimation(
++        parent: animation,
++        curve: Curves.easeOutCubic,
++      );
++      return FadeTransition(
++        opacity: curved,
++        child: SlideTransition(
++          position: Tween<Offset>(
++            begin: const Offset(0, .04),
++            end: Offset.zero,
++          ).animate(curved),
++          child: child,
++        ),
++      );
++    },
++  );
++}
++
++void openCourse(BuildContext context, String courseId) {
++  final cubit = context.read<CoursesCubit>();
++  Navigator.of(context).push(
++    courseRoute<void>(
++      BlocProvider.value(
++        value: cubit,
++        child: CourseDetailsScreen(courseId: courseId),
++      ),
++    ),
++  );
++}
++
++void openLesson(
++  BuildContext context, {
++  required String courseId,
++  required String levelId,
++  required CourseLesson lesson,
++  bool replace = false,
++}) {
++  final cubit = context.read<CoursesCubit>();
++  final route = courseRoute<void>(
++    BlocProvider.value(
++      value: cubit,
++      child: YoutubeVideoScreen(
++        courseId: courseId,
++        levelId: levelId,
++        lesson: lesson,
++      ),
++    ),
++  );
++  if (replace) {
++    Navigator.of(context).pushReplacement(route);
++  } else {
++    Navigator.of(context).push(route);
++  }
++}
+diff --git a/lib/feat/courses/ui/course_strings.dart b/lib/feat/courses/ui/course_strings.dart
+index ba3f423..14531de 100644
+--- a/lib/feat/courses/ui/course_strings.dart
++++ b/lib/feat/courses/ui/course_strings.dart
+@@ -57,6 +57,19 @@ class CourseStrings {
+   String get preparingVideo => _value('preparingVideo');
+   String get fullScreen => _value('fullScreen');
+   String get exitFullScreen => _value('exitFullScreen');
++  String get continueWatching => _value('continueWatching');
++  String get nextLesson => _value('nextLesson');
++  String get coverageHint => _value('coverageHint');
++  String get lessonDone => _value('lessonDone');
++  String get startWatching => _value('startWatching');
++  String get currentLesson => _value('currentLesson');
++  String get quizReady => _value('quizReady');
++  String get resumeLabel => _value('resumeLabel');
++  String get minutesShort => _value('minutesShort');
++  String watchedOf(int a, int b) =>
++      _value('watchedOf').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
++  String lessonsDone(int a, int b) =>
++      _value('lessonsDone').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
+ 
+   static const Map<String, Map<String, String>> _values = {
+     'ar': {
+@@ -107,6 +120,17 @@ class CourseStrings {
+       'preparingVideo': 'جاري تجهيز الفيديو...',
+       'fullScreen': 'ملء الشاشة',
+       'exitFullScreen': 'الخروج من ملء الشاشة',
++      'continueWatching': 'كمّل المشاهدة',
++      'nextLesson': 'الدرس التالي',
++      'coverageHint': 'الأجزاء الملوّنة هي اللي شفتها فعلاً',
++      'lessonDone': 'أحسنت! خلّصت الدرس',
++      'startWatching': 'ابدأ المشاهدة',
++      'currentLesson': 'الحالي',
++      'quizReady': 'جاهز للاختبار',
++      'resumeLabel': 'هتكمّل من',
++      'minutesShort': 'د',
++      'watchedOf': 'شاهدت {a} من {b} دقيقة',
++      'lessonsDone': '{a} من {b} درس',
+     },
+     'en': {
+       'title': 'My courses',
+@@ -156,6 +180,17 @@ class CourseStrings {
+       'preparingVideo': 'Preparing video...',
+       'fullScreen': 'Full screen',
+       'exitFullScreen': 'Exit full screen',
++      'continueWatching': 'Continue watching',
++      'nextLesson': 'Next lesson',
++      'coverageHint': 'Colored parts are what you actually watched',
++      'lessonDone': 'Great job! Lesson complete',
++      'startWatching': 'Start watching',
++      'currentLesson': 'Current',
++      'quizReady': 'Ready for the quiz',
++      'resumeLabel': 'Resumes at',
++      'minutesShort': 'm',
++      'watchedOf': 'Watched {a} of {b} min',
++      'lessonsDone': '{a} of {b} lessons',
+     },
+     'de': {
+       'title': 'Meine Kurse',
+@@ -205,6 +240,17 @@ class CourseStrings {
+       'preparingVideo': 'Video wird vorbereitet...',
+       'fullScreen': 'Vollbild',
+       'exitFullScreen': 'Vollbild beenden',
++      'continueWatching': 'Weiterschauen',
++      'nextLesson': 'Nächste Lektion',
++      'coverageHint': 'Farbige Teile hast du wirklich gesehen',
++      'lessonDone': 'Super! Lektion abgeschlossen',
++      'startWatching': 'Jetzt ansehen',
++      'currentLesson': 'Aktuell',
++      'quizReady': 'Bereit für den Test',
++      'resumeLabel': 'Weiter bei',
++      'minutesShort': 'Min.',
++      'watchedOf': '{a} von {b} Min. gesehen',
++      'lessonsDone': '{a} von {b} Lektionen',
+     },
+   };
+ }
+diff --git a/lib/feat/courses/ui/courses_screen.dart b/lib/feat/courses/ui/courses_screen.dart
+index 90ee648..77973d2 100644
+--- a/lib/feat/courses/ui/courses_screen.dart
++++ b/lib/feat/courses/ui/courses_screen.dart
+@@ -3,17 +3,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
+ import 'package:skeletonizer/skeletonizer.dart';
+ import 'package:solar_icons/solar_icons.dart';
+ 
+-import '../../../core/const/app_colors.dart';
+ import '../../../core/const/app_text_styles.dart';
+ import '../../../core/theme/app_palette.dart';
+ import '../../../core/utils/responsive_extension.dart';
++import '../data/course_continue.dart';
+ import '../data/models/course_track.dart';
+ import '../logic/courses_cubit.dart';
+ import '../logic/courses_state.dart';
++import 'course_navigation.dart';
+ import 'course_strings.dart';
+-import 'course_details_screen.dart';
+ import 'widgets/add_course_sheet.dart';
+-import 'widgets/course_progress_bar.dart';
++import 'widgets/coverage_bar.dart';
++import 'widgets/course_motion.dart';
++import 'widgets/watch_ring.dart';
+ 
+ class CoursesScreen extends StatelessWidget {
+   const CoursesScreen({super.key});
+@@ -53,29 +55,35 @@ class _CoursesView extends StatelessWidget {
+         child: AdaptiveContentWrapper(
+           child: BlocBuilder<CoursesCubit, CoursesState>(
+             builder: (context, state) {
++              final target = findContinueTarget(state.courses);
+               return CustomScrollView(
+                 physics: const BouncingScrollPhysics(),
+                 slivers: [
+                   SliverPadding(
+                     padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 0),
+                     sliver: SliverToBoxAdapter(
+-                      child: _CoursesHeader(
+-                        onAdd: () => _addCourse(context),
+-                        onRefresh: () =>
+-                            context.read<CoursesCubit>().refreshPlaylists(),
++                      child: Reveal(
++                        child: _CoursesHeader(
++                          loading: state.loading,
++                          onRefresh: () =>
++                              context.read<CoursesCubit>().refreshPlaylists(),
++                        ),
+                       ),
+                     ),
+                   ),
+                   if (state.loading)
+                     SliverPadding(
+-                      padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 0),
++                      padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 0),
+                       sliver: SliverToBoxAdapter(
+-                        child: LinearProgressIndicator(
+-                          color: palette.accent,
+-                          backgroundColor: palette.accent.withValues(
+-                            alpha: .12,
++                        child: ClipRRect(
++                          borderRadius: BorderRadius.circular(99.r),
++                          child: LinearProgressIndicator(
++                            color: palette.accent,
++                            backgroundColor: palette.accent.withValues(
++                              alpha: .12,
++                            ),
++                            minHeight: 3,
+                           ),
+-                          minHeight: 3,
+                         ),
+                       ),
+                     ),
+@@ -90,14 +98,35 @@ class _CoursesView extends StatelessWidget {
+                         ),
+                       ),
+                     ),
++                  if (target != null)
++                    SliverPadding(
++                      padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 0),
++                      sliver: SliverToBoxAdapter(
++                        child: Reveal(
++                          index: 1,
++                          child: _ContinueHero(target: target),
++                        ),
++                      ),
++                    ),
++                  SliverPadding(
++                    padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
++                    sliver: SliverToBoxAdapter(
++                      child: Reveal(
++                        index: 2,
++                        child: _AddCourseButton(
++                          onTap: () => _addCourse(context),
++                        ),
++                      ),
++                    ),
++                  ),
+                   if (state.courses.isEmpty && !state.loaded)
+                     SliverPadding(
+                       padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 0),
+                       sliver: SliverToBoxAdapter(
+                         child: Skeletonizer(
+                           effect: SolidColorEffect(color: palette.border),
+-                          child: Column(
+-                            children: const [
++                          child: const Column(
++                            children: [
+                               _CourseSkeletonCard(),
+                               _CourseSkeletonCard(),
+                             ],
+@@ -107,38 +136,19 @@ class _CoursesView extends StatelessWidget {
+                     )
+                   else
+                     SliverPadding(
+-                      padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 130.h),
++                      padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 130.h),
+                       sliver: SliverList.separated(
+                         itemCount: state.courses.length,
+                         separatorBuilder: (_, _) => SizedBox(height: 14.h),
+                         itemBuilder: (context, index) {
+                           final course = state.courses[index];
+-                          return TweenAnimationBuilder<double>(
++                          return Reveal(
+                             key: ValueKey(course.id),
+-                            tween: Tween(begin: 0, end: 1),
+-                            duration: Duration(
+-                              milliseconds:
+-                                  280 + index.clamp(0, 6).toInt() * 35,
+-                            ),
+-                            curve: Curves.easeOutCubic,
+-                            builder: (context, value, child) => Opacity(
+-                              opacity: value,
+-                              child: Transform.translate(
+-                                offset: Offset(0, (1 - value) * 14.h),
+-                                child: child,
+-                              ),
+-                            ),
+-                            child: _CourseCard(
+-                              course: course,
+-                              onTap: () => Navigator.of(context).push(
+-                                MaterialPageRoute<void>(
+-                                  builder: (_) => BlocProvider.value(
+-                                    value: context.read<CoursesCubit>(),
+-                                    child: CourseDetailsScreen(
+-                                      courseId: course.id,
+-                                    ),
+-                                  ),
+-                                ),
++                            index: index + 3,
++                            child: RepaintBoundary(
++                              child: _CourseCard(
++                                course: course,
++                                onTap: () => openCourse(context, course.id),
+                               ),
+                             ),
+                           );
+@@ -156,9 +166,9 @@ class _CoursesView extends StatelessWidget {
+ }
+ 
+ class _CoursesHeader extends StatelessWidget {
+-  const _CoursesHeader({required this.onAdd, required this.onRefresh});
++  const _CoursesHeader({required this.loading, required this.onRefresh});
+ 
+-  final VoidCallback onAdd;
++  final bool loading;
+   final VoidCallback onRefresh;
+ 
+   @override
+@@ -166,55 +176,369 @@ class _CoursesHeader extends StatelessWidget {
+     final strings = CourseStrings.of(context);
+     final palette = context.colors;
+ 
+-    return Column(
+-      crossAxisAlignment: CrossAxisAlignment.start,
++    return Row(
+       children: [
+-        Row(
++        Expanded(
++          child: Column(
++            crossAxisAlignment: CrossAxisAlignment.start,
++            children: [
++              Text(
++                strings.title,
++                style: AppTextStyles.onboardingTitle(
++                  context,
++                ).copyWith(fontSize: 28.sp, height: 1.25),
++              ),
++              SizedBox(height: 4.h),
++              Text(strings.subtitle, style: AppTextStyles.caption(context)),
++            ],
++          ),
++        ),
++        _SpinningButton(spinning: loading, onTap: onRefresh, tooltip: strings.refresh, color: palette.accent),
++      ],
++    );
++  }
++}
++
++class _SpinningButton extends StatefulWidget {
++  const _SpinningButton({
++    required this.spinning,
++    required this.onTap,
++    required this.tooltip,
++    required this.color,
++  });
++
++  final bool spinning;
++  final VoidCallback onTap;
++  final String tooltip;
++  final Color color;
++
++  @override
++  State<_SpinningButton> createState() => _SpinningButtonState();
++}
++
++class _SpinningButtonState extends State<_SpinningButton>
++    with SingleTickerProviderStateMixin {
++  late final AnimationController _controller = AnimationController(
++    vsync: this,
++    duration: const Duration(milliseconds: 900),
++  );
++
++  @override
++  void initState() {
++    super.initState();
++    if (widget.spinning) _controller.repeat();
++  }
++
++  @override
++  void didUpdateWidget(_SpinningButton old) {
++    super.didUpdateWidget(old);
++    if (widget.spinning && !_controller.isAnimating) {
++      _controller.repeat();
++    } else if (!widget.spinning && _controller.isAnimating) {
++      _controller.animateTo(1).whenComplete(() {
++        if (mounted) _controller.value = 0;
++      });
++    }
++  }
++
++  @override
++  void dispose() {
++    _controller.dispose();
++    super.dispose();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    return Tooltip(
++      message: widget.tooltip,
++      child: Pressable(
++        onTap: widget.onTap,
++        child: Container(
++          width: 46.r,
++          height: 46.r,
++          decoration: BoxDecoration(
++            shape: BoxShape.circle,
++            color: widget.color.withValues(alpha: .10),
++          ),
++          child: RotationTransition(
++            turns: _controller,
++            child: Icon(
++              SolarIconsOutline.refresh,
++              color: widget.color,
++              size: 22.r,
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class _ContinueHero extends StatelessWidget {
++  const _ContinueHero({required this.target});
++
++  final LessonRef target;
++
++  String _time(int seconds) {
++    final m = seconds ~/ 60;
++    final s = seconds % 60;
++    return '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = CourseStrings.of(context);
++    final lesson = target.lesson;
++    final started = lesson.watchedSeconds > 0;
++    final deep = Color.lerp(palette.accent, Colors.black, .38) ?? palette.accent;
++    final coverage = lesson.coverage;
++
++    return Pressable(
++      onTap: () => openLesson(
++        context,
++        courseId: target.course.id,
++        levelId: target.level.id,
++        lesson: lesson,
++      ),
++      child: Container(
++        decoration: BoxDecoration(
++          borderRadius: BorderRadius.circular(28.r),
++          gradient: LinearGradient(
++            begin: AlignmentDirectional.topStart,
++            end: AlignmentDirectional.bottomEnd,
++            colors: [palette.accent, deep],
++          ),
++          boxShadow: [
++            BoxShadow(
++              color: palette.accent.withValues(alpha: .34),
++              blurRadius: 28.r,
++              offset: Offset(0, 12.h),
++            ),
++          ],
++        ),
++        child: ClipRRect(
++          borderRadius: BorderRadius.circular(28.r),
++          child: Stack(
++            children: [
++              PositionedDirectional(
++                top: -36.r,
++                end: -24.r,
++                child: Container(
++                  width: 130.r,
++                  height: 130.r,
++                  decoration: BoxDecoration(
++                    shape: BoxShape.circle,
++                    color: Colors.white.withValues(alpha: .08),
++                  ),
++                ),
++              ),
++              PositionedDirectional(
++                bottom: -46.r,
++                start: -30.r,
++                child: Container(
++                  width: 120.r,
++                  height: 120.r,
++                  decoration: BoxDecoration(
++                    shape: BoxShape.circle,
++                    color: Colors.white.withValues(alpha: .06),
++                  ),
++                ),
++              ),
++              Padding(
++                padding: EdgeInsets.all(16.r),
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    Row(
++                      children: [
++                        _Thumb(videoId: lesson.videoId),
++                        SizedBox(width: 14.w),
++                        Expanded(
++                          child: Column(
++                            crossAxisAlignment: CrossAxisAlignment.start,
++                            children: [
++                              Text(
++                                started
++                                    ? strings.lessonPlayerSubtitle
++                                    : strings.startWatching,
++                                style: AppTextStyles.caption(context).copyWith(
++                                  color: Colors.white.withValues(alpha: .78),
++                                  fontSize: 12.sp,
++                                ),
++                              ),
++                              SizedBox(height: 4.h),
++                              Text(
++                                lesson.title,
++                                maxLines: 2,
++                                overflow: TextOverflow.ellipsis,
++                                style: AppTextStyles.fieldLabel(context)
++                                    .copyWith(
++                                      color: Colors.white,
++                                      fontSize: 16.sp,
++                                      fontWeight: FontWeight.w800,
++                                      height: 1.35,
++                                    ),
++                              ),
++                              SizedBox(height: 4.h),
++                              Text(
++                                target.course.title,
++                                maxLines: 1,
++                                overflow: TextOverflow.ellipsis,
++                                style: AppTextStyles.caption(context).copyWith(
++                                  color: Colors.white.withValues(alpha: .78),
++                                  fontSize: 11.sp,
++                                ),
++                              ),
++                            ],
++                          ),
++                        ),
++                      ],
++                    ),
++                    SizedBox(height: 16.h),
++                    CoverageBar(
++                      coverage: coverage,
++                      duration: lesson.durationSeconds,
++                      revision: lesson.watchedSeconds,
++                      height: 7,
++                      color: Colors.white,
++                      trackColor: Colors.white.withValues(alpha: .24),
++                    ),
++                    SizedBox(height: 12.h),
++                    Row(
++                      children: [
++                        Expanded(
++                          child: Text(
++                            started && lesson.resumeSeconds > 0
++                                ? '${strings.resumeLabel} ${_time(lesson.resumeSeconds)}'
++                                : '${(lesson.watchedFraction * 100).round()}%',
++                            style: AppTextStyles.fieldLabel(context).copyWith(
++                              color: Colors.white,
++                              fontSize: 12.sp,
++                            ),
++                          ),
++                        ),
++                        Container(
++                          padding: EdgeInsets.symmetric(
++                            horizontal: 16.w,
++                            vertical: 10.h,
++                          ),
++                          decoration: BoxDecoration(
++                            color: Colors.white,
++                            borderRadius: BorderRadius.circular(100.r),
++                          ),
++                          child: Row(
++                            mainAxisSize: MainAxisSize.min,
++                            children: [
++                              Icon(
++                                SolarIconsBold.play,
++                                size: 16.r,
++                                color: deep,
++                              ),
++                              SizedBox(width: 6.w),
++                              Text(
++                                strings.continueWatching,
++                                style: AppTextStyles.fieldLabel(context)
++                                    .copyWith(color: deep, fontSize: 13.sp),
++                              ),
++                            ],
++                          ),
++                        ),
++                      ],
++                    ),
++                  ],
++                ),
++              ),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class _Thumb extends StatelessWidget {
++  const _Thumb({required this.videoId});
++
++  final String videoId;
++
++  @override
++  Widget build(BuildContext context) {
++    return ClipRRect(
++      borderRadius: BorderRadius.circular(18.r),
++      child: SizedBox(
++        width: 112.w,
++        height: 76.h,
++        child: Stack(
++          fit: StackFit.expand,
+           children: [
+-            Expanded(
+-              child: Column(
+-                crossAxisAlignment: CrossAxisAlignment.start,
+-                children: [
+-                  Text(strings.title, style: AppTextStyles.cardTitle(context)),
+-                  SizedBox(height: 5.h),
+-                  Text(strings.subtitle, style: AppTextStyles.caption(context)),
+-                ],
++            Container(color: Colors.black.withValues(alpha: .25)),
++            Image.network(
++              'https://img.youtube.com/vi/$videoId/mqdefault.jpg',
++              fit: BoxFit.cover,
++              gaplessPlayback: true,
++              frameBuilder: (context, child, frame, sync) => AnimatedOpacity(
++                opacity: frame == null ? 0 : 1,
++                duration: const Duration(milliseconds: 300),
++                child: child,
+               ),
++              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+             ),
+-            IconButton.filledTonal(
+-              onPressed: onRefresh,
+-              tooltip: strings.refresh,
+-              icon: const Icon(SolarIconsOutline.refresh),
+-              style: IconButton.styleFrom(
+-                foregroundColor: palette.accent,
+-                backgroundColor: palette.accent.withValues(alpha: .10),
++            Center(
++              child: Container(
++                width: 34.r,
++                height: 34.r,
++                decoration: BoxDecoration(
++                  shape: BoxShape.circle,
++                  color: Colors.black.withValues(alpha: .45),
++                ),
++                child: Icon(
++                  SolarIconsBold.play,
++                  color: Colors.white,
++                  size: 16.r,
++                ),
+               ),
+             ),
+           ],
+         ),
+-        SizedBox(height: 18.h),
+-        SizedBox(
+-          width: double.infinity,
+-          child: FilledButton.icon(
+-            onPressed: onAdd,
+-            icon: const Icon(SolarIconsBold.addCircle),
+-            label: Text(
++      ),
++    );
++  }
++}
++
++class _AddCourseButton extends StatelessWidget {
++  const _AddCourseButton({required this.onTap});
++
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = CourseStrings.of(context);
++
++    return Pressable(
++      onTap: onTap,
++      child: Container(
++        padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 16.w),
++        decoration: BoxDecoration(
++          color: palette.accent.withValues(alpha: .09),
++          borderRadius: BorderRadius.circular(20.r),
++          border: Border.all(color: palette.accent.withValues(alpha: .28)),
++        ),
++        child: Row(
++          mainAxisAlignment: MainAxisAlignment.center,
++          children: [
++            Icon(SolarIconsBold.addCircle, color: palette.accent, size: 22.r),
++            SizedBox(width: 8.w),
++            Text(
+               strings.addCourse,
+               style: AppTextStyles.fieldLabel(
+                 context,
+-              ).copyWith(color: Colors.white),
++              ).copyWith(color: palette.accent, fontSize: 14.sp),
+             ),
+-            style: FilledButton.styleFrom(
+-              backgroundColor: palette.accent,
+-              foregroundColor: Colors.white,
+-              padding: EdgeInsets.symmetric(vertical: 14.h),
+-              shape: RoundedRectangleBorder(
+-                borderRadius: BorderRadius.circular(16.r),
+-              ),
+-            ),
+-          ),
++          ],
+         ),
+-      ],
++      ),
+     );
+   }
+ }
+@@ -229,6 +553,7 @@ class _CourseCard extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+     final strings = CourseStrings.of(context);
++    final isDark = Theme.of(context).brightness == Brightness.dark;
+     final hours = course.totalHours;
+     final awaitingPlaylist =
+         course.totalLessons == 0 &&
+@@ -236,108 +561,99 @@ class _CourseCard extends StatelessWidget {
+     final hoursText = awaitingPlaylist
+         ? strings.loading
+         : '${hours.toStringAsFixed(hours < 10 ? 1 : 0)} ${strings.hours}';
++    final percent = (course.progress * 100).round();
+ 
+-    return Material(
+-      color: palette.card,
+-      borderRadius: BorderRadius.circular(22.r),
+-      elevation: 1.5,
+-      shadowColor: Colors.black.withValues(alpha: .06),
+-      child: InkWell(
+-        borderRadius: BorderRadius.circular(22.r),
+-        onTap: onTap,
+-        child: Padding(
+-          padding: EdgeInsets.all(17.r),
+-          child: Column(
+-            crossAxisAlignment: CrossAxisAlignment.start,
+-            children: [
+-              Row(
+-                children: [
+-                  Container(
+-                    width: 48.r,
+-                    height: 48.r,
+-                    decoration: BoxDecoration(
+-                      color: AppColors.redPale,
+-                      borderRadius: BorderRadius.circular(15.r),
+-                    ),
+-                    child: Icon(
+-                      course.isBuiltIn
+-                          ? SolarIconsOutline.bookBookmark
+-                          : SolarIconsOutline.videoLibrary,
++    return Pressable(
++      onTap: onTap,
++      child: Container(
++        padding: EdgeInsets.all(16.r),
++        decoration: BoxDecoration(
++          color: palette.card,
++          borderRadius: BorderRadius.circular(26.r),
++          border: Border.all(color: palette.border),
++          boxShadow: [
++            BoxShadow(
++              color: palette.text.withValues(alpha: isDark ? .18 : .05),
++              blurRadius: 20.r,
++              offset: Offset(0, 8.h),
++            ),
++          ],
++        ),
++        child: Column(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Row(
++              children: [
++                WatchRing(
++                  value: course.progress,
++                  size: 62,
++                  stroke: 6,
++                  child: Text(
++                    '$percent%',
++                    style: AppTextStyles.fieldLabel(context).copyWith(
+                       color: palette.accent,
+-                      size: 25.r,
++                      fontSize: 12.sp,
++                      fontWeight: FontWeight.w800,
+                     ),
+                   ),
+-                  SizedBox(width: 12.w),
+-                  Expanded(
+-                    child: Column(
+-                      crossAxisAlignment: CrossAxisAlignment.start,
+-                      children: [
+-                        Text(
+-                          course.title,
+-                          maxLines: 2,
+-                          overflow: TextOverflow.ellipsis,
+-                          style: AppTextStyles.fieldLabel(context).copyWith(
+-                            fontSize: 15.sp,
+-                            fontWeight: FontWeight.w700,
+-                          ),
++                ),
++                SizedBox(width: 14.w),
++                Expanded(
++                  child: Column(
++                    crossAxisAlignment: CrossAxisAlignment.start,
++                    children: [
++                      Text(
++                        course.title,
++                        maxLines: 2,
++                        overflow: TextOverflow.ellipsis,
++                        style: AppTextStyles.fieldLabel(context).copyWith(
++                          fontSize: 16.sp,
++                          fontWeight: FontWeight.w800,
++                          height: 1.35,
+                         ),
+-                        SizedBox(height: 4.h),
+-                        Text(
+-                          course.subtitle,
+-                          maxLines: 1,
+-                          overflow: TextOverflow.ellipsis,
+-                          style: AppTextStyles.caption(
+-                            context,
+-                          ).copyWith(fontSize: 12.sp),
+-                        ),
+-                      ],
+-                    ),
+-                  ),
+-                  Icon(
+-                    strings.code == 'ar'
+-                        ? SolarIconsOutline.altArrowLeft
+-                        : SolarIconsOutline.altArrowRight,
+-                    color: palette.hint,
+-                    size: 24.r,
+-                  ),
+-                ],
+-              ),
+-              SizedBox(height: 16.h),
+-              Row(
+-                children: [
+-                  _InfoChip(
+-                    icon: SolarIconsOutline.layers,
+-                    label: '${course.levels.length} ${strings.level}',
+-                  ),
+-                  SizedBox(width: 8.w),
+-                  _InfoChip(
+-                    icon: SolarIconsOutline.playCircle,
+-                    label: '${course.totalLessons} ${strings.lessons}',
+-                  ),
+-                  const Spacer(),
+-                  Text(
+-                    hoursText,
+-                    style: AppTextStyles.caption(
+-                      context,
+-                    ).copyWith(fontWeight: FontWeight.w600),
+-                  ),
+-                ],
+-              ),
+-              SizedBox(height: 14.h),
+-              Row(
+-                children: [
+-                  Expanded(child: CourseProgressBar(value: course.progress)),
+-                  SizedBox(width: 10.w),
+-                  Text(
+-                    '${(course.progress * 100).round()}%',
+-                    style: AppTextStyles.fieldLabel(
+-                      context,
+-                    ).copyWith(color: palette.accent, fontSize: 12.sp),
++                      ),
++                      SizedBox(height: 4.h),
++                      Text(
++                        course.subtitle,
++                        maxLines: 1,
++                        overflow: TextOverflow.ellipsis,
++                        style: AppTextStyles.caption(
++                          context,
++                        ).copyWith(fontSize: 12.sp),
++                      ),
++                    ],
+                   ),
+-                ],
+-              ),
+-            ],
+-          ),
++                ),
++                Icon(
++                  strings.code == 'ar'
++                      ? SolarIconsOutline.altArrowLeft
++                      : SolarIconsOutline.altArrowRight,
++                  color: palette.hint,
++                  size: 22.r,
++                ),
++              ],
++            ),
++            SizedBox(height: 14.h),
++            Wrap(
++              spacing: 8.w,
++              runSpacing: 8.h,
++              children: [
++                _InfoChip(
++                  icon: SolarIconsOutline.layers,
++                  label: '${course.levels.length} ${strings.level}',
++                ),
++                _InfoChip(
++                  icon: SolarIconsOutline.playCircle,
++                  label:
++                      '${course.completedLessons}/${course.totalLessons} ${strings.lessons}',
++                ),
++                _InfoChip(
++                  icon: SolarIconsOutline.squareAcademicCap,
++                  label: hoursText,
++                ),
++              ],
++            ),
++          ],
+         ),
+       ),
+     );
+@@ -354,19 +670,21 @@ class _InfoChip extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+     return Container(
+-      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 6.h),
++      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+       decoration: BoxDecoration(
+-        color: palette.surface.withValues(alpha: .65),
+-        borderRadius: BorderRadius.circular(10.r),
++        color: palette.accent.withValues(alpha: .08),
++        borderRadius: BorderRadius.circular(12.r),
+       ),
+       child: Row(
+         mainAxisSize: MainAxisSize.min,
+         children: [
+-          Icon(icon, size: 15.r, color: palette.textSecondary),
++          Icon(icon, size: 15.r, color: palette.accent),
+           SizedBox(width: 5.w),
+           Text(
+             label,
+-            style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
++            style: AppTextStyles.caption(
++              context,
++            ).copyWith(fontSize: 11.sp, color: palette.text),
+           ),
+         ],
+       ),
+@@ -422,13 +740,13 @@ class _CourseSkeletonCard extends StatelessWidget {
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+     return Container(
+-      height: 170.h,
++      height: 150.h,
+       width: double.infinity,
+       margin: EdgeInsets.only(bottom: 14.h),
+       padding: EdgeInsets.all(17.r),
+       decoration: BoxDecoration(
+         color: palette.card,
+-        borderRadius: BorderRadius.circular(22.r),
++        borderRadius: BorderRadius.circular(26.r),
+         border: Border.all(color: palette.border),
+       ),
+       child: const Column(
+diff --git a/lib/feat/courses/ui/widgets/course_motion.dart b/lib/feat/courses/ui/widgets/course_motion.dart
+new file mode 100644
+index 0000000..32838dc
+--- /dev/null
++++ b/lib/feat/courses/ui/widgets/course_motion.dart
+@@ -0,0 +1,67 @@
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++import '../../../../core/utils/responsive_extension.dart';
++
++class Reveal extends StatelessWidget {
++  const Reveal({super.key, required this.child, this.index = 0, this.dy = 18});
++
++  final Widget child;
++  final int index;
++  final double dy;
++
++  @override
++  Widget build(BuildContext context) {
++    return TweenAnimationBuilder<double>(
++      tween: Tween<double>(begin: 0, end: 1),
++      duration: Duration(milliseconds: 420 + index.clamp(0, 8) * 60),
++      curve: Curves.easeOutCubic,
++      builder: (context, t, child) => Opacity(
++        opacity: t,
++        child: Transform.translate(offset: Offset(0, (1 - t) * dy.h), child: child),
++      ),
++      child: child,
++    );
++  }
++}
++
++class Pressable extends StatefulWidget {
++  const Pressable({super.key, required this.child, this.onTap});
++
++  final Widget child;
++  final VoidCallback? onTap;
++
++  @override
++  State<Pressable> createState() => _PressableState();
++}
++
++class _PressableState extends State<Pressable> {
++  bool _down = false;
++
++  void _set(bool value) {
++    if (widget.onTap == null || _down == value) return;
++    setState(() => _down = value);
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    return GestureDetector(
++      behavior: HitTestBehavior.opaque,
++      onTapDown: (_) => _set(true),
++      onTapUp: (_) => _set(false),
++      onTapCancel: () => _set(false),
++      onTap: widget.onTap == null
++          ? null
++          : () {
++              HapticFeedback.selectionClick();
++              widget.onTap!();
++            },
++      child: AnimatedScale(
++        scale: _down ? .97 : 1,
++        duration: const Duration(milliseconds: 130),
++        curve: Curves.easeOut,
++        child: widget.child,
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/courses/ui/widgets/coverage_bar.dart b/lib/feat/courses/ui/widgets/coverage_bar.dart
+new file mode 100644
+index 0000000..db2a9ed
+--- /dev/null
++++ b/lib/feat/courses/ui/widgets/coverage_bar.dart
+@@ -0,0 +1,103 @@
++import 'package:flutter/material.dart';
++
++import '../../../../core/theme/app_palette.dart';
++import '../../../../core/utils/responsive_extension.dart';
++import '../../data/models/watch_coverage.dart';
++
++class CoverageBar extends StatelessWidget {
++  const CoverageBar({
++    super.key,
++    required this.coverage,
++    required this.duration,
++    required this.revision,
++    this.height = 8,
++    this.color,
++    this.trackColor,
++  });
++
++  final WatchCoverage coverage;
++  final int duration;
++  final int revision;
++  final double height;
++  final Color? color;
++  final Color? trackColor;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Directionality(
++      textDirection: TextDirection.ltr,
++      child: SizedBox(
++        height: height.h,
++        width: double.infinity,
++        child: CustomPaint(
++          painter: CoveragePainter(
++            coverage: coverage,
++            duration: duration,
++            revision: revision,
++            color: color ?? palette.accent,
++            track: trackColor ?? palette.accent.withValues(alpha: .14),
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class CoveragePainter extends CustomPainter {
++  CoveragePainter({
++    required this.coverage,
++    required this.duration,
++    required this.revision,
++    required this.color,
++    required this.track,
++    this.position,
++  });
++
++  final WatchCoverage coverage;
++  final int duration;
++  final int revision;
++  final Color color;
++  final Color track;
++  final double? position;
++
++  @override
++  void paint(Canvas canvas, Size size) {
++    final radius = Radius.circular(size.height / 2);
++    final full = RRect.fromRectAndRadius(Offset.zero & size, radius);
++    canvas.drawRRect(full, Paint()..color = track);
++    if (duration <= 0) return;
++    canvas.save();
++    canvas.clipRRect(full);
++    final paint = Paint()..color = color;
++    for (final (start, end) in coverage.ranges(duration)) {
++      final left = size.width * start / duration;
++      final right = size.width * end / duration;
++      final width = right - left < 2 ? 2.0 : right - left;
++      canvas.drawRect(Rect.fromLTWH(left, 0, width, size.height), paint);
++    }
++    canvas.restore();
++    final marker = position;
++    if (marker != null) {
++      final x = size.width * (marker / duration).clamp(0.0, 1.0);
++      canvas.drawCircle(
++        Offset(x, size.height / 2),
++        size.height * 1.5,
++        Paint()..color = Colors.white,
++      );
++      canvas.drawCircle(
++        Offset(x, size.height / 2),
++        size.height * .9,
++        Paint()..color = color,
++      );
++    }
++  }
++
++  @override
++  bool shouldRepaint(CoveragePainter old) =>
++      old.revision != revision ||
++      old.duration != duration ||
++      old.position != position ||
++      old.color != color ||
++      old.track != track;
++}
+diff --git a/lib/feat/courses/ui/widgets/watch_ring.dart b/lib/feat/courses/ui/widgets/watch_ring.dart
+new file mode 100644
+index 0000000..40daa4d
+--- /dev/null
++++ b/lib/feat/courses/ui/widgets/watch_ring.dart
+@@ -0,0 +1,84 @@
++import 'dart:math' as math;
++
++import 'package:flutter/material.dart';
++
++import '../../../../core/theme/app_palette.dart';
++import '../../../../core/utils/responsive_extension.dart';
++
++class WatchRing extends StatelessWidget {
++  const WatchRing({
++    super.key,
++    required this.value,
++    this.size = 56,
++    this.stroke = 6,
++    this.color,
++    this.trackColor,
++    this.child,
++  });
++
++  final double value;
++  final double size;
++  final double stroke;
++  final Color? color;
++  final Color? trackColor;
++  final Widget? child;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return TweenAnimationBuilder<double>(
++      tween: Tween<double>(end: value.clamp(0.0, 1.0).toDouble()),
++      duration: const Duration(milliseconds: 800),
++      curve: Curves.easeOutCubic,
++      builder: (context, v, _) => SizedBox(
++        width: size.r,
++        height: size.r,
++        child: CustomPaint(
++          painter: _RingPainter(
++            value: v,
++            stroke: stroke.r,
++            color: color ?? palette.accent,
++            track: trackColor ?? palette.accent.withValues(alpha: .14),
++          ),
++          child: Center(child: child),
++        ),
++      ),
++    );
++  }
++}
++
++class _RingPainter extends CustomPainter {
++  _RingPainter({
++    required this.value,
++    required this.stroke,
++    required this.color,
++    required this.track,
++  });
++
++  final double value;
++  final double stroke;
++  final Color color;
++  final Color track;
++
++  @override
++  void paint(Canvas canvas, Size size) {
++    final rect = Offset.zero & size;
++    final arc = rect.deflate(stroke / 2);
++    final base = Paint()
++      ..style = PaintingStyle.stroke
++      ..strokeWidth = stroke
++      ..color = track;
++    canvas.drawArc(arc, 0, math.pi * 2, false, base);
++    if (value <= 0) return;
++    final paint = Paint()
++      ..style = PaintingStyle.stroke
++      ..strokeWidth = stroke
++      ..strokeCap = StrokeCap.round
++      ..color = color;
++    canvas.drawArc(arc, -math.pi / 2, math.pi * 2 * value, false, paint);
++  }
++
++  @override
++  bool shouldRepaint(_RingPainter old) =>
++      old.value != value || old.color != color || old.track != track;
++}
+diff --git a/lib/feat/courses/ui/youtube_video_screen.dart b/lib/feat/courses/ui/youtube_video_screen.dart
+index 3e2b5e9..9914d9d 100644
+--- a/lib/feat/courses/ui/youtube_video_screen.dart
++++ b/lib/feat/courses/ui/youtube_video_screen.dart
+@@ -1,5 +1,7 @@
+ import 'dart:async';
++import 'dart:math' as math;
+ 
++import 'package:flutter/foundation.dart';
+ import 'package:flutter/material.dart';
+ import 'package:flutter/services.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
+@@ -10,13 +12,29 @@ import '../../../core/const/app_text_styles.dart';
+ import '../../../core/theme/app_palette.dart';
+ import '../../../core/utils/responsive_extension.dart';
+ import '../../../core/widgets/app_snackbar.dart';
++import '../data/course_continue.dart';
+ import '../data/models/course_lesson.dart';
++import '../data/models/watch_coverage.dart';
+ import '../logic/courses_cubit.dart';
+-import 'course_strings.dart';
++import 'course_navigation.dart';
+ import 'course_quiz_dialog.dart';
++import 'course_strings.dart';
++import 'widgets/course_motion.dart';
++import 'widgets/coverage_bar.dart';
++import 'widgets/watch_ring.dart';
+ 
+ const List<double> _playbackRates = [1, 1.25, 1.5, 2];
+ 
++String _formatTime(int seconds) {
++  final duration = Duration(seconds: seconds < 0 ? 0 : seconds);
++  final hours = duration.inHours;
++  final minutes = duration.inMinutes.remainder(60);
++  final rest = duration.inSeconds.remainder(60);
++  final mm = minutes.toString().padLeft(2, '0');
++  final ss = rest.toString().padLeft(2, '0');
++  return hours > 0 ? '${hours.toString().padLeft(2, '0')}:$mm:$ss' : '$mm:$ss';
++}
++
+ class YoutubeVideoScreen extends StatefulWidget {
+   const YoutubeVideoScreen({
+     super.key,
+@@ -33,248 +51,239 @@ class YoutubeVideoScreen extends StatefulWidget {
+   State<YoutubeVideoScreen> createState() => _YoutubeVideoScreenState();
+ }
+ 
+-class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
++class _YoutubeVideoScreenState extends State<YoutubeVideoScreen>
++    with WidgetsBindingObserver {
+   late final YoutubePlayerController _controller;
++  late final CoursesCubit _cubit;
++  late final WatchCoverage _coverage;
++  late final Widget _player;
++  final GlobalKey _surfaceKey = GlobalKey();
++  final Stopwatch _clock = Stopwatch()..start();
++  final ValueNotifier<int> _watched = ValueNotifier<int>(0);
++  Future<void> _saveChain = Future<void>.value();
+   Timer? _hideTimer;
++  Timer? _flashTimer;
++  Offset _doubleTapAt = Offset.zero;
+   bool _controlsVisible = true;
+-  bool _completionSent = false;
+-  bool _quizPromptShowing = false;
+-  bool _autoQuizPrompted = false;
+-  bool _isFullscreen = false;
+-  int _maxWatchedSeconds = 0;
+-  int _lastPositionSeconds = 0;
+-  int _lastSavedSeconds = 0;
+-  int _lastSavedDurationSeconds = 0;
+-  Future<bool>? _pendingProgressWrite;
+-  DateTime _lastProgressAt = DateTime.now();
+-  int? _scrubPreview;
+-  int _lastDurationSeconds = 0;
+-  double _playbackRate = 1;
++  bool _ready = false;
++  bool _fullscreen = false;
++  bool _completed = false;
++  bool _quizShowing = false;
++  bool _quizPrompted = false;
++  bool _wasPlaying = false;
++  int _lastPosMs = 0;
++  int _lastClockMs = 0;
++  int _lastSaveMs = 0;
++  int _duration = 0;
++  int _flashSide = 0;
++  int _flashTick = 0;
++  double _rate = 1;
++  double _studySeconds = 0;
++
++  CourseLesson get _lesson =>
++      _cubit.lessonById(
++        courseId: widget.courseId,
++        levelId: widget.levelId,
++        lessonId: widget.lesson.id,
++      ) ??
++      widget.lesson;
+ 
+   @override
+   void initState() {
+     super.initState();
++    WidgetsBinding.instance.addObserver(this);
++    _cubit = context.read<CoursesCubit>();
++    final lesson = _lesson;
++    _coverage = lesson.coverage;
++    _duration = lesson.durationSeconds;
++    _watched.value = _coverage.seconds;
++    final resume = lesson.resumeSeconds;
++    final startAt = resume > 3 && (_duration == 0 || resume < _duration - 8)
++        ? resume
++        : 0;
++    _lastPosMs = startAt * 1000;
+     _controller = YoutubePlayerController(
+       initialVideoId: widget.lesson.videoId,
+-      flags: const YoutubePlayerFlags(
++      flags: YoutubePlayerFlags(
+         autoPlay: true,
+         hideControls: true,
+         disableDragSeek: true,
+         controlsVisibleAtStart: false,
+         enableCaption: true,
++        startAt: startAt,
+       ),
+-    )..addListener(_onPlayerChanged);
+-    _lastDurationSeconds = widget.lesson.durationSeconds;
+-    _maxWatchedSeconds = widget.lesson.watchedSeconds;
+-    _lastSavedSeconds = widget.lesson.watchedSeconds;
+-    _lastSavedDurationSeconds = widget.lesson.durationSeconds;
++    )..addListener(_onPlayer);
++    _player = YoutubePlayer(
++      controller: _controller,
++      aspectRatio: 16 / 9,
++      showVideoProgressIndicator: false,
++      onReady: _handleReady,
++      onEnded: (_) => _handleEnded(),
++    );
+   }
+ 
+   @override
+   void dispose() {
++    WidgetsBinding.instance.removeObserver(this);
+     _hideTimer?.cancel();
+-    if (_isFullscreen) {
++    _flashTimer?.cancel();
++    if (_fullscreen) {
+       SystemChrome.setPreferredOrientations(const []);
+       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+     }
++    _flushStudy();
++    if (!_cubit.isClosed) unawaited(_save());
+     _controller
+-      ..removeListener(_onPlayerChanged)
++      ..removeListener(_onPlayer)
+       ..dispose();
++    _watched.dispose();
+     super.dispose();
+   }
+ 
+-  int get _durationSeconds {
+-    final metadataSeconds = _controller.metadata.duration.inSeconds;
+-    return _lastDurationSeconds > 0 ? _lastDurationSeconds : metadataSeconds;
++  @override
++  void didChangeAppLifecycleState(AppLifecycleState state) {
++    if (state != AppLifecycleState.resumed) unawaited(_save());
++  }
++
++  void _handleReady() {
++    if (!mounted) return;
++    setState(() => _ready = true);
++    _scheduleHide();
+   }
+ 
+-  int get _positionSeconds =>
+-      _scrubPreview ?? _controller.value.position.inSeconds;
++  void _handleEnded() {
++    final duration = _duration;
++    if (duration > 0 && duration * 1000 - _lastPosMs < 5000) {
++      if (_coverage.mark(_lastPosMs ~/ 1000, duration)) {
++        _watched.value = _coverage.seconds;
++      }
++    }
++    unawaited(_save());
++    _maybePromptQuiz();
++    if (mounted) setState(() => _controlsVisible = true);
++  }
+ 
+-  CourseLesson get _currentLesson =>
+-      context.read<CoursesCubit>().lessonById(
+-        courseId: widget.courseId,
+-        levelId: widget.levelId,
+-        lessonId: widget.lesson.id,
+-      ) ??
+-      widget.lesson;
++  void _onPlayer() {
++    final value = _controller.value;
++    final metaDuration = _controller.metadata.duration.inSeconds;
++    if (metaDuration > 0) _duration = metaDuration;
++    final posMs = value.position.inMilliseconds;
++    final playing = value.playerState == PlayerState.playing;
++    final nowMs = _clock.elapsedMilliseconds;
+ 
+-  void _onPlayerChanged() {
+-    final now = DateTime.now();
+-    final duration = _controller.metadata.duration.inSeconds;
+-    if (duration > 0 && duration != _lastDurationSeconds) {
+-      _lastDurationSeconds = duration;
++    if (playing && _wasPlaying) {
++      final wallMs = nowMs - _lastClockMs;
++      final deltaMs = posMs - _lastPosMs;
++      if (deltaMs > 0 && deltaMs <= wallMs * _rate + 1500) {
++        _advance(_lastPosMs, posMs, deltaMs / 1000 / _rate);
++      }
+     }
+-    final position = _controller.value.position.inSeconds;
+-    var wasForwardSeek = false;
+-    if (_controller.value.playerState == PlayerState.playing) {
+-      final elapsed = now.difference(_lastProgressAt).inSeconds.clamp(1, 10);
+-      final allowedAdvance = elapsed + 2;
+-      final advance = position - _lastPositionSeconds;
+-      if (advance > allowedAdvance &&
+-          position > _maxWatchedSeconds + allowedAdvance) {
+-        _controller.seekTo(Duration(seconds: _maxWatchedSeconds));
+-        _lastPositionSeconds = _maxWatchedSeconds;
+-        wasForwardSeek = true;
+-      } else if (advance > 0 &&
+-          position <= _maxWatchedSeconds + allowedAdvance) {
+-        _maxWatchedSeconds = position > _maxWatchedSeconds
+-            ? position
+-            : _maxWatchedSeconds;
+-        unawaited(_persistWatchProgress());
++    if (_wasPlaying && !playing) {
++      unawaited(_save());
++      if (mounted && !_controlsVisible) {
++        setState(() => _controlsVisible = true);
+       }
+     }
+-    if (!wasForwardSeek) _lastPositionSeconds = position;
+-    _lastProgressAt = now;
+-    _maybePromptQuiz();
+-    if (_controller.value.playerState == PlayerState.playing &&
++    _wasPlaying = playing;
++    _lastPosMs = posMs;
++    _lastClockMs = nowMs;
++
++    if (playing &&
+         _controlsVisible &&
+         (_hideTimer == null || !_hideTimer!.isActive)) {
+       _scheduleHide();
+     }
+-    if (mounted) setState(() {});
+-  }
+-
+-  void _scheduleHide() {
+-    _hideTimer?.cancel();
+-    _hideTimer = Timer(const Duration(seconds: 3), () {
+-      if (!mounted || !_controller.value.isPlaying) return;
+-      setState(() => _controlsVisible = false);
+-    });
+-  }
+-
+-  void _showControls() {
+-    setState(() => _controlsVisible = true);
+-    if (_controller.value.isPlaying) _scheduleHide();
+   }
+ 
+-  void _toggleControls() {
+-    if (_controlsVisible) {
+-      _hideTimer?.cancel();
+-      setState(() => _controlsVisible = false);
+-    } else {
+-      _showControls();
++  void _advance(int fromMs, int toMs, double realSeconds) {
++    _studySeconds += realSeconds;
++    if (_studySeconds >= 60) {
++      final minutes = _studySeconds ~/ 60;
++      _studySeconds -= minutes * 60;
++      unawaited(_cubit.addStudyMinutes(minutes));
+     }
+-  }
+-
+-  void _togglePlayback() {
+-    if (_controller.value.playerState == PlayerState.playing) {
+-      _controller.pause();
+-      _hideTimer?.cancel();
+-      setState(() => _controlsVisible = true);
+-    } else {
+-      _controller.play();
+-      _showControls();
++    if (_coverage.mark(fromMs ~/ 1000, toMs ~/ 1000)) {
++      _watched.value = _coverage.seconds;
++      if (_clock.elapsedMilliseconds - _lastSaveMs >= 15000) {
++        unawaited(_save());
++      }
++      _maybePromptQuiz();
+     }
+   }
+ 
+-  void _seek(int offsetSeconds) {
+-    final max = _durationSeconds;
+-    final next = (_controller.value.position.inSeconds + offsetSeconds)
+-        .clamp(0, _maxWatchedSeconds.clamp(0, max > 0 ? max : 0))
+-        .toInt();
+-    _seekTo(Duration(seconds: next));
+-    _showControls();
+-  }
+-
+-  void _seekTo(Duration position) {
+-    final allowedPosition = position.inSeconds
+-        .clamp(0, _maxWatchedSeconds)
+-        .toInt();
+-    final wasPlaying = _controller.value.playerState == PlayerState.playing;
+-    _controller.seekTo(Duration(seconds: allowedPosition));
+-    if (!wasPlaying) _controller.pause();
+-  }
+-
+-  Future<bool> _persistWatchProgress({bool force = false}) async {
+-    final pending = _pendingProgressWrite;
+-    if (pending != null) {
+-      final saved = await pending;
+-      if (!saved) return false;
+-      if (_maxWatchedSeconds > _lastSavedSeconds ||
+-          _durationSeconds > _lastSavedDurationSeconds) {
+-        return _persistWatchProgress(force: true);
+-      }
+-      return true;
+-    }
+-    if (_maxWatchedSeconds <= _lastSavedSeconds &&
+-        _durationSeconds <= _lastSavedDurationSeconds) {
+-      return true;
+-    }
+-    if (!force &&
+-        _maxWatchedSeconds - _lastSavedSeconds < 5 &&
+-        _durationSeconds <= _lastSavedDurationSeconds) {
+-      return true;
++  void _flushStudy() {
++    final minutes = (_studySeconds / 60).round();
++    _studySeconds = 0;
++    if (minutes > 0 && !_cubit.isClosed) {
++      unawaited(_cubit.addStudyMinutes(minutes));
+     }
++  }
+ 
+-    final targetSeconds = _maxWatchedSeconds;
+-    final targetDuration = _durationSeconds;
+-    final write = _storeProgress(targetSeconds, targetDuration);
+-    _pendingProgressWrite = write;
+-    final saved = await write;
+-    _pendingProgressWrite = null;
+-    if (saved) {
+-      _lastSavedSeconds = targetSeconds;
+-      _lastSavedDurationSeconds = targetDuration;
+-      if (_maxWatchedSeconds > targetSeconds ||
+-          _durationSeconds > targetDuration) {
+-        return _persistWatchProgress(force: true);
+-      }
+-    }
+-    return saved;
++  Future<void> _save() {
++    _lastSaveMs = _clock.elapsedMilliseconds;
++    final job = _saveChain.then((_) => _write());
++    _saveChain = job.catchError((Object _) {});
++    return job;
+   }
+ 
+-  Future<bool> _storeProgress(int watchedSeconds, int durationSeconds) async {
++  Future<void> _write() async {
++    if (_cubit.isClosed) return;
++    final duration = _duration > 0 ? _duration : widget.lesson.durationSeconds;
++    var resume = _lastPosMs ~/ 1000;
++    if (duration > 0 && resume >= duration - 5) resume = 0;
+     try {
+-      await context.read<CoursesCubit>().recordWatchProgress(
++      await _cubit.recordPlayback(
+         courseId: widget.courseId,
+         levelId: widget.levelId,
+         lessonId: widget.lesson.id,
+-        watchedSeconds: watchedSeconds,
+-        durationSeconds: durationSeconds,
++        segments: _coverage.encode(),
++        watchedSeconds: _coverage.seconds,
++        resumeSeconds: resume,
++        durationSeconds: duration,
+       );
+-      return true;
+     } catch (error) {
+-      if (mounted) {
+-        AppSnackBar.show(context, '${CourseStrings.of(context).error} $error');
+-      }
+-      return false;
++      debugPrint('Could not save playback: $error');
+     }
+   }
+ 
++  bool get _watchedEnough =>
++      _duration > 0 && _coverage.seconds >= (_duration * .9).ceil();
++
+   void _maybePromptQuiz() {
+-    final currentLesson = _currentLesson;
+-    if (_completionSent ||
+-        _quizPromptShowing ||
+-        _autoQuizPrompted ||
+-        currentLesson.isCompleted ||
+-        _durationSeconds <= 0 ||
+-        _maxWatchedSeconds < (_durationSeconds * .9).ceil()) {
++    if (_completed ||
++        _quizShowing ||
++        _quizPrompted ||
++        _lesson.isCompleted ||
++        !_watchedEnough) {
+       return;
+     }
+-    _quizPromptShowing = true;
+-    _autoQuizPrompted = true;
++    _quizShowing = true;
++    _quizPrompted = true;
+     WidgetsBinding.instance.addPostFrameCallback((_) {
+-      if (mounted) _openQuizAfterSavingProgress();
++      if (mounted) {
++        _quizShowing = false;
++        unawaited(_openQuizAfterSaving());
++      }
+     });
+   }
+ 
+-  Future<void> _openQuizAfterSavingProgress() async {
+-    final saved = await _persistWatchProgress(force: true);
+-    if (!saved) _quizPromptShowing = false;
+-    if (mounted && saved) await _openQuiz();
+-  }
+-
+-  Future<void> _openQuiz() async {
+-    if (!mounted || _completionSent) return;
++  Future<void> _openQuizAfterSaving() async {
++    if (_quizShowing || _completed) return;
++    _quizShowing = true;
++    _controller.pause();
++    await _save();
++    if (!mounted) {
++      _quizShowing = false;
++      return;
++    }
+     try {
+       final passed = await showDialog<bool>(
+         context: context,
+         barrierDismissible: false,
+         builder: (context) => CourseQuizDialog(
+           levelId: widget.levelId,
+-          lesson: _currentLesson,
+-          onSubmit: (score) => context.read<CoursesCubit>().submitLessonQuiz(
++          lesson: _lesson,
++          onSubmit: (score) => _cubit.submitLessonQuiz(
+             courseId: widget.courseId,
+             levelId: widget.levelId,
+             lessonId: widget.lesson.id,
+@@ -283,38 +292,86 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
+         ),
+       );
+       if (passed == true && mounted) {
+-        _completionSent = true;
+-        AppSnackBar.show(context, CourseStrings.of(context).completed);
++        HapticFeedback.mediumImpact();
++        setState(() => _completed = true);
+       }
+     } catch (error) {
+       if (mounted) {
+         AppSnackBar.show(context, '${CourseStrings.of(context).error} $error');
+       }
+     } finally {
+-      _quizPromptShowing = false;
++      _quizShowing = false;
+     }
+   }
+ 
+-  String _formatTime(int seconds) {
+-    final duration = Duration(seconds: seconds);
+-    final hours = duration.inHours;
+-    final minutes = duration.inMinutes.remainder(60);
+-    final remainderSeconds = duration.inSeconds.remainder(60);
+-    if (hours > 0) {
+-      return '${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${remainderSeconds.toString().padLeft(2, '0')}';
++  void _scheduleHide() {
++    _hideTimer?.cancel();
++    _hideTimer = Timer(const Duration(seconds: 3), () {
++      if (!mounted || !_controller.value.isPlaying) return;
++      setState(() => _controlsVisible = false);
++    });
++  }
++
++  void _showControls() {
++    if (!_controlsVisible) setState(() => _controlsVisible = true);
++    if (_controller.value.isPlaying) _scheduleHide();
++  }
++
++  void _toggleControls() {
++    if (_controlsVisible) {
++      _hideTimer?.cancel();
++      setState(() => _controlsVisible = false);
++    } else {
++      _showControls();
++    }
++  }
++
++  void _togglePlayback() {
++    if (_controller.value.playerState == PlayerState.playing) {
++      _controller.pause();
++      _hideTimer?.cancel();
++      setState(() => _controlsVisible = true);
++    } else {
++      _controller.play();
++      _showControls();
+     }
+-    return '${minutes.toString().padLeft(2, '0')}:${remainderSeconds.toString().padLeft(2, '0')}';
++  }
++
++  void _seekToSeconds(int seconds) {
++    final max = _duration > 0 ? _duration : seconds;
++    final target = seconds.clamp(0, max).toInt();
++    _controller.seekTo(Duration(seconds: target));
++    _lastPosMs = target * 1000;
++    _lastClockMs = _clock.elapsedMilliseconds;
++    _showControls();
++  }
++
++  void _seekBy(int delta) {
++    _seekToSeconds(_controller.value.position.inSeconds + delta);
++  }
++
++  void _doubleTap(double width) {
++    final forward = _doubleTapAt.dx > width / 2;
++    _seekBy(forward ? 10 : -10);
++    HapticFeedback.selectionClick();
++    _flashTimer?.cancel();
++    setState(() {
++      _flashSide = forward ? 1 : -1;
++      _flashTick++;
++    });
++    _flashTimer = Timer(const Duration(milliseconds: 650), () {
++      if (mounted) setState(() => _flashSide = 0);
++    });
+   }
+ 
+   Future<void> _toggleFullscreen() async {
+-    if (_isFullscreen) {
++    if (_fullscreen) {
+       await SystemChrome.setPreferredOrientations(const []);
+       await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+-      if (mounted) setState(() => _isFullscreen = false);
++      if (mounted) setState(() => _fullscreen = false);
+       return;
+     }
+-
+-    setState(() => _isFullscreen = true);
++    setState(() => _fullscreen = true);
+     await SystemChrome.setPreferredOrientations(const [
+       DeviceOrientation.landscapeLeft,
+       DeviceOrientation.landscapeRight,
+@@ -322,180 +379,363 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
+     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+   }
+ 
+-  Widget _videoSurface(BuildContext context, {required bool fullscreen}) {
++  Widget _surface(bool fullscreen) {
+     final palette = context.colors;
+-    final duration = _durationSeconds;
+-    final max = duration > 0 ? duration : 1;
+-    final position = _positionSeconds
+-        .clamp(0, _maxWatchedSeconds.clamp(0, max))
+-        .toInt();
+-    final isPlaying = _controller.value.playerState == PlayerState.playing;
++    final radius = fullscreen ? BorderRadius.zero : BorderRadius.circular(24.r);
+ 
+     return Container(
++      key: _surfaceKey,
+       decoration: BoxDecoration(
+         color: Colors.black,
+-        borderRadius: fullscreen
+-            ? BorderRadius.zero
+-            : BorderRadius.circular(22.r),
++        borderRadius: radius,
+         boxShadow: fullscreen
+             ? null
+             : [
+                 BoxShadow(
+-                  color: Colors.black.withValues(alpha: .13),
+-                  blurRadius: 24.r,
+-                  offset: Offset(0, 10.h),
++                  color: palette.accent.withValues(alpha: .28),
++                  blurRadius: 30.r,
++                  offset: Offset(0, 14.h),
+                 ),
+               ],
+       ),
+       child: ClipRRect(
+-        borderRadius: fullscreen
+-            ? BorderRadius.zero
+-            : BorderRadius.circular(22.r),
++        borderRadius: radius,
+         child: AspectRatio(
+           aspectRatio: 16 / 9,
+-          child: Stack(
+-            fit: StackFit.expand,
+-            children: [
+-              AbsorbPointer(
+-                absorbing: true,
+-                child: YoutubePlayer(
+-                  controller: _controller,
+-                  aspectRatio: 16 / 9,
+-                  controlsTimeOut: const Duration(seconds: 3),
+-                  showVideoProgressIndicator: false,
+-                  onReady: _scheduleHide,
+-                  onEnded: (_) {
+-                    if (_durationSeconds > 0 &&
+-                        _maxWatchedSeconds >= (_durationSeconds * .9).ceil()) {
+-                      unawaited(_persistWatchProgress(force: true));
+-                      _maybePromptQuiz();
+-                    }
+-                  },
+-                ),
+-              ),
+-              GestureDetector(
+-                behavior: HitTestBehavior.opaque,
+-                onTap: _toggleControls,
+-                child: const SizedBox.expand(),
+-              ),
+-              Positioned.fill(
+-                child: IgnorePointer(
+-                  ignoring: !_controlsVisible,
+-                  child: AnimatedOpacity(
+-                    opacity: _controlsVisible ? 1 : 0,
+-                    duration: const Duration(milliseconds: 220),
+-                    child: ColoredBox(
+-                      color: Colors.black.withValues(alpha: .48),
+-                      child: Column(
++          child: LayoutBuilder(
++            builder: (context, box) {
++              return Stack(
++                fit: StackFit.expand,
++                children: [
++                  RepaintBoundary(child: AbsorbPointer(child: _player)),
++                  IgnorePointer(
++                    child: AnimatedOpacity(
++                      opacity: _ready ? 0 : 1,
++                      duration: const Duration(milliseconds: 450),
++                      child: Stack(
++                        fit: StackFit.expand,
+                         children: [
+-                          _VideoTopLine(
+-                            title: widget.lesson.title,
+-                            fullscreen: fullscreen,
+-                            onToggleFullscreen: () =>
+-                                unawaited(_toggleFullscreen()),
+-                          ),
+-                          const Spacer(),
+-                          _CenterControls(
+-                            isPlaying: isPlaying,
+-                            onPlayPause: _togglePlayback,
+-                            onBack: () => _seek(-10),
+-                            onForward: () => _seek(10),
++                          const ColoredBox(color: Colors.black),
++                          Image.network(
++                            'https://img.youtube.com/vi/${widget.lesson.videoId}/hqdefault.jpg',
++                            fit: BoxFit.cover,
++                            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                           ),
+-                          const Spacer(),
+-                          Padding(
+-                            padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 8.h),
+-                            child: Column(
+-                              children: [
+-                                SliderTheme(
+-                                  data: SliderTheme.of(context).copyWith(
+-                                    activeTrackColor: palette.accent,
+-                                    inactiveTrackColor: Colors.white.withValues(
+-                                      alpha: .34,
+-                                    ),
+-                                    thumbColor: palette.accent,
+-                                    overlayColor: palette.accent.withValues(
+-                                      alpha: .18,
+-                                    ),
+-                                    trackHeight: 3.h,
+-                                    thumbShape: RoundSliderThumbShape(
+-                                      enabledThumbRadius: 6.r,
+-                                    ),
+-                                  ),
+-                                  child: Slider(
+-                                    value: position.toDouble(),
+-                                    min: 0,
+-                                    max: max.toDouble(),
+-                                    onChangeStart: (_) => _hideTimer?.cancel(),
+-                                    onChanged: (value) => setState(
+-                                      () => _scrubPreview = value.round(),
+-                                    ),
+-                                    onChangeEnd: (value) {
+-                                      _seekTo(Duration(seconds: value.round()));
+-                                      setState(() => _scrubPreview = null);
+-                                      _showControls();
+-                                    },
+-                                  ),
+-                                ),
+-                                Row(
+-                                  children: [
+-                                    Text(
+-                                      _formatTime(position),
+-                                      style: _timeStyle(),
+-                                    ),
+-                                    const Spacer(),
+-                                    _SpeedMenu(
+-                                      value: _playbackRate,
+-                                      onSelected: (rate) {
+-                                        setState(() => _playbackRate = rate);
+-                                        _controller.setPlaybackRate(rate);
+-                                        _showControls();
+-                                      },
+-                                    ),
+-                                    SizedBox(width: 8.w),
+-                                    Text(
+-                                      _formatTime(duration),
+-                                      style: _timeStyle(),
+-                                    ),
+-                                  ],
+-                                ),
+-                              ],
++                          Center(
++                            child: SizedBox(
++                              width: 30.r,
++                              height: 30.r,
++                              child: const CircularProgressIndicator(
++                                strokeWidth: 2.5,
++                                color: Colors.white,
++                              ),
+                             ),
+                           ),
+                         ],
+                       ),
+                     ),
+                   ),
++                  GestureDetector(
++                    behavior: HitTestBehavior.opaque,
++                    onTap: _toggleControls,
++                    onDoubleTapDown: (d) => _doubleTapAt = d.localPosition,
++                    onDoubleTap: () => _doubleTap(box.maxWidth),
++                    child: const SizedBox.expand(),
++                  ),
++                  _SeekFlash(side: _flashSide, tick: _flashTick),
++                  Positioned.fill(
++                    child: IgnorePointer(
++                      ignoring: !_controlsVisible,
++                      child: AnimatedOpacity(
++                        opacity: _controlsVisible ? 1 : 0,
++                        duration: const Duration(milliseconds: 220),
++                        child: _buildControls(fullscreen),
++                      ),
++                    ),
++                  ),
++                ],
++              );
++            },
++          ),
++        ),
++      ),
++    );
++  }
++
++  Widget _buildControls(bool fullscreen) {
++    final strings = CourseStrings.of(context);
++    return DecoratedBox(
++      decoration: BoxDecoration(
++        gradient: LinearGradient(
++          begin: Alignment.topCenter,
++          end: Alignment.bottomCenter,
++          colors: [
++            Colors.black.withValues(alpha: .7),
++            Colors.transparent,
++            Colors.transparent,
++            Colors.black.withValues(alpha: .8),
++          ],
++          stops: const [0, .32, .6, 1],
++        ),
++      ),
++      child: Column(
++        children: [
++          Padding(
++            padding: EdgeInsets.fromLTRB(14.w, 6.h, 6.w, 0),
++            child: Row(
++              children: [
++                Expanded(
++                  child: Text(
++                    widget.lesson.title,
++                    maxLines: 1,
++                    overflow: TextOverflow.ellipsis,
++                    style: AppTextStyles.fieldLabel(
++                      context,
++                    ).copyWith(color: Colors.white, fontSize: 12.sp),
++                  ),
++                ),
++                IconButton(
++                  onPressed: () => unawaited(_toggleFullscreen()),
++                  tooltip: fullscreen
++                      ? strings.exitFullScreen
++                      : strings.fullScreen,
++                  color: Colors.white,
++                  visualDensity: VisualDensity.compact,
++                  icon: Icon(
++                    fullscreen
++                        ? SolarIconsOutline.minimize
++                        : SolarIconsOutline.maximize,
++                  ),
+                 ),
++              ],
++            ),
++          ),
++          const Spacer(),
++          ValueListenableBuilder<YoutubePlayerValue>(
++            valueListenable: _controller,
++            builder: (context, value, _) => _CenterControls(
++              playing: value.playerState == PlayerState.playing,
++              buffering: value.playerState == PlayerState.buffering,
++              onPlayPause: _togglePlayback,
++              onBack: () => _seekBy(-10),
++              onForward: () => _seekBy(10),
++            ),
++          ),
++          const Spacer(),
++          Padding(
++            padding: EdgeInsets.fromLTRB(14.w, 0, 14.w, 8.h),
++            child: _SeekBar(
++              controller: _controller,
++              coverage: _coverage,
++              revision: _watched,
++              duration: () => _duration,
++              onSeek: _seekToSeconds,
++              onDragStart: () => _hideTimer?.cancel(),
++              trailing: _SpeedMenu(
++                value: _rate,
++                onSelected: (rate) {
++                  setState(() => _rate = rate);
++                  _controller.setPlaybackRate(rate);
++                  _showControls();
++                },
+               ),
+-            ],
++            ),
+           ),
+-        ),
++        ],
+       ),
+     );
+   }
+ 
+-  @override
+-  Widget build(BuildContext context) {
+-    final palette = context.colors;
++  Widget _panel() {
+     final strings = CourseStrings.of(context);
+-    final duration = _durationSeconds;
+-    final currentLesson = _currentLesson;
+-    final course = context.read<CoursesCubit>().courseById(widget.courseId);
++    final palette = context.colors;
++    final course = _cubit.courseById(widget.courseId);
+     final level = course?.levels
+         .where((item) => item.id == widget.levelId)
+         .firstOrNull;
+-    final watchedProgress = duration > 0
+-        ? (_maxWatchedSeconds / duration).clamp(0.0, 1.0)
+-        : 0.0;
++
++    return ValueListenableBuilder<int>(
++      valueListenable: _watched,
++      builder: (context, watched, _) {
++        final lesson = _lesson;
++        final duration = _duration > 0 ? _duration : lesson.durationSeconds;
++        final fraction = duration > 0
++            ? (watched / duration).clamp(0.0, 1.0).toDouble()
++            : 0.0;
++        final done = _completed || lesson.isCompleted;
++        final ready = !done && duration > 0 && watched >= (duration * .9).ceil();
++        final next = done && course != null
++            ? nextLessonAfter(course, widget.levelId, widget.lesson.id)
++            : null;
++
++        return Column(
++          crossAxisAlignment: CrossAxisAlignment.stretch,
++          children: [
++            Reveal(
++              index: 1,
++              child: Wrap(
++                spacing: 8.w,
++                runSpacing: 8.h,
++                children: [
++                  _InfoPill(
++                    icon: SolarIconsOutline.bookBookmark,
++                    label: course?.title ?? strings.title,
++                  ),
++                  if (level != null)
++                    _InfoPill(
++                      icon: SolarIconsOutline.layers,
++                      label: level.title,
++                    ),
++                ],
++              ),
++            ),
++            SizedBox(height: 14.h),
++            Reveal(
++              index: 2,
++              child: Text(
++                widget.lesson.title,
++                style: AppTextStyles.onboardingTitle(
++                  context,
++                ).copyWith(fontSize: 20.sp, height: 1.4),
++              ),
++            ),
++            SizedBox(height: 16.h),
++            Reveal(
++              index: 3,
++              child: Container(
++                padding: EdgeInsets.all(16.r),
++                decoration: BoxDecoration(
++                  color: palette.card,
++                  borderRadius: BorderRadius.circular(24.r),
++                  border: Border.all(color: palette.border),
++                ),
++                child: Column(
++                  children: [
++                    Row(
++                      children: [
++                        WatchRing(
++                          value: fraction,
++                          size: 84,
++                          stroke: 9,
++                          child: Text(
++                            '${(fraction * 100).round()}%',
++                            style: AppTextStyles.fieldLabel(context).copyWith(
++                              color: palette.accent,
++                              fontSize: 15.sp,
++                              fontWeight: FontWeight.w800,
++                            ),
++                          ),
++                        ),
++                        SizedBox(width: 16.w),
++                        Expanded(
++                          child: Column(
++                            crossAxisAlignment: CrossAxisAlignment.start,
++                            children: [
++                              Text(
++                                done
++                                    ? strings.completed
++                                    : ready
++                                    ? strings.quizReady
++                                    : strings.lessonPlayerSubtitle,
++                                style: AppTextStyles.fieldLabel(context)
++                                    .copyWith(
++                                      color: done || ready
++                                          ? palette.accent
++                                          : palette.text,
++                                      fontSize: 15.sp,
++                                    ),
++                              ),
++                              SizedBox(height: 6.h),
++                              Text(
++                                strings.watchedOf(
++                                  watched ~/ 60,
++                                  (duration / 60).ceil(),
++                                ),
++                                style: AppTextStyles.caption(
++                                  context,
++                                ).copyWith(fontSize: 12.sp),
++                              ),
++                            ],
++                          ),
++                        ),
++                      ],
++                    ),
++                    SizedBox(height: 16.h),
++                    CoverageBar(
++                      coverage: _coverage,
++                      duration: duration,
++                      revision: watched,
++                      height: 10,
++                    ),
++                    SizedBox(height: 8.h),
++                    Text(
++                      strings.coverageHint,
++                      style: AppTextStyles.caption(
++                        context,
++                      ).copyWith(fontSize: 11.sp),
++                    ),
++                  ],
++                ),
++              ),
++            ),
++            AnimatedSize(
++              duration: const Duration(milliseconds: 320),
++              curve: Curves.easeOutCubic,
++              alignment: Alignment.topCenter,
++              child: ready
++                  ? Padding(
++                      padding: EdgeInsets.only(top: 14.h),
++                      child: _ActionButton(
++                        icon: SolarIconsBold.questionCircle,
++                        label: strings.takeQuiz,
++                        onTap: _openQuizAfterSaving,
++                      ),
++                    )
++                  : const SizedBox(width: double.infinity),
++            ),
++            if (done)
++              Padding(
++                padding: EdgeInsets.only(top: 14.h),
++                child: _Celebration(
++                  title: strings.lessonDone,
++                  caption:
++                      '${strings.quizScore}: ${lesson.bestQuizPercent > 0 ? lesson.bestQuizPercent : 100}%',
++                ),
++              ),
++            if (next != null)
++              Padding(
++                padding: EdgeInsets.only(top: 12.h),
++                child: _ActionButton(
++                  icon: SolarIconsBold.play,
++                  label: '${strings.nextLesson} · ${next.lesson.title}',
++                  onTap: () => openLesson(
++                    context,
++                    courseId: widget.courseId,
++                    levelId: next.level.id,
++                    lesson: next.lesson,
++                    replace: true,
++                  ),
++                ),
++              ),
++          ],
++        );
++      },
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = CourseStrings.of(context);
+ 
+     return PopScope(
+-      canPop: !_isFullscreen,
++      canPop: !_fullscreen,
+       onPopInvokedWithResult: (didPop, _) {
+-        if (!didPop && _isFullscreen) unawaited(_toggleFullscreen());
++        if (!didPop && _fullscreen) unawaited(_toggleFullscreen());
+       },
+       child: Scaffold(
+-        backgroundColor: _isFullscreen ? Colors.black : palette.background,
+-        appBar: _isFullscreen
++        backgroundColor: _fullscreen ? Colors.black : palette.background,
++        appBar: _fullscreen
+             ? null
+             : AppBar(
+                 backgroundColor: palette.background,
+@@ -511,8 +751,8 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
+                   ).copyWith(fontSize: 15.sp),
+                 ),
+               ),
+-        body: _isFullscreen
+-            ? Center(child: _videoSurface(context, fullscreen: true))
++        body: _fullscreen
++            ? Center(child: _surface(true))
+             : SafeArea(
+                 top: false,
+                 child: AdaptiveContentWrapper(
+@@ -523,169 +763,9 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
+                     child: Column(
+                       crossAxisAlignment: CrossAxisAlignment.stretch,
+                       children: [
+-                        _videoSurface(context, fullscreen: false),
+-                        SizedBox(height: 16.h),
+-                        Container(
+-                          padding: EdgeInsets.all(18.r),
+-                          decoration: BoxDecoration(
+-                            color: palette.card,
+-                            borderRadius: BorderRadius.circular(22.r),
+-                            boxShadow: [
+-                              BoxShadow(
+-                                color: Colors.black.withValues(alpha: .045),
+-                                blurRadius: 18.r,
+-                                offset: Offset(0, 6.h),
+-                              ),
+-                            ],
+-                          ),
+-                          child: Column(
+-                            crossAxisAlignment: CrossAxisAlignment.start,
+-                            children: [
+-                              Wrap(
+-                                spacing: 8.w,
+-                                runSpacing: 8.h,
+-                                children: [
+-                                  _InfoPill(
+-                                    icon: SolarIconsOutline.bookBookmark,
+-                                    label: course?.title ?? strings.title,
+-                                  ),
+-                                  if (level != null)
+-                                    _InfoPill(
+-                                      icon: SolarIconsOutline.layers,
+-                                      label: level.title,
+-                                    ),
+-                                ],
+-                              ),
+-                              SizedBox(height: 14.h),
+-                              Text(
+-                                widget.lesson.title,
+-                                style: AppTextStyles.cardTitle(context)
+-                                    .copyWith(
+-                                      color: palette.text,
+-                                      fontSize: 20.sp,
+-                                    ),
+-                              ),
+-                              SizedBox(height: 8.h),
+-                              Text(
+-                                currentLesson.isCompleted
+-                                    ? strings.completed
+-                                    : strings.lessonPlayerSubtitle,
+-                                style: AppTextStyles.caption(context).copyWith(
+-                                  color: currentLesson.isCompleted
+-                                      ? palette.accent
+-                                      : palette.textSecondary,
+-                                ),
+-                              ),
+-                              SizedBox(height: 18.h),
+-                              Row(
+-                                children: [
+-                                  Icon(
+-                                    SolarIconsOutline.playCircle,
+-                                    size: 19.r,
+-                                    color: palette.accent,
+-                                  ),
+-                                  SizedBox(width: 7.w),
+-                                  Text(
+-                                    '${(_maxWatchedSeconds / 60).floor()} ${strings.minutesWatched}',
+-                                    style: AppTextStyles.caption(
+-                                      context,
+-                                    ).copyWith(color: palette.textSecondary),
+-                                  ),
+-                                  const Spacer(),
+-                                  Text(
+-                                    '${(watchedProgress * 100).round()}%',
+-                                    style: AppTextStyles.fieldLabel(context)
+-                                        .copyWith(
+-                                          color: palette.accent,
+-                                          fontSize: 13.sp,
+-                                        ),
+-                                  ),
+-                                ],
+-                              ),
+-                              SizedBox(height: 8.h),
+-                              ClipRRect(
+-                                borderRadius: BorderRadius.circular(10.r),
+-                                child: LinearProgressIndicator(
+-                                  value: watchedProgress,
+-                                  minHeight: 7.h,
+-                                  backgroundColor: palette.accent.withValues(
+-                                    alpha: .12,
+-                                  ),
+-                                  valueColor: AlwaysStoppedAnimation(
+-                                    palette.accent,
+-                                  ),
+-                                ),
+-                              ),
+-                              if (duration == 0) ...[
+-                                SizedBox(height: 14.h),
+-                                Row(
+-                                  children: [
+-                                    SizedBox(
+-                                      width: 16.r,
+-                                      height: 16.r,
+-                                      child: CircularProgressIndicator(
+-                                        strokeWidth: 2,
+-                                        color: palette.accent,
+-                                      ),
+-                                    ),
+-                                    SizedBox(width: 9.w),
+-                                    Text(
+-                                      strings.preparingVideo,
+-                                      style: AppTextStyles.caption(context),
+-                                    ),
+-                                  ],
+-                                ),
+-                              ],
+-                            ],
+-                          ),
+-                        ),
+-                        if (duration > 0 &&
+-                            _maxWatchedSeconds >= (duration * .9).ceil() &&
+-                            !currentLesson.isCompleted) ...[
+-                          SizedBox(height: 14.h),
+-                          SizedBox(
+-                            height: 54.h,
+-                            child: FilledButton.icon(
+-                              onPressed: _openQuizAfterSavingProgress,
+-                              icon: const Icon(SolarIconsBold.questionCircle),
+-                              label: Text(strings.takeQuiz),
+-                              style: FilledButton.styleFrom(
+-                                backgroundColor: palette.accent,
+-                                foregroundColor: Colors.white,
+-                                shape: RoundedRectangleBorder(
+-                                  borderRadius: BorderRadius.circular(17.r),
+-                                ),
+-                              ),
+-                            ),
+-                          ),
+-                        ],
+-                        if (currentLesson.isCompleted)
+-                          Container(
+-                            margin: EdgeInsets.only(top: 14.h),
+-                            padding: EdgeInsets.all(15.r),
+-                            decoration: BoxDecoration(
+-                              color: palette.accent.withValues(alpha: .09),
+-                              borderRadius: BorderRadius.circular(17.r),
+-                            ),
+-                            child: Row(
+-                              children: [
+-                                Icon(
+-                                  SolarIconsBold.verifiedCheck,
+-                                  color: palette.accent,
+-                                  size: 22.r,
+-                                ),
+-                                SizedBox(width: 9.w),
+-                                Expanded(
+-                                  child: Text(
+-                                    '${strings.quizPassed} · ${strings.quizScore}: ${currentLesson.bestQuizPercent}%',
+-                                    style: AppTextStyles.caption(
+-                                      context,
+-                                    ).copyWith(color: palette.text),
+-                                  ),
+-                                ),
+-                              ],
+-                            ),
+-                          ),
++                        Reveal(dy: 10, child: _surface(false)),
++                        SizedBox(height: 18.h),
++                        _panel(),
+                       ],
+                     ),
+                   ),
+@@ -694,86 +774,185 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen> {
+       ),
+     );
+   }
++}
+ 
+-  TextStyle _timeStyle() => AppTextStyles.caption(
+-    context,
+-  ).copyWith(color: Colors.white, fontSize: 11.sp);
++class _SeekBar extends StatefulWidget {
++  const _SeekBar({
++    required this.controller,
++    required this.coverage,
++    required this.revision,
++    required this.duration,
++    required this.onSeek,
++    required this.onDragStart,
++    required this.trailing,
++  });
++
++  final YoutubePlayerController controller;
++  final WatchCoverage coverage;
++  final ValueListenable<int> revision;
++  final int Function() duration;
++  final ValueChanged<int> onSeek;
++  final VoidCallback onDragStart;
++  final Widget trailing;
++
++  @override
++  State<_SeekBar> createState() => _SeekBarState();
+ }
+ 
+-class _InfoPill extends StatelessWidget {
+-  const _InfoPill({required this.icon, required this.label});
++class _SeekBarState extends State<_SeekBar> {
++  double? _drag;
+ 
+-  final IconData icon;
+-  final String label;
++  double _fraction(double dx, double width) =>
++      width <= 0 ? 0 : (dx / width).clamp(0.0, 1.0).toDouble();
++
++  TextStyle _timeStyle() => AppTextStyles.caption(
++    context,
++  ).copyWith(color: Colors.white, fontSize: 11.sp);
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final palette = context.colors;
+-    return Container(
+-      padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 7.h),
+-      decoration: BoxDecoration(
+-        color: palette.accent.withValues(alpha: .09),
+-        borderRadius: BorderRadius.circular(30.r),
+-      ),
+-      child: Row(
+-        mainAxisSize: MainAxisSize.min,
+-        children: [
+-          Icon(icon, size: 15.r, color: palette.accent),
+-          SizedBox(width: 6.w),
+-          Text(
+-            label,
+-            maxLines: 1,
+-            overflow: TextOverflow.ellipsis,
+-            style: AppTextStyles.caption(
+-              context,
+-            ).copyWith(color: palette.accent, fontWeight: FontWeight.w600),
+-          ),
+-        ],
++    final accent = context.colors.accent;
++
++    return Directionality(
++      textDirection: TextDirection.ltr,
++      child: LayoutBuilder(
++        builder: (context, box) {
++          final width = box.maxWidth;
++          return ValueListenableBuilder<YoutubePlayerValue>(
++            valueListenable: widget.controller,
++            builder: (context, value, _) {
++              final duration = widget.duration();
++              final seconds = value.position.inMilliseconds / 1000;
++              final shown = _drag != null ? _drag! * duration : seconds;
++              return ValueListenableBuilder<int>(
++                valueListenable: widget.revision,
++                builder: (context, revision, _) {
++                  return Column(
++                    mainAxisSize: MainAxisSize.min,
++                    children: [
++                      GestureDetector(
++                        behavior: HitTestBehavior.opaque,
++                        onHorizontalDragStart: (d) {
++                          widget.onDragStart();
++                          setState(
++                            () => _drag = _fraction(d.localPosition.dx, width),
++                          );
++                        },
++                        onHorizontalDragUpdate: (d) => setState(
++                          () => _drag = _fraction(d.localPosition.dx, width),
++                        ),
++                        onHorizontalDragEnd: (_) {
++                          final f = _drag;
++                          setState(() => _drag = null);
++                          if (f != null && duration > 0) {
++                            widget.onSeek((f * duration).round());
++                          }
++                        },
++                        onTapUp: (d) {
++                          if (duration > 0) {
++                            widget.onSeek(
++                              (_fraction(d.localPosition.dx, width) * duration)
++                                  .round(),
++                            );
++                          }
++                        },
++                        child: SizedBox(
++                          height: 30.h,
++                          width: double.infinity,
++                          child: Center(
++                            child: SizedBox(
++                              height: 5.h,
++                              width: double.infinity,
++                              child: CustomPaint(
++                                painter: CoveragePainter(
++                                  coverage: widget.coverage,
++                                  duration: duration,
++                                  revision: revision,
++                                  color: accent,
++                                  track: Colors.white.withValues(alpha: .28),
++                                  position: shown,
++                                ),
++                              ),
++                            ),
++                          ),
++                        ),
++                      ),
++                      Row(
++                        children: [
++                          Text(_formatTime(shown.round()), style: _timeStyle()),
++                          const Spacer(),
++                          widget.trailing,
++                          SizedBox(width: 8.w),
++                          Text(_formatTime(duration), style: _timeStyle()),
++                        ],
++                      ),
++                    ],
++                  );
++                },
++              );
++            },
++          );
++        },
+       ),
+     );
+   }
+ }
+ 
+-class _VideoTopLine extends StatelessWidget {
+-  const _VideoTopLine({
+-    required this.title,
+-    required this.fullscreen,
+-    required this.onToggleFullscreen,
+-  });
++class _SeekFlash extends StatelessWidget {
++  const _SeekFlash({required this.side, required this.tick});
+ 
+-  final String title;
+-  final bool fullscreen;
+-  final VoidCallback onToggleFullscreen;
++  final int side;
++  final int tick;
+ 
+   @override
+   Widget build(BuildContext context) {
+-    final strings = CourseStrings.of(context);
+-    return Padding(
+-      padding: EdgeInsets.fromLTRB(12.w, 4.h, 6.w, 0),
+-      child: Row(
+-        children: [
+-          Expanded(
+-            child: Text(
+-              title,
+-              maxLines: 1,
+-              overflow: TextOverflow.ellipsis,
+-              style: AppTextStyles.fieldLabel(
+-                context,
+-              ).copyWith(color: Colors.white, fontSize: 12.sp),
+-            ),
+-          ),
+-          IconButton(
+-            onPressed: onToggleFullscreen,
+-            tooltip: fullscreen ? strings.exitFullScreen : strings.fullScreen,
+-            color: Colors.white,
+-            visualDensity: VisualDensity.compact,
+-            icon: Icon(
+-              fullscreen
+-                  ? SolarIconsOutline.minimize
+-                  : SolarIconsOutline.maximize,
+-            ),
+-          ),
+-        ],
++    if (side == 0) return const SizedBox.shrink();
++    return IgnorePointer(
++      child: Align(
++        alignment: Alignment(side < 0 ? -.6 : .6, 0),
++        child: TweenAnimationBuilder<double>(
++          key: ValueKey(tick),
++          tween: Tween<double>(begin: 0, end: 1),
++          duration: const Duration(milliseconds: 600),
++          builder: (context, t, _) {
++            final opacity = math.sin(math.pi * t).clamp(0.0, 1.0).toDouble();
++            return Opacity(
++              opacity: opacity,
++              child: Transform.scale(
++                scale: .8 + .4 * t,
++                child: Container(
++                  padding: EdgeInsets.symmetric(
++                    horizontal: 16.w,
++                    vertical: 12.h,
++                  ),
++                  decoration: BoxDecoration(
++                    color: Colors.black.withValues(alpha: .5),
++                    borderRadius: BorderRadius.circular(40.r),
++                  ),
++                  child: Row(
++                    mainAxisSize: MainAxisSize.min,
++                    children: [
++                      Icon(
++                        side < 0
++                            ? SolarIconsBold.rewind10SecondsBack
++                            : SolarIconsBold.rewind10SecondsForward,
++                        color: Colors.white,
++                        size: 22.r,
++                      ),
++                      SizedBox(width: 6.w),
++                      Text(
++                        '10',
++                        style: AppTextStyles.fieldLabel(
++                          context,
++                        ).copyWith(color: Colors.white, fontSize: 14.sp),
++                      ),
++                    ],
++                  ),
++                ),
++              ),
++            );
++          },
++        ),
+       ),
+     );
+   }
+@@ -781,13 +960,15 @@ class _VideoTopLine extends StatelessWidget {
+ 
+ class _CenterControls extends StatelessWidget {
+   const _CenterControls({
+-    required this.isPlaying,
++    required this.playing,
++    required this.buffering,
+     required this.onPlayPause,
+     required this.onBack,
+     required this.onForward,
+   });
+ 
+-  final bool isPlaying;
++  final bool playing;
++  final bool buffering;
+   final VoidCallback onPlayPause;
+   final VoidCallback onBack;
+   final VoidCallback onForward;
+@@ -799,24 +980,45 @@ class _CenterControls extends StatelessWidget {
+       mainAxisAlignment: MainAxisAlignment.center,
+       children: [
+         _SeekButton(icon: SolarIconsBold.rewind10SecondsBack, onTap: onBack),
+-        SizedBox(width: 22.w),
+-        Material(
+-          color: accent,
+-          shape: const CircleBorder(),
+-          child: InkWell(
+-            customBorder: const CircleBorder(),
+-            onTap: onPlayPause,
+-            child: Padding(
+-              padding: EdgeInsets.all(13.r),
+-              child: Icon(
+-                isPlaying ? SolarIconsBold.pause : SolarIconsBold.play,
+-                color: Colors.white,
+-                size: 30.r,
+-              ),
++        SizedBox(width: 24.w),
++        Pressable(
++          onTap: onPlayPause,
++          child: Container(
++            width: 62.r,
++            height: 62.r,
++            decoration: BoxDecoration(
++              shape: BoxShape.circle,
++              color: accent,
++              boxShadow: [
++                BoxShadow(
++                  color: accent.withValues(alpha: .5),
++                  blurRadius: 22.r,
++                ),
++              ],
++            ),
++            child: AnimatedSwitcher(
++              duration: const Duration(milliseconds: 180),
++              transitionBuilder: (child, a) =>
++                  ScaleTransition(scale: a, child: child),
++              child: buffering
++                  ? Padding(
++                      key: const ValueKey('buffer'),
++                      padding: EdgeInsets.all(19.r),
++                      child: const CircularProgressIndicator(
++                        strokeWidth: 3,
++                        color: Colors.white,
++                      ),
++                    )
++                  : Icon(
++                      playing ? SolarIconsBold.pause : SolarIconsBold.play,
++                      key: ValueKey(playing),
++                      color: Colors.white,
++                      size: 30.r,
++                    ),
+             ),
+           ),
+         ),
+-        SizedBox(width: 22.w),
++        SizedBox(width: 24.w),
+         _SeekButton(
+           icon: SolarIconsBold.rewind10SecondsForward,
+           onTap: onForward,
+@@ -834,16 +1036,15 @@ class _SeekButton extends StatelessWidget {
+ 
+   @override
+   Widget build(BuildContext context) {
+-    return Material(
+-      color: Colors.black.withValues(alpha: .42),
+-      shape: const CircleBorder(),
+-      child: InkWell(
+-        customBorder: const CircleBorder(),
+-        onTap: onTap,
+-        child: Padding(
+-          padding: EdgeInsets.all(11.r),
+-          child: Icon(icon, color: Colors.white, size: 23.r),
++    return Pressable(
++      onTap: onTap,
++      child: Container(
++        padding: EdgeInsets.all(11.r),
++        decoration: BoxDecoration(
++          shape: BoxShape.circle,
++          color: Colors.black.withValues(alpha: .42),
+         ),
++        child: Icon(icon, color: Colors.white, size: 23.r),
+       ),
+     );
+   }
+@@ -866,7 +1067,7 @@ class _SpeedMenu extends StatelessWidget {
+           PopupMenuItem<double>(value: rate, child: Text('${rate}x')),
+       ],
+       child: Container(
+-        padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
++        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+         decoration: BoxDecoration(
+           color: Colors.black.withValues(alpha: .42),
+           borderRadius: BorderRadius.circular(20.r),
+@@ -881,3 +1082,154 @@ class _SpeedMenu extends StatelessWidget {
+     );
+   }
+ }
++
++class _InfoPill extends StatelessWidget {
++  const _InfoPill({required this.icon, required this.label});
++
++  final IconData icon;
++  final String label;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Container(
++      padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 7.h),
++      decoration: BoxDecoration(
++        color: palette.accent.withValues(alpha: .09),
++        borderRadius: BorderRadius.circular(30.r),
++      ),
++      child: Row(
++        mainAxisSize: MainAxisSize.min,
++        children: [
++          Icon(icon, size: 15.r, color: palette.accent),
++          SizedBox(width: 6.w),
++          Flexible(
++            child: Text(
++              label,
++              maxLines: 1,
++              overflow: TextOverflow.ellipsis,
++              style: AppTextStyles.caption(
++                context,
++              ).copyWith(color: palette.accent, fontWeight: FontWeight.w600),
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _ActionButton extends StatelessWidget {
++  const _ActionButton({
++    required this.icon,
++    required this.label,
++    required this.onTap,
++  });
++
++  final IconData icon;
++  final String label;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final deep = Color.lerp(palette.accent, Colors.black, .3) ?? palette.accent;
++    return Pressable(
++      onTap: onTap,
++      child: Container(
++        height: 56.h,
++        padding: EdgeInsets.symmetric(horizontal: 18.w),
++        decoration: BoxDecoration(
++          borderRadius: BorderRadius.circular(100.r),
++          gradient: LinearGradient(colors: [palette.accent, deep]),
++          boxShadow: [
++            BoxShadow(
++              color: palette.accent.withValues(alpha: .34),
++              blurRadius: 20.r,
++              offset: Offset(0, 8.h),
++            ),
++          ],
++        ),
++        child: Row(
++          mainAxisAlignment: MainAxisAlignment.center,
++          children: [
++            Icon(icon, color: Colors.white, size: 20.r),
++            SizedBox(width: 10.w),
++            Flexible(
++              child: Text(
++                label,
++                maxLines: 1,
++                overflow: TextOverflow.ellipsis,
++                style: AppTextStyles.fieldLabel(
++                  context,
++                ).copyWith(color: Colors.white, fontSize: 14.sp),
++              ),
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class _Celebration extends StatelessWidget {
++  const _Celebration({required this.title, required this.caption});
++
++  final String title;
++  final String caption;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return TweenAnimationBuilder<double>(
++      tween: Tween<double>(begin: .85, end: 1),
++      duration: const Duration(milliseconds: 700),
++      curve: Curves.elasticOut,
++      builder: (context, scale, child) => Opacity(
++        opacity: ((scale - .85) / .15).clamp(0.0, 1.0).toDouble(),
++        child: Transform.scale(scale: scale, child: child),
++      ),
++      child: Container(
++        padding: EdgeInsets.all(16.r),
++        decoration: BoxDecoration(
++          color: palette.accent.withValues(alpha: .09),
++          borderRadius: BorderRadius.circular(22.r),
++          border: Border.all(color: palette.accent.withValues(alpha: .3)),
++        ),
++        child: Row(
++          children: [
++            Container(
++              width: 46.r,
++              height: 46.r,
++              decoration: BoxDecoration(
++                shape: BoxShape.circle,
++                color: palette.accent,
++              ),
++              child: Icon(
++                SolarIconsBold.verifiedCheck,
++                color: Colors.white,
++                size: 26.r,
++              ),
++            ),
++            SizedBox(width: 14.w),
++            Expanded(
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.start,
++                children: [
++                  Text(
++                    title,
++                    style: AppTextStyles.fieldLabel(
++                      context,
++                    ).copyWith(fontSize: 15.sp, color: palette.text),
++                  ),
++                  SizedBox(height: 2.h),
++                  Text(caption, style: AppTextStyles.caption(context)),
++                ],
++              ),
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/home/logic/home_cubit.dart b/lib/feat/home/logic/home_cubit.dart
+index f7ce7be..6318fe6 100644
+--- a/lib/feat/home/logic/home_cubit.dart
++++ b/lib/feat/home/logic/home_cubit.dart
+@@ -199,6 +199,19 @@ class HomeCubit extends Cubit<HomeState> {
+     await _commit(data, now);
+   }
+ 
++  Future<void> addStudyMinutes(int minutes) async {
++    if (minutes <= 0) return;
++    final now = DateTime.now();
++    final key = dayKey(now);
++    final data = state.data.copyWith(
++      minutesByDay: {
++        ...state.data.minutesByDay,
++        key: state.data.minutesOn(now) + minutes,
++      },
++    );
++    await _commit(_touch(data, now), now);
++  }
++
+   // ---- quiz / misc -------------------------------------------------------
+ 
+   Future<void> completeQuiz() async {

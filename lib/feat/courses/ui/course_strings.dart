@@ -57,6 +57,19 @@ class CourseStrings {
   String get preparingVideo => _value('preparingVideo');
   String get fullScreen => _value('fullScreen');
   String get exitFullScreen => _value('exitFullScreen');
+  String get continueWatching => _value('continueWatching');
+  String get nextLesson => _value('nextLesson');
+  String get coverageHint => _value('coverageHint');
+  String get lessonDone => _value('lessonDone');
+  String get startWatching => _value('startWatching');
+  String get currentLesson => _value('currentLesson');
+  String get quizReady => _value('quizReady');
+  String get resumeLabel => _value('resumeLabel');
+  String get minutesShort => _value('minutesShort');
+  String watchedOf(int a, int b) =>
+      _value('watchedOf').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
+  String lessonsDone(int a, int b) =>
+      _value('lessonsDone').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
 
   static const Map<String, Map<String, String>> _values = {
     'ar': {
@@ -107,6 +120,17 @@ class CourseStrings {
       'preparingVideo': 'جاري تجهيز الفيديو...',
       'fullScreen': 'ملء الشاشة',
       'exitFullScreen': 'الخروج من ملء الشاشة',
+      'continueWatching': 'كمّل المشاهدة',
+      'nextLesson': 'الدرس التالي',
+      'coverageHint': 'الأجزاء الملوّنة هي اللي شفتها فعلاً',
+      'lessonDone': 'أحسنت! خلّصت الدرس',
+      'startWatching': 'ابدأ المشاهدة',
+      'currentLesson': 'الحالي',
+      'quizReady': 'جاهز للاختبار',
+      'resumeLabel': 'هتكمّل من',
+      'minutesShort': 'د',
+      'watchedOf': 'شاهدت {a} من {b} دقيقة',
+      'lessonsDone': '{a} من {b} درس',
     },
     'en': {
       'title': 'My courses',
@@ -156,6 +180,17 @@ class CourseStrings {
       'preparingVideo': 'Preparing video...',
       'fullScreen': 'Full screen',
       'exitFullScreen': 'Exit full screen',
+      'continueWatching': 'Continue watching',
+      'nextLesson': 'Next lesson',
+      'coverageHint': 'Colored parts are what you actually watched',
+      'lessonDone': 'Great job! Lesson complete',
+      'startWatching': 'Start watching',
+      'currentLesson': 'Current',
+      'quizReady': 'Ready for the quiz',
+      'resumeLabel': 'Resumes at',
+      'minutesShort': 'm',
+      'watchedOf': 'Watched {a} of {b} min',
+      'lessonsDone': '{a} of {b} lessons',
     },
     'de': {
       'title': 'Meine Kurse',
@@ -205,6 +240,17 @@ class CourseStrings {
       'preparingVideo': 'Video wird vorbereitet...',
       'fullScreen': 'Vollbild',
       'exitFullScreen': 'Vollbild beenden',
+      'continueWatching': 'Weiterschauen',
+      'nextLesson': 'Nächste Lektion',
+      'coverageHint': 'Farbige Teile hast du wirklich gesehen',
+      'lessonDone': 'Super! Lektion abgeschlossen',
+      'startWatching': 'Jetzt ansehen',
+      'currentLesson': 'Aktuell',
+      'quizReady': 'Bereit für den Test',
+      'resumeLabel': 'Weiter bei',
+      'minutesShort': 'Min.',
+      'watchedOf': '{a} von {b} Min. gesehen',
+      'lessonsDone': '{a} von {b} Lektionen',
     },
   };
 }

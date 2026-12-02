@@ -1,3 +1,5 @@
+import 'watch_coverage.dart';
+
 class CourseLesson {
   const CourseLesson({
     required this.id,
@@ -9,6 +11,9 @@ class CourseLesson {
     this.watchedSeconds = 0,
     this.quizAttempts = 0,
     this.bestQuizPercent = 0,
+    this.segments = '',
+    this.resumeSeconds = 0,
+    this.touchedAt = 0,
   });
 
   static const int quizPassPercent = 80;
@@ -22,6 +27,17 @@ class CourseLesson {
   final int watchedSeconds;
   final int quizAttempts;
   final int bestQuizPercent;
+  final String segments;
+  final int resumeSeconds;
+  final int touchedAt;
+
+  WatchCoverage get coverage => segments.isNotEmpty
+      ? WatchCoverage.decode(segments)
+      : WatchCoverage.upTo(watchedSeconds);
+
+  double get watchedFraction => durationSeconds <= 0
+      ? 0
+      : (watchedSeconds / durationSeconds).clamp(0.0, 1.0).toDouble();
 
   bool get hasWatchedEnough =>
       durationSeconds > 0 && watchedSeconds >= (durationSeconds * .9).ceil();
@@ -39,6 +55,9 @@ class CourseLesson {
     int? watchedSeconds,
     int? quizAttempts,
     int? bestQuizPercent,
+    String? segments,
+    int? resumeSeconds,
+    int? touchedAt,
   }) {
     return CourseLesson(
       id: id,
@@ -50,6 +69,9 @@ class CourseLesson {
       watchedSeconds: watchedSeconds ?? this.watchedSeconds,
       quizAttempts: quizAttempts ?? this.quizAttempts,
       bestQuizPercent: bestQuizPercent ?? this.bestQuizPercent,
+      segments: segments ?? this.segments,
+      resumeSeconds: resumeSeconds ?? this.resumeSeconds,
+      touchedAt: touchedAt ?? this.touchedAt,
     );
   }
 
@@ -63,6 +85,9 @@ class CourseLesson {
     'watchedSeconds': watchedSeconds,
     'quizAttempts': quizAttempts,
     'bestQuizPercent': bestQuizPercent,
+    'segments': segments,
+    'resumeSeconds': resumeSeconds,
+    'touchedAt': touchedAt,
   };
 
   factory CourseLesson.fromJson(Map<String, dynamic> json) => CourseLesson(
@@ -75,5 +100,8 @@ class CourseLesson {
     watchedSeconds: (json['watchedSeconds'] as num?)?.toInt() ?? 0,
     quizAttempts: (json['quizAttempts'] as num?)?.toInt() ?? 0,
     bestQuizPercent: (json['bestQuizPercent'] as num?)?.toInt() ?? 0,
+    segments: json['segments'] as String? ?? '',
+    resumeSeconds: (json['resumeSeconds'] as num?)?.toInt() ?? 0,
+    touchedAt: (json['touchedAt'] as num?)?.toInt() ?? 0,
   );
 }

@@ -99,6 +99,9 @@ class CoursesRepo {
                 watchedSeconds: previous.watchedSeconds,
                 quizAttempts: previous.quizAttempts,
                 bestQuizPercent: previous.bestQuizPercent,
+                segments: previous.segments,
+                resumeSeconds: previous.resumeSeconds,
+                touchedAt: previous.touchedAt,
               ),
       );
     }
@@ -241,6 +244,9 @@ class CoursesRepo {
           watchedSeconds: previous[lesson.videoId]?.watchedSeconds ?? 0,
           quizAttempts: previous[lesson.videoId]?.quizAttempts ?? 0,
           bestQuizPercent: previous[lesson.videoId]?.bestQuizPercent ?? 0,
+          segments: previous[lesson.videoId]?.segments ?? '',
+          resumeSeconds: previous[lesson.videoId]?.resumeSeconds ?? 0,
+          touchedAt: previous[lesson.videoId]?.touchedAt ?? 0,
         ),
     ];
 

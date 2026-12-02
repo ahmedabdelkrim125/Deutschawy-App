@@ -8,28 +8,44 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/course_catalog.dart';
+import '../data/course_continue.dart';
 import '../data/models/course_level.dart';
 import '../data/models/course_lesson.dart';
 import '../data/models/course_track.dart';
 import '../logic/courses_cubit.dart';
 import '../logic/courses_state.dart';
+import 'course_navigation.dart';
 import 'course_strings.dart';
-import 'widgets/course_progress_bar.dart';
-import 'youtube_video_screen.dart';
+import 'widgets/course_motion.dart';
+import 'widgets/watch_ring.dart';
 
-class CourseDetailsScreen extends StatelessWidget {
+class CourseDetailsScreen extends StatefulWidget {
   const CourseDetailsScreen({super.key, required this.courseId});
 
   final String courseId;
 
-  Future<void> _openLink(BuildContext context, String link) async {
+  @override
+  State<CourseDetailsScreen> createState() => _CourseDetailsScreenState();
+}
+
+class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
+  final Set<String> _expanded = {};
+  bool _seeded = false;
+
+  Future<void> _openLink(String link) async {
     final success = await launchUrl(
       Uri.parse(link),
       mode: LaunchMode.externalApplication,
     );
-    if (!success && context.mounted) {
+    if (!success && mounted) {
       AppSnackBar.show(context, CourseStrings.of(context).sourceUnavailable);
     }
+  }
+
+  void _toggle(String levelId) {
+    setState(() {
+      if (!_expanded.remove(levelId)) _expanded.add(levelId);
+    });
   }
 
   @override
@@ -51,51 +67,39 @@ class CourseDetailsScreen extends StatelessWidget {
         top: false,
         child: BlocBuilder<CoursesCubit, CoursesState>(
           builder: (context, state) {
-            final course = context.read<CoursesCubit>().courseById(courseId);
+            final course = context.read<CoursesCubit>().courseById(
+              widget.courseId,
+            );
             if (course == null) {
               return Center(child: Text(strings.noLessons));
             }
+            final current = currentLessonOf(course);
+            if (!_seeded && course.levels.isNotEmpty) {
+              _seeded = true;
+              _expanded.add(current?.level.id ?? course.levels.first.id);
+            }
+
             return AdaptiveContentWrapper(
-              child: ListView(
-                padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 32.h),
-                children: [
-                  _CourseSummary(course: course),
-                  SizedBox(height: 18.h),
-                  for (var index = 0; index < course.levels.length; index++)
-                    Padding(
-                      padding: EdgeInsets.only(bottom: 12.h),
-                      child: _LevelCard(
-                        course: course,
-                        level: course.levels[index],
-                        locked: course.isLevelLocked(index),
-                        loading: state.loading,
-                        onRetry: () => context
-                            .read<CoursesCubit>()
-                            .refreshPlaylists(onlyMissing: true),
-                        onOpenLesson: (lesson) => Navigator.of(context).push(
-                          MaterialPageRoute<void>(
-                            builder: (_) => BlocProvider.value(
-                              value: context.read<CoursesCubit>(),
-                              child: YoutubeVideoScreen(
-                                courseId: course.id,
-                                levelId: course.levels[index].id,
-                                lesson: lesson,
-                              ),
-                            ),
-                          ),
-                        ),
-                        onOpenSource: course.levels[index].sourceUrl == null
-                            ? null
-                            : () => _openLink(
-                                context,
-                                course.levels[index].sourceUrl!,
-                              ),
-                        onOpenVhs: course.id == 'german-government'
-                            ? () =>
-                                  _openLink(context, CourseCatalog.vhsPortalUrl)
-                            : null,
-                      ),
+              child: CustomScrollView(
+                physics: const BouncingScrollPhysics(),
+                slivers: [
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 16.h),
+                    sliver: SliverToBoxAdapter(
+                      child: Reveal(child: _CourseSummary(course: course)),
                     ),
+                  ),
+                  for (var index = 0; index < course.levels.length; index++)
+                    ..._levelSlivers(
+                      context,
+                      course: course,
+                      level: course.levels[index],
+                      index: index,
+                      locked: course.isLevelLocked(index),
+                      loading: state.loading,
+                      currentId: current?.lesson.id,
+                    ),
+                  SliverToBoxAdapter(child: SizedBox(height: 32.h)),
                 ],
               ),
             );
@@ -103,6 +107,92 @@ class CourseDetailsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  List<Widget> _levelSlivers(
+    BuildContext context, {
+    required CourseTrack course,
+    required CourseLevel level,
+    required int index,
+    required bool locked,
+    required bool loading,
+    required String? currentId,
+  }) {
+    final strings = CourseStrings.of(context);
+    final open = _expanded.contains(level.id) && !locked;
+    return [
+      SliverPadding(
+        padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 10.h),
+        sliver: SliverToBoxAdapter(
+          child: Reveal(
+            index: index + 1,
+            child: _LevelHeader(
+              level: level,
+              locked: locked,
+              open: open,
+              onTap: locked ? null : () => _toggle(level.id),
+            ),
+          ),
+        ),
+      ),
+      if (open && level.sourceUrl != null)
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 10.h),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              children: [
+                _SourceButton(
+                  icon: SolarIconsOutline.global,
+                  label: strings.dwSource,
+                  onTap: () => _openLink(level.sourceUrl!),
+                ),
+                if (course.id == 'german-government') ...[
+                  SizedBox(height: 8.h),
+                  _SourceButton(
+                    icon: SolarIconsOutline.squareAcademicCap,
+                    label: strings.vhsSource,
+                    onTap: () => _openLink(CourseCatalog.vhsPortalUrl),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      if (open && level.lessons.isEmpty)
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 12.h),
+          sliver: SliverToBoxAdapter(
+            child: _EmptyLevel(
+              loading: loading,
+              onRetry: () => context.read<CoursesCubit>().refreshPlaylists(
+                onlyMissing: true,
+              ),
+            ),
+          ),
+        ),
+      if (open && level.lessons.isNotEmpty)
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(18.w, 0, 18.w, 8.h),
+          sliver: SliverList.builder(
+            itemCount: level.lessons.length,
+            itemBuilder: (context, i) {
+              final lesson = level.lessons[i];
+              final tile = _LessonTile(
+                number: i + 1,
+                lesson: lesson,
+                current: lesson.id == currentId,
+                onTap: () => openLesson(
+                  context,
+                  courseId: course.id,
+                  levelId: level.id,
+                  lesson: lesson,
+                ),
+              );
+              return i < 8 ? Reveal(index: i, dy: 12, child: tile) : tile;
+            },
+          ),
+        ),
+    ];
   }
 }
 
@@ -115,46 +205,90 @@ class _CourseSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.colors;
     final strings = CourseStrings.of(context);
-    final doneHours = course.completedHours;
-    final totalHours = course.totalHours;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final deep = Color.lerp(palette.accent, Colors.black, .38) ?? palette.accent;
+    final percent = (course.progress * 100).round();
 
     return Container(
       padding: EdgeInsets.all(18.r),
       decoration: BoxDecoration(
-        color: palette.card,
-        borderRadius: BorderRadius.circular(22.r),
+        borderRadius: BorderRadius.circular(26.r),
+        gradient: LinearGradient(
+          begin: AlignmentDirectional.topStart,
+          end: AlignmentDirectional.bottomEnd,
+          colors: isDark
+              ? [palette.card, palette.card]
+              : [palette.accent, deep],
+        ),
+        border: isDark ? Border.all(color: palette.border) : null,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: .05),
-            blurRadius: 16.r,
-            offset: Offset(0, 5.h),
+            color: palette.accent.withValues(alpha: isDark ? .12 : .30),
+            blurRadius: 24.r,
+            offset: Offset(0, 10.h),
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(course.title, style: AppTextStyles.cardTitle(context)),
-          SizedBox(height: 5.h),
-          Text(course.subtitle, style: AppTextStyles.caption(context)),
-          SizedBox(height: 18.h),
-          CourseProgressBar(value: course.progress),
-          SizedBox(height: 9.h),
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '${strings.progress} · ${(course.progress * 100).round()}%',
-                  style: AppTextStyles.fieldLabel(
-                    context,
-                  ).copyWith(color: palette.accent, fontSize: 13.sp),
+          WatchRing(
+            value: course.progress,
+            size: 78,
+            stroke: 8,
+            color: isDark ? palette.accent : Colors.white,
+            trackColor: isDark
+                ? palette.accent.withValues(alpha: .14)
+                : Colors.white.withValues(alpha: .25),
+            child: Text(
+              '$percent%',
+              style: AppTextStyles.fieldLabel(context).copyWith(
+                color: isDark ? palette.accent : Colors.white,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          SizedBox(width: 16.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  course.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyles.fieldLabel(context).copyWith(
+                    color: isDark ? palette.text : Colors.white,
+                    fontSize: 17.sp,
+                    fontWeight: FontWeight.w800,
+                    height: 1.35,
+                  ),
                 ),
-              ),
-              Text(
-                '${doneHours.toStringAsFixed(1)} ${strings.hoursDone} ${strings.hoursTotal} ${totalHours.toStringAsFixed(1)} ${strings.hours}',
-                style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
-              ),
-            ],
+                SizedBox(height: 6.h),
+                Text(
+                  strings.lessonsDone(
+                    course.completedLessons,
+                    course.totalLessons,
+                  ),
+                  style: AppTextStyles.caption(context).copyWith(
+                    color: isDark
+                        ? palette.textSecondary
+                        : Colors.white.withValues(alpha: .85),
+                    fontSize: 12.sp,
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  '${course.completedHours.toStringAsFixed(1)} ${strings.hoursDone} ${strings.hoursTotal} ${course.totalHours.toStringAsFixed(1)} ${strings.hours}',
+                  style: AppTextStyles.caption(context).copyWith(
+                    color: isDark
+                        ? palette.textSecondary
+                        : Colors.white.withValues(alpha: .85),
+                    fontSize: 11.sp,
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -162,123 +296,132 @@ class _CourseSummary extends StatelessWidget {
   }
 }
 
-class _LevelCard extends StatelessWidget {
-  const _LevelCard({
-    required this.course,
+class _LevelHeader extends StatelessWidget {
+  const _LevelHeader({
     required this.level,
     required this.locked,
-    required this.loading,
-    required this.onRetry,
-    required this.onOpenLesson,
-    required this.onOpenSource,
-    required this.onOpenVhs,
+    required this.open,
+    required this.onTap,
   });
 
-  final CourseTrack course;
   final CourseLevel level;
   final bool locked;
-  final bool loading;
-  final VoidCallback onRetry;
-  final ValueChanged<CourseLesson> onOpenLesson;
-  final VoidCallback? onOpenSource;
-  final VoidCallback? onOpenVhs;
+  final bool open;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
     final strings = CourseStrings.of(context);
 
-    return Container(
-      decoration: BoxDecoration(
-        color: palette.card,
-        borderRadius: BorderRadius.circular(20.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: .035),
-            blurRadius: 12.r,
-            offset: Offset(0, 3.h),
+    return Pressable(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.all(14.r),
+        decoration: BoxDecoration(
+          color: palette.card,
+          borderRadius: BorderRadius.circular(22.r),
+          border: Border.all(
+            color: open ? palette.accent.withValues(alpha: .45) : palette.border,
           ),
-        ],
-      ),
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          enabled: !locked,
-          tilePadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 3.h),
-          childrenPadding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 12.h),
-          iconColor: palette.accent,
-          collapsedIconColor: palette.textSecondary,
-          trailing: locked
-              ? Icon(SolarIconsBold.lock, color: palette.hint, size: 20.r)
-              : null,
-          title: Text(
-            level.title,
-            style: AppTextStyles.fieldLabel(context).copyWith(
-              fontSize: 15.sp,
-              color: locked ? palette.textSecondary : palette.text,
-            ),
-          ),
-          subtitle: Text(
-            locked
-                ? strings.locked
-                : '${level.lessons.length} ${strings.lessons} · ${(level.progress * 100).round()}%',
-            style: AppTextStyles.caption(context).copyWith(fontSize: 12.sp),
-          ),
+        ),
+        child: Row(
           children: [
-            if (!locked && level.sourceUrl != null) ...[
-              _SourceButton(
-                icon: SolarIconsOutline.global,
-                label: strings.dwSource,
-                onTap: onOpenSource!,
+            WatchRing(
+              value: locked ? 0 : level.progress,
+              size: 46,
+              stroke: 5,
+              child: Icon(
+                locked ? SolarIconsBold.lock : SolarIconsBold.playCircle,
+                size: 18.r,
+                color: locked ? palette.hint : palette.accent,
               ),
-              SizedBox(height: 8.h),
-              _SourceButton(
-                icon: SolarIconsOutline.squareAcademicCap,
-                label: strings.vhsSource,
-                onTap: onOpenVhs!,
-              ),
-              SizedBox(height: 10.h),
-            ],
-            if (level.lessons.isEmpty)
-              Padding(
-                padding: EdgeInsets.all(12.r),
-                child: Column(
-                  children: [
-                    if (loading)
-                      Padding(
-                        padding: EdgeInsets.only(bottom: 10.h),
-                        child: LinearProgressIndicator(
-                          color: palette.accent,
-                          backgroundColor: palette.accent.withValues(
-                            alpha: .12,
-                          ),
-                        ),
-                      ),
-                    Text(
-                      loading ? strings.loading : strings.noLessons,
-                      style: AppTextStyles.caption(context),
-                      textAlign: TextAlign.center,
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    level.title,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.fieldLabel(context).copyWith(
+                      fontSize: 15.sp,
+                      color: locked ? palette.textSecondary : palette.text,
                     ),
-                    if (!loading) ...[
-                      SizedBox(height: 8.h),
-                      TextButton.icon(
-                        onPressed: onRetry,
-                        icon: const Icon(SolarIconsOutline.refresh),
-                        label: Text(strings.refresh),
-                      ),
-                    ],
-                  ],
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    locked
+                        ? strings.locked
+                        : '${level.lessons.length} ${strings.lessons} · ${(level.progress * 100).round()}%',
+                    style: AppTextStyles.caption(
+                      context,
+                    ).copyWith(fontSize: 12.sp),
+                  ),
+                ],
+              ),
+            ),
+            if (!locked)
+              AnimatedRotation(
+                turns: open ? .5 : 0,
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                child: Icon(
+                  SolarIconsOutline.altArrowDown,
+                  color: palette.textSecondary,
+                  size: 22.r,
                 ),
-              )
-            else
-              for (var index = 0; index < level.lessons.length; index++)
-                _LessonTile(
-                  number: index + 1,
-                  lesson: level.lessons[index],
-                  onTap: () => onOpenLesson(level.lessons[index]),
-                ),
+              ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _EmptyLevel extends StatelessWidget {
+  const _EmptyLevel({required this.loading, required this.onRetry});
+
+  final bool loading;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    final strings = CourseStrings.of(context);
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: palette.border),
+      ),
+      child: Column(
+        children: [
+          if (loading)
+            Padding(
+              padding: EdgeInsets.only(bottom: 10.h),
+              child: LinearProgressIndicator(
+                color: palette.accent,
+                backgroundColor: palette.accent.withValues(alpha: .12),
+              ),
+            ),
+          Text(
+            loading ? strings.loading : strings.noLessons,
+            style: AppTextStyles.caption(context),
+            textAlign: TextAlign.center,
+          ),
+          if (!loading) ...[
+            SizedBox(height: 8.h),
+            TextButton.icon(
+              onPressed: onRetry,
+              icon: const Icon(SolarIconsOutline.refresh),
+              label: Text(strings.refresh),
+            ),
+          ],
+        ],
       ),
     );
   }
@@ -298,15 +441,18 @@ class _SourceButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
-    return OutlinedButton.icon(
-      onPressed: onTap,
-      icon: Icon(icon, size: 18.r),
-      label: Text(label),
-      style: OutlinedButton.styleFrom(
-        foregroundColor: palette.accent,
-        side: BorderSide(color: palette.accent.withValues(alpha: .35)),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(13.r),
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: onTap,
+        icon: Icon(icon, size: 18.r),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: palette.accent,
+          side: BorderSide(color: palette.accent.withValues(alpha: .35)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14.r),
+          ),
         ),
       ),
     );
@@ -317,11 +463,13 @@ class _LessonTile extends StatelessWidget {
   const _LessonTile({
     required this.number,
     required this.lesson,
+    required this.current,
     required this.onTap,
   });
 
   final int number;
   final CourseLesson lesson;
+  final bool current;
   final VoidCallback onTap;
 
   String _duration(int seconds) {
@@ -340,50 +488,118 @@ class _LessonTile extends StatelessWidget {
     final palette = context.colors;
     final strings = CourseStrings.of(context);
     final enabled = !lesson.isLocked;
-    final icon = lesson.isCompleted
-        ? SolarIconsBold.checkCircle
+    final partial = !lesson.isCompleted && lesson.watchedSeconds > 0;
+
+    final badgeColor = lesson.isLocked ? palette.hint : palette.accent;
+    final Widget badgeChild = lesson.isCompleted
+        ? Icon(SolarIconsBold.checkCircle, size: 20.r, color: Colors.white)
         : lesson.isLocked
-        ? SolarIconsBold.lock
-        : SolarIconsBold.playCircle;
+        ? Icon(SolarIconsBold.lock, size: 16.r, color: Colors.white)
+        : current
+        ? Icon(SolarIconsBold.play, size: 16.r, color: Colors.white)
+        : Text(
+            '$number',
+            style: AppTextStyles.fieldLabel(
+              context,
+            ).copyWith(color: palette.accent, fontSize: 13.sp),
+          );
+    final filledBadge = lesson.isCompleted || lesson.isLocked || current;
+
+    final status = lesson.isLocked
+        ? strings.locked
+        : lesson.isCompleted
+        ? '${strings.completed} · ${lesson.bestQuizPercent}%'
+        : lesson.hasWatchedEnough
+        ? strings.quizNeeded
+        : partial
+        ? '${(lesson.watchedFraction * 100).round()}%'
+        : current
+        ? strings.currentLesson
+        : '${strings.lesson} $number';
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 5.h),
-      child: Material(
-        color: lesson.isCompleted
-            ? palette.accent.withValues(alpha: .055)
-            : Colors.transparent,
-        borderRadius: BorderRadius.circular(13.r),
-        child: ListTile(
-          enabled: enabled,
-          onTap: enabled ? onTap : null,
-          dense: true,
-          leading: Icon(
-            icon,
-            color: lesson.isLocked ? palette.hint : palette.accent,
-            size: 22.r,
-          ),
-          title: Text(
-            lesson.title,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.fieldText(context).copyWith(
-              color: lesson.isLocked ? palette.textSecondary : palette.text,
-              fontSize: 13.sp,
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: Pressable(
+        onTap: enabled ? onTap : null,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 250),
+          padding: EdgeInsets.all(12.r),
+          decoration: BoxDecoration(
+            color: current
+                ? palette.accent.withValues(alpha: .08)
+                : lesson.isCompleted
+                ? palette.accent.withValues(alpha: .04)
+                : palette.card,
+            borderRadius: BorderRadius.circular(18.r),
+            border: Border.all(
+              color: current
+                  ? palette.accent.withValues(alpha: .55)
+                  : palette.border,
             ),
           ),
-          subtitle: Text(
-            lesson.isLocked
-                ? strings.locked
-                : lesson.isCompleted
-                ? strings.completed
-                : lesson.hasWatchedEnough
-                ? strings.quizNeeded
-                : '${strings.lesson} $number',
-            style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
-          ),
-          trailing: Text(
-            _duration(lesson.durationSeconds),
-            style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
+          child: Row(
+            children: [
+              Container(
+                width: 38.r,
+                height: 38.r,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: filledBadge
+                      ? badgeColor
+                      : palette.accent.withValues(alpha: .10),
+                ),
+                child: badgeChild,
+              ),
+              SizedBox(width: 12.w),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      lesson.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.fieldText(context).copyWith(
+                        color: lesson.isLocked
+                            ? palette.textSecondary
+                            : palette.text,
+                        fontSize: 13.sp,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    SizedBox(height: 4.h),
+                    if (partial) ...[
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(99.r),
+                        child: LinearProgressIndicator(
+                          value: lesson.watchedFraction,
+                          minHeight: 4.h,
+                          color: palette.accent,
+                          backgroundColor: palette.accent.withValues(
+                            alpha: .14,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 5.h),
+                    ],
+                    Text(
+                      status,
+                      style: AppTextStyles.caption(
+                        context,
+                      ).copyWith(fontSize: 11.sp),
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Text(
+                _duration(lesson.durationSeconds),
+                style: AppTextStyles.caption(
+                  context,
+                ).copyWith(fontSize: 11.sp),
+              ),
+            ],
           ),
         ),
       ),

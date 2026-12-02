@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../home/logic/home_cubit.dart';
@@ -11,6 +13,31 @@ class CoursesCubit extends Cubit<CoursesState> {
 
   final CoursesRepo _repo;
   final HomeCubit _homeCubit;
+  Timer? _persistTimer;
+  Future<void> _writing = Future<void>.value();
+
+  /// Writes the current catalog to disk. Writes are chained so they never
+  /// overlap and always finish in order. Call this when leaving the player.
+  Future<void> flush() {
+    _persistTimer?.cancel();
+    _persistTimer = null;
+    final snapshot = state.courses;
+    _writing = _writing
+        .then((_) => _repo.save(snapshot))
+        .catchError((Object _) {});
+    return _writing;
+  }
+
+  void _persistSoon() {
+    _persistTimer?.cancel();
+    _persistTimer = Timer(const Duration(seconds: 2), () => unawaited(flush()));
+  }
+
+  @override
+  Future<void> close() async {
+    await flush();
+    return super.close();
+  }
 
   Future<void> load() async {
     emit(state.copyWith(loading: true, clearError: true));
@@ -104,6 +131,55 @@ class CoursesCubit extends Cubit<CoursesState> {
     );
   }
 
+  Future<void> recordPlayback({
+    required String courseId,
+    required String levelId,
+    required String lessonId,
+    required String segments,
+    required int watchedSeconds,
+    required int resumeSeconds,
+    required int durationSeconds,
+  }) async {
+    final (course, levelIndex, lessonIndex, lesson) = _findLesson(
+      courseId,
+      levelId,
+      lessonId,
+    );
+    if (lesson.isLocked) return;
+    final touched = DateTime.now().millisecondsSinceEpoch;
+    if (lesson.isCompleted) {
+      await _replaceLesson(
+        course,
+        levelIndex,
+        lessonIndex,
+        lesson.copyWith(resumeSeconds: resumeSeconds, touchedAt: touched),
+        immediate: false,
+      );
+      return;
+    }
+    final duration = durationSeconds > 0
+        ? durationSeconds
+        : lesson.durationSeconds;
+    var watched = watchedSeconds < 0 ? 0 : watchedSeconds;
+    if (duration > 0 && watched > duration) watched = duration;
+    if (watched < lesson.watchedSeconds) watched = lesson.watchedSeconds;
+    await _replaceLesson(
+      course,
+      levelIndex,
+      lessonIndex,
+      lesson.copyWith(
+        durationSeconds: duration,
+        watchedSeconds: watched,
+        segments: segments,
+        resumeSeconds: resumeSeconds,
+        touchedAt: touched,
+      ),
+      immediate: false,
+    );
+  }
+
+  Future<void> addStudyMinutes(int minutes) => _homeCubit.addStudyMinutes(minutes);
+
   Future<bool> submitLessonQuiz({
     required String courseId,
     required String levelId,
@@ -145,7 +221,7 @@ class CoursesCubit extends Cubit<CoursesState> {
         title: course.title,
         totalLectures: updatedCourse.totalLessons,
         totalHours: updatedCourse.totalHours,
-        minutes: (lesson.durationSeconds * .9 / 60).ceil().clamp(1, 9999),
+        minutes: 0,
       );
     }
     return passed;
@@ -155,8 +231,9 @@ class CoursesCubit extends Cubit<CoursesState> {
     CourseTrack course,
     int levelIndex,
     int lessonIndex,
-    CourseLesson updatedLesson,
-  ) async {
+    CourseLesson updatedLesson, {
+    bool immediate = true,
+  }) async {
     final levels = [...course.levels];
     final lessons = [...levels[levelIndex].lessons];
     lessons[lessonIndex] = updatedLesson;
@@ -166,8 +243,13 @@ class CoursesCubit extends Cubit<CoursesState> {
       for (final item in state.courses)
         if (item.id == course.id) updatedCourse else item,
     ];
-    await _repo.save(courses);
+    // Update the UI first; the disk write must never block a frame.
     emit(state.copyWith(courses: courses, clearError: true));
+    if (immediate) {
+      await flush();
+    } else {
+      _persistSoon();
+    }
     return updatedCourse;
   }
 
