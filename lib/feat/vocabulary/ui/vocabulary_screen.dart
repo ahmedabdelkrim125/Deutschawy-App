@@ -1,22 +1,26 @@
 import 'dart:async';
 
-import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../core/const/app_colors.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/localization/app_strings.dart';
+import '../../../core/localization/main_strings.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/vocab_entry.dart';
-import '../data/repo/vocab_repo.dart';
+import '../data/repo/german_pronunciation_player.dart';
 import '../logic/vocab_cubit.dart';
 import '../logic/vocab_state.dart';
 import 'vocab_entry_sheet.dart';
 import 'vocabulary_strings.dart';
+import 'widgets/anki_review_sheet.dart';
+import 'widgets/reminder_picker_sheet.dart';
+import 'widgets/vocab_quiz_sheet.dart';
 
 class VocabularyScreen extends StatelessWidget {
   const VocabularyScreen({super.key});
@@ -74,6 +78,66 @@ class _VocabularyViewState extends State<_VocabularyView>
     );
   }
 
+  Future<void> _openAnkiReview(List<VocabEntry> entries) async {
+    final cubit = context.read<VocabCubit>();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+      ),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: AnkiReviewSheet(entries: entries),
+      ),
+    );
+  }
+
+  Future<void> _openQuiz(
+    List<VocabEntry> entries, {
+    VocabEntry? singleEntry,
+  }) async {
+    final cubit = context.read<VocabCubit>();
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+      ),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: VocabQuizSheet(entries: entries, singleEntry: singleEntry),
+      ),
+    );
+  }
+
+  Future<void> _editReminder(VocabEntry entry) async {
+    final cubit = context.read<VocabCubit>();
+    final updated = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: context.colors.card,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+      ),
+      builder: (_) => BlocProvider.value(
+        value: cubit,
+        child: ReminderEditSheet(entry: entry),
+      ),
+    );
+    if (updated == true && mounted) {
+      _showMessage(
+        context,
+        VocabularyStrings.text(context.strings, 'reminderUpdated'),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
@@ -118,8 +182,23 @@ class _VocabularyViewState extends State<_VocabularyView>
                       child: _Header(onAdd: _addEntry),
                     ),
                   ),
+                  if (!state.loading && state.entries.isNotEmpty)
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: _StudyHubCard(
+                          state: state,
+                          onStartAnki: () => _openAnkiReview(
+                            entries.isNotEmpty ? entries : state.entries,
+                          ),
+                          onStartQuiz: () => _openQuiz(
+                            entries.isNotEmpty ? entries : state.entries,
+                          ),
+                        ),
+                      ),
+                    ),
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 0),
+                    padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
                     sliver: SliverToBoxAdapter(
                       child: TextField(
                         controller: _searchController,
@@ -213,6 +292,11 @@ class _VocabularyViewState extends State<_VocabularyView>
                             child: _VocabEntryCard(
                               entry: entry,
                               busy: state.busyEntryId == entry.id,
+                              onEditReminder: () => _editReminder(entry),
+                              onTest: () => _openQuiz(
+                                state.entries,
+                                singleEntry: entry,
+                              ),
                               onDelete: () => _confirmDelete(context, entry),
                             ),
                           );
@@ -375,6 +459,171 @@ class _VocabularyViewState extends State<_VocabularyView>
   }
 }
 
+class _StudyHubCard extends StatelessWidget {
+  const _StudyHubCard({
+    required this.state,
+    required this.onStartAnki,
+    required this.onStartQuiz,
+  });
+
+  final VocabState state;
+  final VoidCallback onStartAnki;
+  final VoidCallback onStartQuiz;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    final strings = context.strings;
+    String tr(String key) => VocabularyStrings.text(strings, key);
+
+    final dueCount = state.dueEntries().length;
+    final newCount = state.countByMastery(VocabMastery.newCard);
+    final learningCount =
+        state.countByMastery(VocabMastery.learning) +
+        state.countByMastery(VocabMastery.reviewing);
+    final masteredCount = state.countByMastery(VocabMastery.mastered);
+
+    return Container(
+      padding: EdgeInsets.all(16.r),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            palette.accent.withValues(alpha: .10),
+            palette.gold.withValues(alpha: .07),
+          ],
+        ),
+        borderRadius: BorderRadius.circular(22.r),
+        border: Border.all(color: palette.accent.withValues(alpha: .24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              _StatBadge(
+                label: tr('ankiDueNow'),
+                count: dueCount,
+                color: palette.accent,
+              ),
+              SizedBox(width: 8.w),
+              _StatBadge(
+                label: tr('ankiNew'),
+                count: newCount,
+                color: AppColors.info,
+              ),
+              SizedBox(width: 8.w),
+              _StatBadge(
+                label: tr('ankiLearning'),
+                count: learningCount,
+                color: AppColors.goldDeep,
+              ),
+              SizedBox(width: 8.w),
+              _StatBadge(
+                label: tr('ankiMastered'),
+                count: masteredCount,
+                color: AppColors.success,
+              ),
+            ],
+          ),
+          SizedBox(height: 12.h),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: onStartAnki,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: palette.accent,
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                  ),
+                  icon: Icon(SolarIconsBold.layersMinimalistic, size: 18.r),
+                  label: Text(
+                    dueCount > 0
+                        ? '${tr('ankiStart')} ($dueCount)'
+                        : tr('ankiStart'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+              SizedBox(width: 10.w),
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: onStartQuiz,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: palette.primary,
+                    foregroundColor: palette.onPrimary,
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14.r),
+                    ),
+                  ),
+                  icon: Icon(SolarIconsBold.star, size: 18.r),
+                  label: Text(
+                    tr('testMe'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StatBadge extends StatelessWidget {
+  const _StatBadge({
+    required this.label,
+    required this.count,
+    required this.color,
+  });
+
+  final String label;
+  final int count;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
+        decoration: BoxDecoration(
+          color: palette.card.withValues(alpha: .88),
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: palette.border),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              '$count',
+              style: AppTextStyles.fieldLabel(
+                context,
+              ).copyWith(color: color, fontSize: 15.sp),
+            ),
+            SizedBox(height: 1.h),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyles.caption(context).copyWith(fontSize: 10.sp),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _Header extends StatelessWidget {
   const _Header({required this.onAdd});
 
@@ -515,11 +764,15 @@ class _VocabEntryCard extends StatefulWidget {
   const _VocabEntryCard({
     required this.entry,
     required this.busy,
+    required this.onEditReminder,
+    required this.onTest,
     required this.onDelete,
   });
 
   final VocabEntry entry;
   final bool busy;
+  final VoidCallback onEditReminder;
+  final VoidCallback onTest;
   final VoidCallback onDelete;
 
   @override
@@ -527,7 +780,7 @@ class _VocabEntryCard extends StatefulWidget {
 }
 
 class _VocabEntryCardState extends State<_VocabEntryCard> {
-  final AudioPlayer _player = AudioPlayer();
+  late final GermanPronunciationPlayer _player;
   bool _playing = false;
   bool _loadingAudio = false;
   double _rate = 1;
@@ -535,9 +788,12 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
   @override
   void initState() {
     super.initState();
-    _player.onPlayerStateChanged.listen((state) {
-      if (mounted) setState(() => _playing = state == PlayerState.playing);
-    });
+    _player = GermanPronunciationPlayer(
+      fetchAudio: (text) => context.read<VocabCubit>().fetchPronunciation(text),
+      onPlayingChanged: (playing) {
+        if (mounted) setState(() => _playing = playing);
+      },
+    );
   }
 
   @override
@@ -555,31 +811,16 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
   Future<void> _play() async {
     setState(() => _loadingAudio = true);
     try {
-      final germanText =
-          widget.entry.sourceLanguage == VocabularyLanguage.german
-          ? widget.entry.text
-          : widget.entry.translations[VocabularyLanguage.german.code];
-      if (germanText == null) {
+      final germanText = widget.entry.germanText;
+      if (germanText == null || germanText.trim().isEmpty) {
         _message(
           VocabularyStrings.text(context.strings, 'translateGermanFirst'),
         );
         return;
       }
-      final audio = await context.read<VocabCubit>().findAudio(germanText);
-      if (!mounted) return;
-      if (audio == null) {
-        _message(VocabularyStrings.text(context.strings, 'audioMissing'));
-        return;
-      }
-      await _player.setPlaybackRate(_rate);
-      await _player.play(BytesSource(audio.bytes, mimeType: audio.mimeType));
-    } on AudioNetworkException catch (error) {
-      debugPrint('Human pronunciation request failed: $error');
-      if (mounted) {
-        _message(VocabularyStrings.text(context.strings, 'audioNetworkError'));
-      }
+      await _player.speak(germanText, rate: _rate);
     } catch (error) {
-      debugPrint('Human pronunciation playback failed: $error');
+      debugPrint('Pronunciation playback failed: $error');
       if (mounted) {
         _message(VocabularyStrings.text(context.strings, 'audioPlaybackError'));
       }
@@ -608,11 +849,24 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
     VocabularyLanguage.english => 'English',
   };
 
+  (String, Color) _masteryBadge(
+    VocabMastery mastery,
+    String Function(String) tr,
+    AppPalette palette,
+  ) => switch (mastery) {
+    VocabMastery.newCard => (tr('ankiNew'), AppColors.info),
+    VocabMastery.learning => (tr('ankiLearning'), AppColors.goldDeep),
+    VocabMastery.reviewing => (tr('ankiReviewing'), palette.accent),
+    VocabMastery.mastered => (tr('ankiMastered'), AppColors.success),
+  };
+
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
     final strings = context.strings;
     String tr(String key) => VocabularyStrings.text(strings, key);
+    final masteryInfo = _masteryBadge(widget.entry.mastery, tr, palette);
+    final reminderMinutes = widget.entry.reminderEveryMinutes;
 
     return Container(
       padding: EdgeInsets.all(16.r),
@@ -632,48 +886,103 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
-                decoration: BoxDecoration(
-                  color: palette.accent.withValues(alpha: .10),
-                  borderRadius: BorderRadius.circular(9.r),
-                ),
-                child: Text(
-                  widget.entry.level,
-                  style: AppTextStyles.caption(context).copyWith(
-                    color: palette.accent,
-                    fontWeight: FontWeight.w700,
-                  ),
+              Expanded(
+                child: Wrap(
+                  spacing: 6.w,
+                  runSpacing: 6.h,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 9.w,
+                        vertical: 5.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: palette.accent.withValues(alpha: .10),
+                        borderRadius: BorderRadius.circular(9.r),
+                      ),
+                      child: Text(
+                        widget.entry.level,
+                        style: AppTextStyles.caption(context).copyWith(
+                          color: palette.accent,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: masteryInfo.$2.withValues(alpha: .12),
+                        borderRadius: BorderRadius.circular(9.r),
+                      ),
+                      child: Text(
+                        masteryInfo.$1,
+                        style: AppTextStyles.caption(context).copyWith(
+                          color: masteryInfo.$2,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 10.sp,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      widget.entry.kind == VocabularyKind.word
+                          ? tr('word')
+                          : tr('phrase'),
+                      style: AppTextStyles.caption(context),
+                    ),
+                    InkWell(
+                      onTap: widget.onEditReminder,
+                      borderRadius: BorderRadius.circular(10.r),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 7.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: reminderMinutes > 0
+                              ? palette.accent.withValues(alpha: .08)
+                              : palette.surface,
+                          borderRadius: BorderRadius.circular(10.r),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              reminderMinutes > 0
+                                  ? SolarIconsBold.bell
+                                  : SolarIconsOutline.bell,
+                              size: 14.r,
+                              color: reminderMinutes > 0
+                                  ? palette.accent
+                                  : palette.textSecondary,
+                            ),
+                            SizedBox(width: 4.w),
+                            Text(
+                              reminderMinutes > 0
+                                  ? strings.notificationIntervalMinutes(
+                                      reminderMinutes,
+                                    )
+                                  : tr('addReminder'),
+                              style: AppTextStyles.caption(context).copyWith(
+                                fontSize: 10.sp,
+                                color: reminderMinutes > 0
+                                    ? palette.accent
+                                    : palette.textSecondary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              SizedBox(width: 7.w),
-              Text(
-                widget.entry.kind == VocabularyKind.word
-                    ? tr('word')
-                    : tr('phrase'),
-                style: AppTextStyles.caption(context),
-              ),
-              const Spacer(),
-              if (widget.entry.reminderEveryDays > 0) ...[
-                Icon(
-                  SolarIconsBold.bell,
-                  size: 15.r,
-                  color: palette.textSecondary,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  switch (widget.entry.reminderEveryDays) {
-                    1 => tr('oneDay'),
-                    3 => tr('threeDays'),
-                    _ => tr('week'),
-                  },
-                  style: AppTextStyles.caption(
-                    context,
-                  ).copyWith(fontSize: 10.sp),
-                ),
-                SizedBox(width: 4.w),
-              ],
               IconButton(
                 onPressed: widget.onDelete,
                 tooltip: tr('delete'),
@@ -768,7 +1077,7 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
                 initialValue: _rate,
                 onSelected: (rate) async {
                   setState(() => _rate = rate);
-                  await _player.setPlaybackRate(rate);
+                  await _player.setRate(rate);
                 },
                 itemBuilder: (_) => const [
                   PopupMenuItem(value: .75, child: Text('0.75x')),
@@ -790,6 +1099,23 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
                     style: AppTextStyles.caption(context),
                   ),
                 ),
+              ),
+              ActionChip(
+                onPressed: widget.onTest,
+                avatar: Icon(
+                  SolarIconsOutline.star,
+                  size: 16.r,
+                  color: palette.accent,
+                ),
+                label: Text(
+                  tr('testThisWord'),
+                  style: AppTextStyles.caption(context).copyWith(
+                    color: palette.accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                backgroundColor: palette.accent.withValues(alpha: .08),
+                side: BorderSide(color: palette.accent.withValues(alpha: .35)),
               ),
             ],
           ),

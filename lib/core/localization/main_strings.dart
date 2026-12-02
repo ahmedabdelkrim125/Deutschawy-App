@@ -20,6 +20,42 @@ extension MainStrings on AppStrings {
     return _m('notificationEveryDays').replaceAll('{n}', days.toString());
   }
 
+  String notificationIntervalMinutes(int minutes) {
+    if (minutes <= 0) return '';
+    if (minutes % 1440 == 0) {
+      final days = minutes ~/ 1440;
+      if (days == 1) return _m('notificationDaily');
+      if (days == 7) return _m('notificationWeekly');
+      if (code == 'ar' && days == 2) return 'كل يومين';
+      return _m('notificationEveryDays').replaceAll('{n}', days.toString());
+    }
+    if (minutes % 60 == 0) {
+      final hours = minutes ~/ 60;
+      return switch (code) {
+        'ar' => hours == 1
+            ? 'كل ساعة'
+            : hours == 2
+            ? 'كل ساعتين'
+            : hours <= 10
+            ? 'كل $hours ساعات'
+            : 'كل $hours ساعة',
+        'de' => hours == 1 ? 'Stündlich' : 'Alle $hours Std.',
+        _ => hours == 1 ? 'Every hour' : 'Every $hours hours',
+      };
+    }
+    return switch (code) {
+      'ar' => minutes == 1
+          ? 'كل دقيقة'
+          : minutes == 2
+          ? 'كل دقيقتين'
+          : minutes <= 10
+          ? 'كل $minutes دقائق'
+          : 'كل $minutes دقيقة',
+      'de' => minutes == 1 ? 'Jede Minute' : 'Alle $minutes Min.',
+      _ => minutes == 1 ? 'Every minute' : 'Every $minutes min',
+    };
+  }
+
   String get comingSoon => _m('comingSoon');
 
   String get profileTitle => _m('profileTitle');

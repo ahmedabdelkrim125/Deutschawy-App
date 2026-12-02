@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "937524502184",
+    "project_id": "deutschawy-16f51",
+    "storage_bucket": "deutschawy-16f51.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:937524502184:android:0adeb9326fda355303ac9d",
+        "android_client_info": {
+          "package_name": "com.example.deutschawy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZJwnXgnh6gubiz21qvxV_1zMPwgGxmwg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

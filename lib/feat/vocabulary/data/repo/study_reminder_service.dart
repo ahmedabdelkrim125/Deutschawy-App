@@ -38,7 +38,7 @@ class StudyReminderService {
     bool requestPermission = true,
   }) async {
     await initialize();
-    if (entry.reminderEveryDays <= 0 || entry.nextReminderAt == null) {
+    if (entry.reminderEveryMinutes <= 0 || entry.nextReminderAt == null) {
       await cancel(entry.id);
       return true;
     }
@@ -46,32 +46,53 @@ class StudyReminderService {
     final permitted = await _requestPermission(prompt: requestPermission);
     if (!permitted) return false;
 
-    final due = timezone.TZDateTime.from(entry.nextReminderAt!, timezone.local);
-    final daily = entry.reminderEveryDays == 1;
-    final weekly = entry.reminderEveryDays == 7;
-    await _plugin.zonedSchedule(
-      id: _notificationId(entry.id),
-      title: _title(localeCode),
-      body: _body(entry, localeCode),
-      scheduledDate: due,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'vocabulary_review',
-          'Vocabulary review',
-          channelDescription: 'Reminders to review saved German words.',
-          importance: Importance.defaultImportance,
-          priority: Priority.defaultPriority,
-          color: Color(0xFFD93829),
-        ),
-        iOS: DarwinNotificationDetails(),
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'vocabulary_review',
+        'Vocabulary review',
+        channelDescription: 'Reminders to review saved German words.',
+        importance: Importance.high,
+        priority: Priority.high,
+        color: Color(0xFFD93829),
       ),
+      iOS: DarwinNotificationDetails(),
+    );
+
+    final id = _notificationId(entry.id);
+    final title = _title(localeCode);
+    final body = _body(entry, localeCode);
+    final minutes = entry.reminderEveryMinutes;
+
+    // Daily (1440m) and Weekly (10080m) can leverage calendar-aligned schedules;
+    // any custom minute/hour/multi-day interval uses periodicallyShowWithDuration.
+    if (minutes == 1440 || minutes == 10080) {
+      final due = timezone.TZDateTime.from(
+        entry.nextReminderAt!,
+        timezone.local,
+      );
+      await _plugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: due,
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: entry.id,
+        matchDateTimeComponents: minutes == 1440
+            ? DateTimeComponents.time
+            : DateTimeComponents.dayOfWeekAndTime,
+      );
+      return true;
+    }
+
+    await _plugin.periodicallyShowWithDuration(
+      id: id,
+      title: title,
+      body: body,
+      repeatDurationInterval: Duration(minutes: minutes.clamp(1, 525600)),
+      notificationDetails: details,
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       payload: entry.id,
-      matchDateTimeComponents: daily
-          ? DateTimeComponents.time
-          : weekly
-          ? DateTimeComponents.dayOfWeekAndTime
-          : null,
     );
     return true;
   }

@@ -9,6 +9,7 @@ import '../../../core/utils/responsive_extension.dart';
 import '../data/models/vocab_entry.dart';
 import '../logic/vocab_cubit.dart';
 import 'vocabulary_strings.dart';
+import 'widgets/reminder_picker_sheet.dart';
 
 class VocabEntrySheet extends StatefulWidget {
   const VocabEntrySheet({super.key});
@@ -22,7 +23,7 @@ class _VocabEntrySheetState extends State<VocabEntrySheet> {
   VocabularyKind _kind = VocabularyKind.word;
   VocabularyLanguage _language = VocabularyLanguage.german;
   String _level = 'A1';
-  int _reminderDays = 1;
+  int _reminderMinutes = 1440;
   bool _saving = false;
 
   @override
@@ -40,7 +41,7 @@ class _VocabEntrySheetState extends State<VocabEntrySheet> {
         level: _level,
         kind: _kind,
         sourceLanguage: _language,
-        reminderEveryDays: _reminderDays,
+        reminderEveryMinutes: _reminderMinutes,
         localeCode: context.strings.code,
       );
       if (saved && mounted) Navigator.of(context).pop();
@@ -53,13 +54,6 @@ class _VocabEntrySheetState extends State<VocabEntrySheet> {
     VocabularyLanguage.arabic => 'العربية',
     VocabularyLanguage.german => 'Deutsch',
     VocabularyLanguage.english => 'English',
-  };
-
-  String _reminderLabel(int days, String Function(String) tr) => switch (days) {
-    1 => tr('oneDay'),
-    3 => tr('threeDays'),
-    7 => tr('week'),
-    _ => tr('none'),
   };
 
   @override
@@ -162,16 +156,10 @@ class _VocabEntrySheetState extends State<VocabEntrySheet> {
             ),
             SizedBox(height: 14.h),
             Text(tr('reminder'), style: AppTextStyles.fieldLabel(context)),
-            Wrap(
-              spacing: 8.w,
-              children: [
-                for (final days in [0, 1, 3, 7])
-                  _choice(
-                    label: _reminderLabel(days, tr),
-                    selected: _reminderDays == days,
-                    onTap: () => setState(() => _reminderDays = days),
-                  ),
-              ],
+            SizedBox(height: 8.h),
+            ReminderSelector(
+              initialMinutes: _reminderMinutes,
+              onChanged: (minutes) => _reminderMinutes = minutes,
             ),
             SizedBox(height: 20.h),
             SizedBox(

@@ -80,7 +80,7 @@ class NotificationsScreen extends StatelessWidget {
                           state.entries
                               .where(
                                 (entry) =>
-                                    entry.reminderEveryDays > 0 &&
+                                    entry.reminderEveryMinutes > 0 &&
                                     entry.nextReminderAt != null,
                               )
                               .toList()
@@ -133,10 +133,10 @@ class NotificationsScreen extends StatelessWidget {
 
   static DateTime _nextReminderAt(VocabEntry entry, DateTime now) {
     var next = entry.nextReminderAt!;
-    if (!next.isAfter(now)) {
-      final days = entry.reminderEveryDays;
-      final missedPeriods = now.difference(next).inDays ~/ days + 1;
-      next = next.add(Duration(days: days * missedPeriods));
+    final minutes = entry.reminderEveryMinutes;
+    if (minutes > 0 && !next.isAfter(now)) {
+      final missedPeriods = now.difference(next).inMinutes ~/ minutes + 1;
+      next = next.add(Duration(minutes: minutes * missedPeriods));
     }
     return next;
   }
@@ -244,7 +244,9 @@ class _ReminderCard extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   Text(
-                    strings.notificationFrequency(entry.reminderEveryDays),
+                    strings.notificationIntervalMinutes(
+                      entry.reminderEveryMinutes,
+                    ),
                     style: AppTextStyles.fieldLabel(
                       context,
                     ).copyWith(color: palette.accent, fontSize: 12.sp),

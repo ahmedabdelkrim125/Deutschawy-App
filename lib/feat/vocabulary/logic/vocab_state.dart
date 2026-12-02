@@ -21,6 +21,14 @@ class VocabState {
       ? entries
       : entries.where((entry) => entry.level == selectedLevel).toList();
 
+  List<VocabEntry> dueEntries([DateTime? now]) {
+    final timestamp = now ?? DateTime.now();
+    return entries.where((entry) => entry.isDueForReview(timestamp)).toList();
+  }
+
+  int countByMastery(VocabMastery mastery) =>
+      entries.where((entry) => entry.mastery == mastery).length;
+
   VocabState copyWith({
     bool? loading,
     List<VocabEntry>? entries,

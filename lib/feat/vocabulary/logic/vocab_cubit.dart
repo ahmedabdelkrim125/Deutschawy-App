@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../data/anki_scheduler.dart';
 import '../data/models/vocab_entry.dart';
 import '../data/repo/study_reminder_service.dart';
 import '../data/repo/vocab_repo.dart';
@@ -20,12 +21,16 @@ class VocabCubit extends Cubit<VocabState> {
       final normalized = <VocabEntry>[];
       for (final entry in entries) {
         var current = entry;
-        if (entry.reminderEveryDays > 1 &&
-            entry.reminderEveryDays != 7 &&
+        final intervalMinutes = entry.reminderEveryMinutes;
+        if (intervalMinutes > 0 &&
+            intervalMinutes != 1440 &&
+            intervalMinutes != 10080 &&
             entry.nextReminderAt != null) {
           var next = entry.nextReminderAt!;
-          while (!next.isAfter(now)) {
-            next = next.add(Duration(days: entry.reminderEveryDays));
+          if (!next.isAfter(now)) {
+            final missed =
+                now.difference(next).inMinutes ~/ intervalMinutes + 1;
+            next = next.add(Duration(minutes: intervalMinutes * missed));
           }
           if (next != entry.nextReminderAt) {
             current = entry.copyWith(nextReminderAt: next);
@@ -37,7 +42,7 @@ class VocabCubit extends Cubit<VocabState> {
       if (changed) await _repo.save(normalized);
       emit(state.copyWith(loading: false, entries: normalized));
       for (final entry in normalized.where(
-        (item) => item.reminderEveryDays > 0,
+        (item) => item.reminderEveryMinutes > 0,
       )) {
         await _reminders.schedule(
           entry,
@@ -55,12 +60,14 @@ class VocabCubit extends Cubit<VocabState> {
     required String level,
     required VocabularyKind kind,
     required VocabularyLanguage sourceLanguage,
-    required int reminderEveryDays,
+    int reminderEveryDays = 0,
+    int? reminderEveryMinutes,
     required String localeCode,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return false;
     final now = DateTime.now();
+    final effectiveMinutes = reminderEveryMinutes ?? (reminderEveryDays * 1440);
     final entry = VocabEntry(
       id: now.microsecondsSinceEpoch.toString(),
       text: trimmed,
@@ -68,10 +75,10 @@ class VocabCubit extends Cubit<VocabState> {
       kind: kind,
       sourceLanguage: sourceLanguage,
       translations: const {},
-      reminderEveryDays: reminderEveryDays,
-      nextReminderAt: reminderEveryDays == 0
+      reminderEveryMinutes: effectiveMinutes,
+      nextReminderAt: effectiveMinutes <= 0
           ? null
-          : now.add(Duration(days: reminderEveryDays)),
+          : now.add(Duration(minutes: effectiveMinutes)),
       createdAt: now,
     );
     final entries = [entry, ...state.entries];
@@ -88,25 +95,85 @@ class VocabCubit extends Cubit<VocabState> {
         reminderPermissionDenied: false,
       ),
     );
-    if (reminderEveryDays > 0) {
-      try {
-        final scheduled = await _reminders.schedule(
-          entry,
-          localeCode: localeCode,
-        );
-        if (!scheduled) {
-          emit(
-            state.copyWith(
-              reminderPermissionDenied: true,
-              error: 'notification_permission',
-            ),
-          );
-        }
-      } catch (error) {
-        emit(state.copyWith(error: 'notification_schedule_error: $error'));
-      }
+    if (effectiveMinutes > 0) {
+      await _scheduleReminder(entry, localeCode: localeCode);
     }
     return true;
+  }
+
+  Future<void> updateReminder(
+    VocabEntry entry,
+    int reminderEveryMinutes,
+    String localeCode,
+  ) async {
+    final now = DateTime.now();
+    final updated = entry.copyWith(
+      reminderEveryMinutes: reminderEveryMinutes,
+      nextReminderAt: reminderEveryMinutes <= 0
+          ? null
+          : now.add(Duration(minutes: reminderEveryMinutes)),
+      clearNextReminder: reminderEveryMinutes <= 0,
+    );
+    final entries = [
+      for (final item in state.entries)
+        if (item.id == entry.id) updated else item,
+    ];
+    try {
+      await _repo.save(entries);
+      emit(
+        state.copyWith(
+          entries: entries,
+          clearError: true,
+          reminderPermissionDenied: false,
+        ),
+      );
+    } catch (error) {
+      emit(state.copyWith(error: error.toString()));
+      return;
+    }
+
+    if (reminderEveryMinutes <= 0) {
+      await _reminders.cancel(entry.id);
+    } else {
+      await _scheduleReminder(updated, localeCode: localeCode);
+    }
+  }
+
+  Future<VocabEntry> recordAnkiReview(
+    VocabEntry entry,
+    AnkiRating rating,
+  ) async {
+    final outcome = AnkiScheduler.schedule(entry, rating);
+    final updated = outcome.updatedEntry;
+    final entries = [
+      for (final item in state.entries)
+        if (item.id == entry.id) updated else item,
+    ];
+    await _repo.save(entries);
+    emit(state.copyWith(entries: entries, clearError: true));
+    return updated;
+  }
+
+  Future<void> _scheduleReminder(
+    VocabEntry entry, {
+    required String localeCode,
+  }) async {
+    try {
+      final scheduled = await _reminders.schedule(
+        entry,
+        localeCode: localeCode,
+      );
+      if (!scheduled) {
+        emit(
+          state.copyWith(
+            reminderPermissionDenied: true,
+            error: 'notification_permission',
+          ),
+        );
+      }
+    } catch (error) {
+      emit(state.copyWith(error: 'notification_schedule_error: $error'));
+    }
   }
 
   Future<void> remove(VocabEntry entry) async {
@@ -148,6 +215,9 @@ class VocabCubit extends Cubit<VocabState> {
   }
 
   Future<HumanAudio?> findAudio(String text) => _repo.findHumanAudio(text);
+
+  Future<HumanAudio?> fetchPronunciation(String text) =>
+      _repo.fetchNaturalPronunciation(text);
 
   void selectLevel(String level) {
     emit(state.copyWith(selectedLevel: level));

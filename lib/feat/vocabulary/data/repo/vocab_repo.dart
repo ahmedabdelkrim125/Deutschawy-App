@@ -110,6 +110,122 @@ class VocabRepo {
     return audio;
   }
 
+  /// Resolves the clearest available German pronunciation audio:
+  /// 1) Real native human recording from Wiktionary / Wikimedia Commons.
+  /// 2) Natural cloud neural TTS MP3 audio (Google Translate German voice).
+  /// Returns `null` if offline or unavailable so callers can fall back to
+  /// enhanced device TTS.
+  Future<HumanAudio?> fetchNaturalPronunciation(String text) async {
+    final normalized = text.trim().replaceAll(RegExp(r'\s+'), ' ');
+    if (normalized.isEmpty) return null;
+
+    final ttsCacheKey = 'natural:${normalized.toLowerCase()}';
+    final cached = _audioBytesCache[ttsCacheKey];
+    if (cached != null) return cached;
+
+    try {
+      final human = await findHumanAudio(normalized);
+      if (human != null) {
+        _audioBytesCache[ttsCacheKey] = human;
+        return human;
+      }
+    } catch (_) {
+      // Fall through to natural cloud TTS if Wiktionary/Commons lookup fails.
+    }
+
+    final chunks = _splitTtsChunks(normalized, maxLength: 180);
+    final combinedBytes = <int>[];
+    for (final chunk in chunks) {
+      final uri = Uri.https('translate.googleapis.com', '/translate_tts', {
+        'ie': 'UTF-8',
+        'client': 'gtx',
+        'tl': 'de-DE',
+        'dt': 't',
+        'q': chunk,
+      });
+      http.Response? response;
+      try {
+        response = await _client
+            .get(
+              uri,
+              headers: const {
+                'Accept': 'audio/mpeg, audio/*;q=0.9',
+                'User-Agent':
+                    'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36',
+              },
+            )
+            .timeout(_timeout);
+      } catch (_) {
+        response = null;
+      }
+
+      if (response == null ||
+          response.statusCode != 200 ||
+          response.bodyBytes.isEmpty) {
+        final fallbackUri = Uri.https('translate.google.com', '/translate_tts', {
+          'ie': 'UTF-8',
+          'client': 'tw-ob',
+          'tl': 'de',
+          'q': chunk,
+        });
+        try {
+          response = await _client
+              .get(
+                fallbackUri,
+                headers: const {
+                  'Accept': 'audio/mpeg, audio/*;q=0.9',
+                  'User-Agent':
+                      'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124.0 Mobile Safari/537.36',
+                },
+              )
+              .timeout(_timeout);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      if (response.statusCode != 200 || response.bodyBytes.isEmpty) {
+        return null;
+      }
+      final contentType = response.headers['content-type']?.toLowerCase() ?? '';
+      if (contentType.contains('text/html')) {
+        return null;
+      }
+      combinedBytes.addAll(response.bodyBytes);
+    }
+
+    if (combinedBytes.isEmpty) return null;
+    final audio = HumanAudio(
+      bytes: Uint8List.fromList(combinedBytes),
+      mimeType: 'audio/mpeg',
+    );
+    _audioBytesCache[ttsCacheKey] = audio;
+    return audio;
+  }
+
+  List<String> _splitTtsChunks(String text, {required int maxLength}) {
+    if (text.length <= maxLength) return [text];
+    final words = text.split(' ');
+    final chunks = <String>[];
+    final current = StringBuffer();
+    for (final word in words) {
+      if (current.isEmpty) {
+        current.write(word);
+      } else if (current.length + 1 + word.length <= maxLength) {
+        current
+          ..write(' ')
+          ..write(word);
+      } else {
+        chunks.add(current.toString());
+        current
+          ..clear()
+          ..write(word);
+      }
+    }
+    if (current.isNotEmpty) chunks.add(current.toString());
+    return chunks;
+  }
+
   Future<String?> _findHumanAudioUrl(String normalized) async {
     final prefs = await SharedPreferences.getInstance();
     final cache = _decodeStringMap(prefs.getString(_audioCacheKey));
