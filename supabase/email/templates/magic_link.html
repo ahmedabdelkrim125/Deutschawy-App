@@ -6,159 +6,203 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="color-scheme" content="light dark">
 <meta name="supported-color-schemes" content="light dark">
-<title>كود دخولك جاهز</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<title>كود دخولك جاهز — Deutschawy</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
-  body { margin: 0; padding: 0; width: 100% !important; }
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+  body, table, td, a, div, span, h1, p {
+    font-family: 'IBM Plex Sans Arabic', 'IBM Plex Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif !important;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  body { margin: 0; padding: 0; width: 100% !important; background-color: #FAF7F2; }
   table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
   img { border: 0; outline: none; text-decoration: none; display: block; -ms-interpolation-mode: bicubic; }
-  .font { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif; }
 
-  @keyframes fadeUp   { from { opacity: .55; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes popIn    { 0% { opacity: .6; transform: scale(.5); } 70% { transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
-  @keyframes shimmer  { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
-  @keyframes glow     { 0% { box-shadow: 0 0 0 0 rgba(217,56,41,.40); } 70% { box-shadow: 0 0 0 16px rgba(217,56,41,0); } 100% { box-shadow: 0 0 0 0 rgba(217,56,41,0); } }
-  @keyframes breathe  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
-  @keyframes wiggle   { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+  @keyframes flagSlide { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes logoFloat { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-7px) scale(1.03); } }
+  @keyframes haloPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 194, 26, 0.45), 0 0 0 0 rgba(217, 56, 41, 0.35); }
+    70% { box-shadow: 0 0 0 14px rgba(255, 194, 26, 0), 0 0 0 26px rgba(217, 56, 41, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 194, 26, 0), 0 0 0 0 rgba(217, 56, 41, 0); }
+  }
+  @keyframes fadeRise { from { opacity: 0.4; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes codeGlow {
+    0%, 100% { box-shadow: 0 10px 28px rgba(217, 56, 41, 0.18), 0 0 0 0 rgba(255, 194, 26, 0.35); }
+    50% { box-shadow: 0 14px 34px rgba(217, 56, 41, 0.28), 0 0 0 8px rgba(255, 194, 26, 0.10); }
+  }
+  @keyframes codePop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+  @keyframes stepBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
 
-  .a1 { animation: fadeUp .7s ease-out .10s both; }
-  .a2 { animation: fadeUp .7s ease-out .25s both; }
-  .a3 { animation: fadeUp .7s ease-out .40s both; }
-  .a4 { animation: fadeUp .7s ease-out .55s both; }
-  .a5 { animation: fadeUp .7s ease-out .70s both; }
-  .step1 { animation: popIn .6s ease-out .80s both; }
-  .step2 { animation: popIn .6s ease-out .95s both; }
-  .step3 { animation: popIn .6s ease-out 1.10s both; }
-  .code-ring { background-size: 300% 100%; animation: shimmer 3.2s linear infinite, glow 2.4s ease-out infinite; }
-  .code { animation: breathe 2.6s ease-in-out infinite; -webkit-user-select: all; user-select: all; }
-  .emoji { display: inline-block; animation: wiggle 2.8s ease-in-out 1.2s infinite; }
+  .flag-bar { background-size: 200% 200%; animation: flagSlide 6s ease infinite; }
+  .logo-orb { animation: logoFloat 3.8s ease-in-out infinite, haloPulse 2.8s ease-out infinite; }
+  .r1 { animation: fadeRise 0.65s ease-out 0.08s both; }
+  .r2 { animation: fadeRise 0.65s ease-out 0.20s both; }
+  .r3 { animation: fadeRise 0.65s ease-out 0.32s both; }
+  .r4 { animation: fadeRise 0.65s ease-out 0.44s both; }
+  .r5 { animation: fadeRise 0.65s ease-out 0.56s both; }
+  .otp-frame { background-size: 240% 240%; animation: flagSlide 4.5s linear infinite, codeGlow 2.8s ease-in-out infinite; }
+  .otp-digits { animation: codePop 2.8s ease-in-out infinite; -webkit-user-select: all; user-select: all; }
+  .step-a { animation: stepBounce 3s ease-in-out 0.2s infinite; }
+  .step-b { animation: stepBounce 3s ease-in-out 0.6s infinite; }
+  .step-c { animation: stepBounce 3s ease-in-out 1.0s infinite; }
 
   @media only screen and (max-width: 620px) {
     .container { width: 100% !important; }
     .pad { padding-left: 20px !important; padding-right: 20px !important; }
-    .code { font-size: 36px !important; letter-spacing: 8px !important; }
-    .title { font-size: 24px !important; }
+    .otp-digits { font-size: 32px !important; letter-spacing: 8px !important; }
+    .hero-title { font-size: 24px !important; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .a1, .a2, .a3, .a4, .a5, .step1, .step2, .step3, .code-ring, .code, .emoji { animation: none !important; }
+    .flag-bar, .logo-orb, .r1, .r2, .r3, .r4, .r5, .otp-frame, .otp-digits, .step-a, .step-b, .step-c { animation: none !important; }
   }
   @media (prefers-color-scheme: dark) {
-    .bg { background-color: #0F0F12 !important; }
-    .card { background-color: #1E1E24 !important; }
+    .bg-outer { background-color: #0E0E12 !important; }
+    .card-main { background-color: #191920 !important; border-color: #2B2B36 !important; }
     .t-ink { color: #FFFFFF !important; }
-    .t-body { color: #CFCFD6 !important; }
-    .t-mute { color: #8F8F9A !important; }
-    .code-box { background-color: #2A2A32 !important; }
-    .code { color: #FFC21A !important; }
-    .chip { background-color: #3A1F1C !important; color: #FF7A6E !important; }
-    .safe { background-color: #2B2514 !important; }
-    .footer { background-color: #17171A !important; }
-    .step-dot { border-color: #1E1E24 !important; }
+    .t-body { color: #D4D4DE !important; }
+    .t-mute { color: #9595A5 !important; }
+    .otp-inner { background-color: #22222C !important; }
+    .otp-digits { color: #FFC21A !important; }
+    .step-card { background-color: #21212B !important; border-color: #2E2E3A !important; }
+    .note-box { background-color: #262115 !important; color: #F5DC93 !important; }
+    .footer-box { background-color: #141419 !important; }
   }
-  [data-ogsc] .t-ink { color: #FFFFFF !important; }
-  [data-ogsc] .t-body { color: #CFCFD6 !important; }
-  [data-ogsb] .card { background-color: #1E1E24 !important; }
-  [data-ogsb] .bg { background-color: #0F0F12 !important; }
 </style>
 </head>
-<body class="bg font" style="margin:0;padding:0;background-color:#FAF7F2;">
+<body class="bg-outer" style="margin:0;padding:0;background-color:#FAF7F2;">
 
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
-  كود تسجيل الدخول: {{ .Token }} &#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;
+  كود تسجيل الدخول في Deutschawy هو {{ .Token }}
 </div>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="#FAF7F2" style="background-color:#FAF7F2;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-outer" bgcolor="#FAF7F2" style="background-color:#FAF7F2;">
 <tr><td align="center" style="padding:28px 12px;">
 
   <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
   <tr><td>
 
-    <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-collapse:separate;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(23,23,26,.10);">
+    <table role="presentation" class="card-main" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:30px;overflow:hidden;border:1px solid #EFE7D8;box-shadow:0 22px 55px rgba(23,23,26,0.10);">
 
-      <!-- hero (animated GIF) -->
-      <tr><td style="font-size:0;line-height:0;">
-        <img src="__ASSET_BASE__/hero.gif" width="600" alt="Deutschawy" style="width:100%;max-width:600px;height:auto;background-color:#17171A;">
+      <tr><td class="flag-bar" height="8" bgcolor="#D93829" style="height:8px;font-size:0;line-height:0;background-color:#D93829;background-image:linear-gradient(90deg,#17171A 0%,#D93829 35%,#FFC21A 70%,#D93829 100%);">&nbsp;</td></tr>
+
+      <tr><td align="center" bgcolor="#17171A" style="background-color:#17171A;background-image:radial-gradient(circle at 50% 25%, rgba(217,56,41,0.34) 0%, rgba(255,194,26,0.10) 45%, #17171A 82%);padding:34px 28px 28px 28px;text-align:center;">
+        <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+        <tr><td align="center" class="logo-orb" width="96" height="96" bgcolor="#23232A" style="width:96px;height:96px;border-radius:28px;background-color:#23232A;border:2px solid rgba(255,194,26,0.55);padding:12px;text-align:center;vertical-align:middle;">
+          <img src="__ASSET_BASE__/logo.png" width="68" height="78" alt="Deutschawy" style="margin:0 auto;width:68px;height:auto;border-radius:14px;">
+        </td></tr>
+        </table>
+        <div class="r2" dir="ltr" style="margin-top:16px;font-size:24px;font-weight:700;letter-spacing:-0.3px;color:#FFFFFF;">
+          Deutsch<span style="color:#FFC21A;">awy</span>
+        </div>
+        <div class="r2" style="margin-top:4px;font-size:12.5px;color:#B5B5C3;">
+          تعلّم الألماني بذكاء ومتعة · خطوة بخطوة
+        </div>
       </td></tr>
 
-      <!-- content -->
-      <tr><td class="pad font" align="center" style="padding:34px 36px 8px 36px;text-align:center;">
+      <tr><td class="pad" align="center" style="padding:32px 34px 12px 34px;text-align:center;">
 
-        <div class="a1">
-          <span class="chip font" style="display:inline-block;background-color:#FADBD8;color:#D93829;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;letter-spacing:.2px;">
-            <span class="emoji">🔐</span>&nbsp; تسجيل الدخول &nbsp;·&nbsp; <span dir="ltr" style="font-size:11px;letter-spacing:1px;">SIGN IN</span>
+        <div class="r2">
+          <span style="display:inline-block;background-color:#FFF1EF;color:#D93829;border:1px solid #FAD2CE;font-size:12.5px;font-weight:700;padding:7px 16px;border-radius:999px;">
+            🔐&nbsp;&nbsp;تسجيل الدخول &nbsp;·&nbsp; <span dir="ltr" style="font-size:11px;">SIGN IN</span>
           </span>
         </div>
 
-        <h1 class="title t-ink font a2" style="margin:18px 0 6px 0;font-size:28px;line-height:1.35;font-weight:800;color:#17171A;">كود دخولك جاهز</h1>
-        <div class="t-mute font a2" dir="ltr" style="font-size:14px;line-height:1.5;color:#8A8A93;">Your one-time sign-in code</div>
+        <h1 class="hero-title t-ink r3" style="margin:18px 0 6px 0;font-size:27px;line-height:1.4;font-weight:700;color:#17171A;">
+          كود دخولك جاهز
+        </h1>
+        <div class="t-mute r3" dir="ltr" style="font-size:13.5px;color:#7C7C8A;">
+          Your one-time sign-in code
+        </div>
 
-        <p class="t-body font a3" style="margin:22px 0 26px 0;font-size:16px;line-height:1.9;color:#4A4A52;">اكتب الكود ده في التطبيق علشان تسجّل دخولك وتكمّل مذاكرتك من حيث وقفت.</p>
+        <p class="t-body r3" style="margin:20px 0 24px 0;font-size:15.5px;line-height:1.9;color:#474752;">
+          اكتب الكود ده في التطبيق علشان تسجّل دخولك وتكمّل مذاكرتك من نفس المكان اللي وقفت عنده:
+        </p>
 
-        <!-- code -->
-        <div class="a4">
-          <div class="t-mute font" style="font-size:12px;font-weight:700;color:#8A8A93;margin-bottom:10px;letter-spacing:.4px;">كود الدخول &nbsp;·&nbsp; <span dir="ltr">VERIFICATION CODE</span></div>
+        <div class="r4">
+          <div class="t-mute" style="font-size:12px;font-weight:700;color:#7C7C8A;margin-bottom:10px;">
+            كود الدخول &nbsp;·&nbsp; <span dir="ltr">VERIFICATION CODE</span>
+          </div>
           <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
-          <tr><td class="code-ring" bgcolor="#D93829" style="padding:3px;border-radius:24px;background-color:#D93829;background-image:linear-gradient(90deg,#17171A,#D93829,#FFC21A,#D93829,#17171A,#D93829,#FFC21A);">
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-            <td class="code-box" align="center" bgcolor="#FFF9EC" style="background-color:#FFF9EC;border-radius:21px;padding:20px 30px 20px 18px;">
-              <div class="code" dir="ltr" style="font-family:'SF Mono','SFMono-Regular',Menlo,Consolas,'Courier New',monospace;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:12px;color:#17171A;text-align:center;">{{ .Token }}</div>
-            </td></tr></table>
-          </td></tr></table>
-          <div class="t-mute font" style="margin-top:14px;font-size:13px;line-height:1.7;color:#8A8A93;">
-            ⏱&nbsp; الكود صالح لفترة محدودة، ومتشاركوش مع أي حد.
+          <tr><td class="otp-frame" bgcolor="#D93829" style="padding:3px;border-radius:24px;background-color:#D93829;background-image:linear-gradient(120deg,#17171A,#D93829,#FFC21A,#D93829,#17171A);">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+            <tr><td class="otp-inner" align="center" bgcolor="#FFFBF2" style="background-color:#FFFBF2;border-radius:21px;padding:22px 32px;">
+              <div class="otp-digits" dir="ltr" style="font-size:40px;line-height:1.15;font-weight:700;letter-spacing:12px;color:#17171A;text-align:center;padding-left:12px;">{{ .Token }}</div>
+            </td></tr>
+            </table>
+          </td></tr>
+          </table>
+          <div class="t-mute" style="margin-top:14px;font-size:12.5px;color:#7C7C8A;">
+            ⏳&nbsp; الكود صالح لفترة محدودة — من فضلك ما تشاركوش مع أي حد.
           </div>
         </div>
 
       </td></tr>
 
-      <!-- steps -->
-      <tr><td class="pad font" style="padding:22px 28px 6px 28px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
-          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
-            <div class="step1"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#17171A" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#17171A;color:#FFFFFF;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">١</td></tr></table></div>
-            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">افتح التطبيق</div>
+      <tr><td class="pad r5" style="padding:20px 26px 8px 26px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+        <tr>
+          <td width="33.3%" align="center" valign="top" style="padding:0 5px;">
+            <table role="presentation" class="step-card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FAF7F2" style="background-color:#FAF7F2;border:1px solid #EFE7D8;border-radius:18px;">
+            <tr><td align="center" style="padding:14px 6px;">
+              <table role="presentation" class="step-a" align="center" cellpadding="0" cellspacing="0" border="0">
+              <tr><td width="38" height="38" align="center" valign="middle" bgcolor="#17171A" style="width:38px;height:38px;border-radius:50%;background-color:#17171A;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1;text-align:center;">1</td></tr>
+              </table>
+              <div class="t-body" style="margin-top:10px;font-size:12.5px;font-weight:600;color:#2E2E36;">افتح التطبيق</div>
+            </td></tr>
+            </table>
           </td>
-          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
-            <div class="step2"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#D93829" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#D93829;color:#FFFFFF;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">٢</td></tr></table></div>
-            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">اكتب الكود</div>
+          <td width="33.3%" align="center" valign="top" style="padding:0 5px;">
+            <table role="presentation" class="step-card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FAF7F2" style="background-color:#FAF7F2;border:1px solid #EFE7D8;border-radius:18px;">
+            <tr><td align="center" style="padding:14px 6px;">
+              <table role="presentation" class="step-b" align="center" cellpadding="0" cellspacing="0" border="0">
+              <tr><td width="38" height="38" align="center" valign="middle" bgcolor="#D93829" style="width:38px;height:38px;border-radius:50%;background-color:#D93829;color:#FFFFFF;font-size:15px;font-weight:700;line-height:1;text-align:center;">2</td></tr>
+              </table>
+              <div class="t-body" style="margin-top:10px;font-size:12.5px;font-weight:600;color:#2E2E36;">اكتب الكود</div>
+            </td></tr>
+            </table>
           </td>
-          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
-            <div class="step3"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#FFC21A" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#FFC21A;color:#17171A;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">٣</td></tr></table></div>
-            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">كمّل مذاكرتك</div>
+          <td width="33.3%" align="center" valign="top" style="padding:0 5px;">
+            <table role="presentation" class="step-card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FAF7F2" style="background-color:#FAF7F2;border:1px solid #EFE7D8;border-radius:18px;">
+            <tr><td align="center" style="padding:14px 6px;">
+              <table role="presentation" class="step-c" align="center" cellpadding="0" cellspacing="0" border="0">
+              <tr><td width="38" height="38" align="center" valign="middle" bgcolor="#FFC21A" style="width:38px;height:38px;border-radius:50%;background-color:#FFC21A;color:#17171A;font-size:15px;font-weight:700;line-height:1;text-align:center;">3</td></tr>
+              </table>
+              <div class="t-body" style="margin-top:10px;font-size:12.5px;font-weight:600;color:#2E2E36;">كمّل مذاكرتك</div>
+            </td></tr>
+            </table>
           </td>
-        </tr></table>
+        </tr>
+        </table>
       </td></tr>
 
-      <!-- safety note -->
-      <tr><td class="pad a5" style="padding:22px 32px 30px 32px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
-          <td class="safe font" bgcolor="#FFF6E0" style="background-color:#FFF6E0;border-right:4px solid #FFC21A;border-radius:14px;padding:14px 18px;font-size:13px;line-height:1.8;color:#6B5A1E;">
-            🛡️&nbsp; لو إنت ما حاولتش تسجّل دخول، تجاهل الرسالة دي — حسابك في أمان.
-          </td>
-        </tr></table>
+      <tr><td class="pad r5" style="padding:20px 30px 28px 30px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr><td class="note-box" bgcolor="#FFF8E6" style="background-color:#FFF8E6;border-right:4px solid #FFC21A;border-radius:14px;padding:14px 18px;font-size:13px;line-height:1.8;color:#66531A;text-align:right;">
+          🛡️&nbsp; لو إنت ما حاولتش تسجّل دخول، تجاهل الرسالة دي بأمان — حسابك في أمان تام.
+        </td></tr>
+        </table>
       </td></tr>
 
-      <!-- flag stripe -->
       <tr><td style="font-size:0;line-height:0;">
-        <table role="presentation" dir="ltr" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
-          <td width="34%" height="7" bgcolor="#17171A" style="height:7px;background-color:#17171A;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="33%" height="7" bgcolor="#D93829" style="height:7px;background-color:#D93829;font-size:0;line-height:0;">&nbsp;</td>
-          <td width="33%" height="7" bgcolor="#FFC21A" style="height:7px;background-color:#FFC21A;font-size:0;line-height:0;">&nbsp;</td>
+        <table role="presentation" dir="ltr" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td width="34%" height="6" bgcolor="#17171A" style="height:6px;background-color:#17171A;">&nbsp;</td>
+          <td width="33%" height="6" bgcolor="#D93829" style="height:6px;background-color:#D93829;">&nbsp;</td>
+          <td width="33%" height="6" bgcolor="#FFC21A" style="height:6px;background-color:#FFC21A;">&nbsp;</td>
         </tr></table>
       </td></tr>
 
-      <!-- footer -->
-      <tr><td class="footer pad font" align="center" bgcolor="#F6F1E7" style="background-color:#F6F1E7;padding:24px 28px 26px 28px;text-align:center;">
-        <img src="__ASSET_BASE__/logo.png" width="34" alt="Deutschawy" style="margin:0 auto 10px auto;width:34px;height:auto;">
-        <div class="t-ink font" dir="ltr" style="font-size:15px;font-weight:800;color:#17171A;">Deutschawy</div>
-        <div class="t-mute font" style="margin-top:4px;font-size:12.5px;line-height:1.7;color:#8A8A93;">تعلّم الألماني بسهولة، خطوة بخطوة.</div>
-        <div class="t-mute font" dir="ltr" style="margin-top:14px;font-size:11.5px;line-height:1.7;color:#A3A3AC;">Sent to {{ .Email }}</div>
+      <tr><td class="footer-box pad" align="center" bgcolor="#F6F1E7" style="background-color:#F6F1E7;padding:24px 28px 26px 28px;text-align:center;">
+        <img src="__ASSET_BASE__/logo.png" width="38" alt="Deutschawy" style="margin:0 auto 10px auto;width:38px;height:auto;">
+        <div class="t-ink" dir="ltr" style="font-size:15px;font-weight:700;color:#17171A;">Deutschawy</div>
+        <div class="t-mute" style="margin-top:4px;font-size:12.5px;color:#7C7C8A;">تعلّم الألماني بسهولة، خطوة بخطوة.</div>
+        <div class="t-mute" dir="ltr" style="margin-top:12px;font-size:11.5px;color:#9B9BA8;">Sent to {{ .Email }}</div>
       </td></tr>
 
     </table>
 
-    <div class="t-mute font" style="padding:16px 8px 0 8px;text-align:center;font-size:11.5px;line-height:1.7;color:#A3A3AC;">
+    <div class="t-mute" style="padding:16px 8px 0 8px;text-align:center;font-size:11.5px;color:#9B9BA8;">
       دي رسالة تلقائية، من فضلك ما تردش عليها. &nbsp;·&nbsp; <span dir="ltr">&copy; Deutschawy</span>
     </div>
 
