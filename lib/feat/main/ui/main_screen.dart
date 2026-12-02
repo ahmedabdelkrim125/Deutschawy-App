@@ -1,11 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/localization/app_strings.dart';
+import '../../../core/localization/locale_cubit.dart';
+import '../../../core/notifications/firebase_notification_service.dart';
+import '../../../core/routes/app_routes.dart';
+import '../../../core/supabase/supabase_service.dart';
 import '../../../core/theme/app_palette.dart';
+import '../../../core/theme/theme_cubit.dart';
 import '../../courses/data/repo/courses_repo.dart';
 import '../../courses/logic/courses_cubit.dart';
 import '../../courses/ui/courses_screen.dart';
@@ -33,6 +41,52 @@ class _MainScreenState extends State<MainScreen> {
   final List<MainTabModel> _tabs = MainTabs.all;
   final Set<int> _visited = {0};
   int _index = 0;
+  StreamSubscription<AuthState>? _authSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _authSub = SupabaseService.instance.onAuthStateChange?.listen((event) {
+      if (!mounted) return;
+      if (event.event == AuthChangeEvent.signedOut) {
+        Navigator.of(
+          context,
+        ).pushNamedAndRemoveUntil(AppRoutes.auth, (route) => false);
+      }
+    });
+    unawaited(_syncProfilePreferences());
+  }
+
+  Future<void> _syncProfilePreferences() async {
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) return;
+    try {
+      final profile = await client
+          .from('profiles')
+          .select('preferred_locale, theme_mode')
+          .eq('id', userId)
+          .maybeSingle()
+          .timeout(const Duration(seconds: 8));
+      if (!mounted || profile == null) return;
+      await context.read<ThemeCubit>().syncFromProfile(
+        profile['theme_mode'] as String?,
+      );
+      if (!mounted) return;
+      await context.read<LocaleCubit>().syncFromProfile(
+        profile['preferred_locale'] as String?,
+      );
+      unawaited(
+        FirebaseNotificationService.instance.syncAnnouncementsFromSupabase(),
+      );
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
+  }
 
   int _indexFor(MainTabId id) => _tabs.indexWhere((tab) => tab.id == id);
 

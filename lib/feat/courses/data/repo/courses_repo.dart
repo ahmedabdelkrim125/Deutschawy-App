@@ -1,34 +1,91 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 
+import '../../../../core/supabase/supabase_service.dart';
 import '../course_catalog.dart';
+import '../course_smart_organizer.dart';
 import '../models/course_level.dart';
 import '../models/course_lesson.dart';
 import '../models/course_track.dart';
 import '../youtube_course_url.dart';
 import '../youtube_playlist_parser.dart';
 
+class CourseImportPreview {
+  const CourseImportPreview({
+    required this.detectedTitle,
+    required this.kind,
+    required this.lessons,
+    this.playlistUrl,
+  });
+
+  final String detectedTitle;
+  final YoutubeLinkKind kind;
+  final List<CourseLesson> lessons;
+  final String? playlistUrl;
+
+  int get totalDurationSeconds =>
+      lessons.fold(0, (sum, lesson) => sum + lesson.durationSeconds);
+}
+
 class CoursesRepo {
   static const String _storageKey = 'courses_feature_v1';
   static const String _bundledCatalogPath =
       'assets/courses/course_lessons.json';
+
+  String get _scopedKey =>
+      SupabaseService.instance.scopedStorageKey(_storageKey);
 
   Future<List<CourseTrack>> load() async {
     final preferences = await SharedPreferences.getInstance();
     final bundledLessons = _readBundledLessons(
       await rootBundle.loadString(_bundledCatalogPath),
     );
-    final raw = preferences.getString(_storageKey);
-    final stored = raw == null
+    final raw = preferences.getString(_scopedKey);
+    final localStored = raw == null
         ? <CourseTrack>[]
         : [
             for (final item in jsonDecode(raw) as List)
               CourseTrack.fromJson(Map<String, dynamic>.from(item as Map)),
           ];
+
+    var stored = localStored;
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    var pushedLocalToRemote = false;
+
+    if (client != null && userId != null) {
+      try {
+        final rows = await client
+            .from('user_course_tracks')
+            .select()
+            .eq('user_id', userId)
+            .timeout(const Duration(seconds: 10));
+        final remoteTracks = [
+          for (final row in rows)
+            CourseTrack.fromJson({
+              'id': row['track_id'],
+              'title': row['title'],
+              'subtitle': row['subtitle'],
+              'isBuiltIn': row['is_built_in'],
+              'levels': row['levels'],
+            }),
+        ];
+        if (remoteTracks.isNotEmpty) {
+          stored = remoteTracks;
+        } else if (localStored.any((c) => !c.isBuiltIn || c.hasProgress)) {
+          pushedLocalToRemote = true;
+        }
+      } catch (error) {
+        debugPrint('CoursesRepo Supabase load fallback to local cache: $error');
+      }
+    }
+
     final storedById = {for (final course in stored) course.id: course};
     final courses = [
       for (final catalogCourse in CourseCatalog.builtIns)
@@ -39,7 +96,10 @@ class CoursesRepo {
         ),
       ...storedById.values,
     ].map((course) => course.withSequentialLocks()).toList();
-    await save(courses);
+    await _saveLocal(preferences, courses);
+    if (pushedLocalToRemote && client != null && userId != null) {
+      await _saveRemote(client, userId, courses);
+    }
     return courses;
   }
 
@@ -114,10 +174,73 @@ class CoursesRepo {
 
   Future<void> save(List<CourseTrack> courses) async {
     final preferences = await SharedPreferences.getInstance();
-    await preferences.setString(
-      _storageKey,
+    await _saveLocal(preferences, courses);
+
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) return;
+    try {
+      await _saveRemote(client, userId, courses);
+    } catch (error) {
+      debugPrint('CoursesRepo Supabase save warning (queued locally): $error');
+    }
+  }
+
+  Future<void> _saveLocal(
+    SharedPreferences preferences,
+    List<CourseTrack> courses,
+  ) {
+    return preferences.setString(
+      _scopedKey,
       jsonEncode([for (final course in courses) course.toJson()]),
     );
+  }
+
+  Future<void> _saveRemote(
+    SupabaseClient client,
+    String userId,
+    List<CourseTrack> courses,
+  ) async {
+    final persisted = [
+      for (final course in courses)
+        if (!course.isBuiltIn || course.hasProgress) course,
+    ];
+    if (persisted.isNotEmpty) {
+      final rows = [
+        for (final course in persisted)
+          {
+            'user_id': userId,
+            'track_id': course.id,
+            'title': course.title,
+            'subtitle': course.subtitle,
+            'is_built_in': course.isBuiltIn,
+            'levels': [for (final level in course.levels) level.toJson()],
+          },
+      ];
+      await client
+          .from('user_course_tracks')
+          .upsert(rows, onConflict: 'user_id,track_id')
+          .timeout(const Duration(seconds: 12));
+    }
+
+    final existing = await client
+        .from('user_course_tracks')
+        .select('track_id')
+        .eq('user_id', userId)
+        .timeout(const Duration(seconds: 10));
+    final keepIds = {for (final course in persisted) course.id};
+    final toDelete = <String>[
+      for (final row in existing)
+        if (!keepIds.contains(row['track_id'] as String))
+          row['track_id'] as String,
+    ];
+    if (toDelete.isNotEmpty) {
+      await client
+          .from('user_course_tracks')
+          .delete()
+          .eq('user_id', userId)
+          .inFilter('track_id', toDelete);
+    }
   }
 
   bool hasMissingPlaylistLessons(List<CourseTrack> courses) => courses.any(
@@ -161,43 +284,173 @@ class CoursesRepo {
     }
   }
 
-  Future<CourseTrack> addFromYoutube({
-    required String title,
-    required String url,
-  }) async {
-    final uri = YoutubeCourseUrl.tryParse(url);
-    if (uri == null) {
+  Future<CourseImportPreview> analyzeCourseUrl(String url) async {
+    final parsed = YoutubeCourseUrl.tryParseSmart(url);
+    if (parsed == null) {
       throw const FormatException(
-        'Enter a valid YouTube video or playlist URL.',
+        'Enter a valid YouTube playlist, video, or channel URL.',
       );
     }
     final youtube = YoutubeExplode();
     try {
-      final playlistId = YoutubeCourseUrl.playlistId(uri);
-      final level = playlistId == null
-          ? await _singleVideoLevel(youtube, uri)
-          : await _playlistLevel(
+      switch (parsed.kind) {
+        case YoutubeLinkKind.playlist:
+          final playlistId = YoutubeCourseUrl.playlistId(parsed.uri)!;
+          final normalizedUrl = Uri.https('www.youtube.com', '/playlist', {
+            'list': playlistId,
+          }).toString();
+          try {
+            final htmlResult = await _fetchPlaylistHtmlWithTitle(playlistId);
+            final organized = CourseSmartOrganizer.sortNumberedLessons(
+              htmlResult.lessons,
+            );
+            return CourseImportPreview(
+              detectedTitle: htmlResult.title ?? 'YouTube Course',
+              kind: YoutubeLinkKind.playlist,
+              lessons: organized,
+              playlistUrl: normalizedUrl,
+            );
+          } catch (_) {
+            final playlist = await youtube.playlists.get(playlistId);
+            final level = await _playlistLevel(
               youtube,
               'custom-level',
-              'المحتوى',
+              playlist.title,
               playlistId,
-              url,
+              normalizedUrl,
             );
-      if (level.lessons.isEmpty) {
-        throw const FormatException(
-          'The YouTube URL contains no playable videos.',
-        );
+            return CourseImportPreview(
+              detectedTitle: playlist.title,
+              kind: YoutubeLinkKind.playlist,
+              lessons: CourseSmartOrganizer.sortNumberedLessons(level.lessons),
+              playlistUrl: normalizedUrl,
+            );
+          }
+        case YoutubeLinkKind.video:
+          final level = await _singleVideoLevel(youtube, parsed.uri);
+          final lesson = level.lessons.first;
+          return CourseImportPreview(
+            detectedTitle: lesson.title,
+            kind: YoutubeLinkKind.video,
+            lessons: level.lessons,
+          );
+        case YoutubeLinkKind.channel:
+          final channelId = YoutubeCourseUrl.channelIdentifier(parsed.uri)!;
+          final channel = await _resolveChannel(youtube, channelId);
+          final uploads = <CourseLesson>[];
+          await for (final video in youtube.channels.getUploads(channel.id)) {
+            uploads.add(
+              CourseLesson(
+                id: video.id.value,
+                videoId: video.id.value,
+                title: video.title,
+                durationSeconds: video.duration?.inSeconds ?? 0,
+              ),
+            );
+            if (uploads.length >= 30) break;
+          }
+          if (uploads.isEmpty) {
+            throw const FormatException(
+              'No public videos were found on this channel.',
+            );
+          }
+          return CourseImportPreview(
+            detectedTitle: channel.title,
+            kind: YoutubeLinkKind.channel,
+            lessons: CourseSmartOrganizer.sortNumberedLessons(uploads),
+          );
       }
-      final now = DateTime.now().microsecondsSinceEpoch;
-      return CourseTrack(
-        id: 'custom-$now',
-        title: title.trim(),
-        subtitle: 'YouTube',
-        levels: [level.withUnlockedLessons()],
-      );
     } finally {
       youtube.close();
     }
+  }
+
+  CourseTrack buildCustomCourse({
+    required String title,
+    required CourseImportPreview preview,
+    required bool smartSplit,
+    required String localeCode,
+  }) {
+    final organized = CourseSmartOrganizer.organize(
+      rawLessons: preview.lessons,
+      localeCode: localeCode,
+      playlistUrl: preview.playlistUrl,
+      smartSplit: smartSplit,
+    );
+    final effectiveTitle = title.trim().isEmpty
+        ? preview.detectedTitle
+        : title.trim();
+    final levelCount = organized.levels.length;
+    final lessonCount = organized.lessons.length;
+    final subtitle = switch (localeCode) {
+      'ar' => levelCount > 1
+          ? '$levelCount مراحل · $lessonCount درس'
+          : '$lessonCount دروس · يوتيوب',
+      'de' => levelCount > 1
+          ? '$levelCount Abschnitte · $lessonCount Lektionen'
+          : '$lessonCount Lektionen · YouTube',
+      _ => levelCount > 1
+          ? '$levelCount stages · $lessonCount lessons'
+          : '$lessonCount lessons · YouTube',
+    };
+    final now = DateTime.now().microsecondsSinceEpoch;
+    return CourseTrack(
+      id: 'custom-$now',
+      title: effectiveTitle,
+      subtitle: subtitle,
+      levels: organized.levels,
+    ).withSequentialLocks();
+  }
+
+  Future<CourseTrack> addFromYoutube({
+    required String title,
+    required String url,
+    bool smartSplit = true,
+    String localeCode = 'ar',
+  }) async {
+    final preview = await analyzeCourseUrl(url);
+    if (preview.lessons.isEmpty) {
+      throw const FormatException(
+        'The YouTube URL contains no playable videos.',
+      );
+    }
+    return buildCustomCourse(
+      title: title,
+      preview: preview,
+      smartSplit: smartSplit,
+      localeCode: localeCode,
+    );
+  }
+
+  Future<Channel> _resolveChannel(YoutubeExplode youtube, String identifier) async {
+    if (identifier.startsWith('@')) {
+      return youtube.channels.getByHandle(identifier);
+    }
+    final parts = identifier.split(':');
+    final kind = parts.first;
+    final value = parts.last;
+    return switch (kind) {
+      'channel' => youtube.channels.get(value),
+      'user' => youtube.channels.getByUsername(value),
+      _ => youtube.channels.getByHandle('@$value'),
+    };
+  }
+
+  Future<({String? title, List<CourseLesson> lessons})>
+  _fetchPlaylistHtmlWithTitle(String playlistId) async {
+    final response = await http
+        .get(
+          Uri.https('www.youtube.com', '/playlist', {'list': playlistId}),
+          headers: const {'User-Agent': 'Mozilla/5.0'},
+        )
+        .timeout(const Duration(seconds: 15));
+    if (response.statusCode != 200) {
+      throw StateError('YouTube returned HTTP ${response.statusCode}.');
+    }
+    return (
+      title: YoutubePlaylistParser.extractPlaylistTitle(response.body),
+      lessons: YoutubePlaylistParser.parse(response.body),
+    );
   }
 
   Future<List<CourseLesson>> _playlistLessons(

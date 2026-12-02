@@ -66,6 +66,13 @@ class CourseStrings {
   String get quizReady => _value('quizReady');
   String get resumeLabel => _value('resumeLabel');
   String get minutesShort => _value('minutesShort');
+  String get analyzeLink => _value('analyzeLink');
+  String get analyzingLink => _value('analyzingLink');
+  String get pasteLink => _value('pasteLink');
+  String get smartSplitTitle => _value('smartSplitTitle');
+  String get smartSplitHint => _value('smartSplitHint');
+  String get courseNameOptional => _value('courseNameOptional');
+  String get previewStages => _value('previewStages');
   String watchedOf(int a, int b) =>
       _value('watchedOf').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
   String lessonsDone(int a, int b) =>
@@ -93,9 +100,17 @@ class CourseStrings {
       'courseName': 'اسم الكورس',
       'courseNameHint': 'مثال: الألمانية للمبتدئين',
       'youtubeUrl': 'رابط يوتيوب',
-      'youtubeUrlHint': 'رابط قائمة تشغيل أو فيديو',
-      'youtubeHint': 'سنرتّب الدروس تلقائياً ونتابع تقدمك درسًا بعد درس.',
-      'importing': 'جارٍ استيراد وترتيب الدروس...',
+      'youtubeUrlHint': 'رابط قائمة تشغيل أو فيديو أو قناة',
+      'youtubeHint':
+          'الصق أي رابط كورس (قائمة تشغيل، فيديو، أو قناة) وهنفهمه ونرتبه ونقسمه لمراحل تلقائيًا ونتابع تقدمك.',
+      'importing': 'جارٍ تحليل وترتيب الدروس...',
+      'analyzeLink': 'تحليل وتقسيم الرابط',
+      'analyzingLink': 'جاري فهم الكورس وتقسيمه...',
+      'pasteLink': 'لصق',
+      'smartSplitTitle': 'تقسيم ذكي لمراحل ومستويات',
+      'smartSplitHint': 'تنظيم الدروس في مراحل متدرجة لمتابعة أسهل',
+      'courseNameOptional': 'اسم الكورس (اختياري — يُملأ تلقائيًا)',
+      'previewStages': 'التقسيم المقترح للكورس:',
       'cancel': 'إلغاء',
       'save': 'إضافة الكورس',
       'error': 'تعذّر إكمال الطلب. تحقق من اتصال الإنترنت والرابط.',
@@ -153,9 +168,17 @@ class CourseStrings {
       'courseName': 'Course name',
       'courseNameHint': 'e.g. German for beginners',
       'youtubeUrl': 'YouTube URL',
-      'youtubeUrlHint': 'Playlist or video URL',
-      'youtubeHint': 'Lessons are ordered automatically and tracked as you go.',
-      'importing': 'Importing and organizing lessons...',
+      'youtubeUrlHint': 'Playlist, video, or channel URL',
+      'youtubeHint':
+          'Paste any course link (playlist, video, or channel) and we will auto-detect, organize, and track it.',
+      'importing': 'Analyzing and organizing lessons...',
+      'analyzeLink': 'Analyze & Organize Link',
+      'analyzingLink': 'Analyzing course structure...',
+      'pasteLink': 'Paste',
+      'smartSplitTitle': 'Smart stage & level split',
+      'smartSplitHint': 'Group lessons into progressive levels automatically',
+      'courseNameOptional': 'Course name (optional — auto-detected)',
+      'previewStages': 'Suggested structure:',
       'cancel': 'Cancel',
       'save': 'Add course',
       'error': 'Could not complete the request. Check the URL and connection.',
@@ -213,9 +236,17 @@ class CourseStrings {
       'courseName': 'Kursname',
       'courseNameHint': 'z. B. Deutsch für Anfänger',
       'youtubeUrl': 'YouTube-URL',
-      'youtubeUrlHint': 'Playlist- oder Video-URL',
-      'youtubeHint': 'Lektionen werden automatisch sortiert und verfolgt.',
-      'importing': 'Lektionen werden importiert und sortiert...',
+      'youtubeUrlHint': 'Playlist-, Video- oder Kanal-URL',
+      'youtubeHint':
+          'Füge einen beliebigen Kurslink ein – Lektionen werden automatisch erkannt, sortiert und verfolgt.',
+      'importing': 'Lektionen werden analysiert und sortiert...',
+      'analyzeLink': 'Link analysieren',
+      'analyzingLink': 'Kursstruktur wird erkannt...',
+      'pasteLink': 'Einfügen',
+      'smartSplitTitle': 'Intelligente Stufen-Aufteilung',
+      'smartSplitHint': 'Lektionen automatisch in Etappen gliedern',
+      'courseNameOptional': 'Kursname (optional – automatisch erkannt)',
+      'previewStages': 'Vorgeschlagene Struktur:',
       'cancel': 'Abbrechen',
       'save': 'Kurs hinzufügen',
       'error': 'Anfrage fehlgeschlagen. Prüfe URL und Internetverbindung.',

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/routes/app_routes.dart';
 import '../../../core/storage/app_prefs.dart';
+import '../../../core/supabase/supabase_service.dart';
 import '../../../core/utils/responsive_extension.dart';
 import 'widgets/splash_background.dart';
 import 'widgets/splash_flag_bar.dart';
@@ -34,15 +35,22 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _run() async {
+    final sessionCheck = SupabaseService.instance.hasActiveSession();
     await _intro.forward();
     await Future<void>.delayed(const Duration(milliseconds: 450));
     if (!mounted) return;
     await _exit.forward();
     if (!mounted) return;
     final done = context.read<AppPrefs>().onboardingDone;
+    if (!done) {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.onboarding);
+      return;
+    }
+    final hasSession = await sessionCheck;
+    if (!mounted) return;
     Navigator.of(
       context,
-    ).pushReplacementNamed(done ? AppRoutes.auth : AppRoutes.onboarding);
+    ).pushReplacementNamed(hasSession ? AppRoutes.home : AppRoutes.auth);
   }
 
   @override

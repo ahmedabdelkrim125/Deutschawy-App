@@ -4,7 +4,9 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../../core/supabase/supabase_service.dart';
 import '../models/vocab_entry.dart';
 
 class VocabRepo {
@@ -18,22 +20,161 @@ class VocabRepo {
   final http.Client _client;
   final Map<String, HumanAudio> _audioBytesCache = {};
 
+  String get _scopedEntriesKey =>
+      SupabaseService.instance.scopedStorageKey(_entriesKey);
+
   Future<List<VocabEntry>> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final raw = prefs.getString(_entriesKey);
-    if (raw == null) return const [];
-    final decoded = jsonDecode(raw) as List;
-    return [
-      for (final entry in decoded)
-        VocabEntry.fromJson(Map<String, dynamic>.from(entry as Map)),
-    ];
+    final local = _decodeEntries(prefs.getString(_scopedEntriesKey));
+
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) return local;
+
+    try {
+      final rows = await client
+          .from('vocab_entries')
+          .select()
+          .eq('user_id', userId)
+          .order('created_at', ascending: false)
+          .timeout(const Duration(seconds: 10));
+
+      if (rows.isEmpty && local.isNotEmpty) {
+        await _saveRemote(client, userId, local);
+        return local;
+      }
+
+      final remote = [for (final row in rows) _fromRow(row)];
+      await _saveLocal(prefs, remote);
+      return remote;
+    } catch (error) {
+      debugPrint('VocabRepo Supabase load fallback to local cache: $error');
+      return local;
+    }
   }
 
   Future<void> save(List<VocabEntry> entries) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      _entriesKey,
+    await _saveLocal(prefs, entries);
+
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) return;
+    try {
+      await _saveRemote(client, userId, entries);
+    } catch (error) {
+      debugPrint('VocabRepo Supabase save warning (queued locally): $error');
+    }
+  }
+
+  List<VocabEntry> _decodeEntries(String? raw) {
+    if (raw == null) return const [];
+    try {
+      final decoded = jsonDecode(raw) as List;
+      return [
+        for (final entry in decoded)
+          VocabEntry.fromJson(Map<String, dynamic>.from(entry as Map)),
+      ];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  Future<void> _saveLocal(
+    SharedPreferences prefs,
+    List<VocabEntry> entries,
+  ) {
+    return prefs.setString(
+      _scopedEntriesKey,
       jsonEncode([for (final entry in entries) entry.toJson()]),
+    );
+  }
+
+  Future<void> _saveRemote(
+    SupabaseClient client,
+    String userId,
+    List<VocabEntry> entries,
+  ) async {
+    if (entries.isNotEmpty) {
+      final rows = [
+        for (final entry in entries)
+          {
+            'user_id': userId,
+            'client_entry_id': entry.id,
+            'text': entry.text,
+            'level': entry.level,
+            'kind': entry.kind.name,
+            'source_language': entry.sourceLanguage.code,
+            'translations': entry.translations,
+            'reminder_every_minutes': entry.reminderEveryMinutes,
+            'next_reminder_at': entry.nextReminderAt?.toUtc().toIso8601String(),
+            'srs_repetitions': entry.srsRepetitions,
+            'srs_interval_minutes': entry.srsIntervalMinutes,
+            'srs_ease_factor': entry.srsEaseFactor,
+            'srs_lapses': entry.srsLapses,
+            'correct_streak': entry.correctStreak,
+            'next_review_at': entry.nextReviewAt?.toUtc().toIso8601String(),
+            'last_reviewed_at': entry.lastReviewedAt?.toUtc().toIso8601String(),
+            'created_at': entry.createdAt.toUtc().toIso8601String(),
+          },
+      ];
+      await client
+          .from('vocab_entries')
+          .upsert(rows, onConflict: 'user_id,client_entry_id')
+          .timeout(const Duration(seconds: 12));
+    }
+
+    final existing = await client
+        .from('vocab_entries')
+        .select('client_entry_id')
+        .eq('user_id', userId)
+        .timeout(const Duration(seconds: 10));
+    final keepIds = {for (final entry in entries) entry.id};
+    final toDelete = <String>[
+      for (final row in existing)
+        if (!keepIds.contains(row['client_entry_id'] as String))
+          row['client_entry_id'] as String,
+    ];
+    if (toDelete.isNotEmpty) {
+      await client
+          .from('vocab_entries')
+          .delete()
+          .eq('user_id', userId)
+          .inFilter('client_entry_id', toDelete);
+    }
+  }
+
+  VocabEntry _fromRow(Map<String, dynamic> row) {
+    return VocabEntry(
+      id: row['client_entry_id'] as String,
+      text: row['text'] as String,
+      level: row['level'] as String,
+      kind: VocabularyKind.values.byName(row['kind'] as String),
+      sourceLanguage: VocabularyLanguage.fromCode(
+        row['source_language'] as String,
+      ),
+      translations: Map<String, String>.from(
+        row['translations'] as Map? ?? const {},
+      ),
+      reminderEveryMinutes:
+          (row['reminder_every_minutes'] as num?)?.toInt() ?? 0,
+      nextReminderAt: DateTime.tryParse(
+        row['next_reminder_at'] as String? ?? '',
+      )?.toLocal(),
+      createdAt:
+          DateTime.tryParse(row['created_at'] as String? ?? '')?.toLocal() ??
+          DateTime.fromMillisecondsSinceEpoch(0),
+      srsRepetitions: (row['srs_repetitions'] as num?)?.toInt() ?? 0,
+      srsIntervalMinutes: (row['srs_interval_minutes'] as num?)?.toInt() ?? 0,
+      srsEaseFactor: (row['srs_ease_factor'] as num?)?.toDouble() ?? 2.5,
+      srsLapses: (row['srs_lapses'] as num?)?.toInt() ?? 0,
+      correctStreak: (row['correct_streak'] as num?)?.toInt() ?? 0,
+      nextReviewAt: DateTime.tryParse(
+        row['next_review_at'] as String? ?? '',
+      )?.toLocal(),
+      lastReviewedAt: DateTime.tryParse(
+        row['last_reviewed_at'] as String? ?? '',
+      )?.toLocal(),
     );
   }
 

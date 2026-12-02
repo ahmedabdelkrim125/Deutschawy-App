@@ -2,11 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../core/const/app_colors.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/localization/main_strings.dart';
+import '../../../core/notifications/app_notification_item.dart';
+import '../../../core/notifications/firebase_notification_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../../vocabulary/data/models/vocab_entry.dart';
 import '../../vocabulary/logic/vocab_cubit.dart';
 import '../../vocabulary/logic/vocab_state.dart';
@@ -20,6 +24,7 @@ class NotificationsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.colors;
     final strings = context.strings;
+    final service = FirebaseNotificationService.instance;
 
     return Scaffold(
       backgroundColor: palette.background,
@@ -32,7 +37,7 @@ class NotificationsScreen extends StatelessWidget {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsets.fromLTRB(12.w, 12.h, 20.w, 14.h),
+                  padding: EdgeInsets.fromLTRB(12.w, 12.h, 20.w, 10.h),
                   child: Row(
                     children: [
                       BackButton(
@@ -56,6 +61,25 @@ class NotificationsScreen extends StatelessWidget {
                           ],
                         ),
                       ),
+                      IconButton(
+                        onPressed: () async {
+                          await service.sendTestNotification(
+                            localeCode: strings.code,
+                          );
+                          if (context.mounted) {
+                            AppSnackBar.show(
+                              context,
+                              strings.notificationsTestSent,
+                            );
+                          }
+                        },
+                        tooltip: strings.notificationsTestSend,
+                        icon: Icon(
+                          SolarIconsOutline.bolt,
+                          color: palette.accent,
+                          size: 21.r,
+                        ),
+                      ),
                       Container(
                         width: 42.r,
                         height: 42.r,
@@ -72,53 +96,111 @@ class NotificationsScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                Padding(
+                  padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 10.h),
+                  child: _FirebaseStatusStrip(
+                    isOnlinePushReady: service.isFirebaseReady,
+                  ),
+                ),
                 Expanded(
-                  child: BlocBuilder<VocabCubit, VocabState>(
-                    builder: (context, state) {
-                      final now = DateTime.now();
-                      final reminders =
-                          state.entries
-                              .where(
-                                (entry) =>
-                                    entry.reminderEveryMinutes > 0 &&
-                                    entry.nextReminderAt != null,
-                              )
-                              .toList()
-                            ..sort(
-                              (a, b) => _nextReminderAt(
-                                a,
-                                now,
-                              ).compareTo(_nextReminderAt(b, now)),
-                            );
+                  child: StreamBuilder<List<AppNotificationItem>>(
+                    initialData: service.currentInbox,
+                    stream: service.inboxStream,
+                    builder: (context, inboxSnap) {
+                      final inbox = inboxSnap.data ?? const [];
+                      return BlocBuilder<VocabCubit, VocabState>(
+                        builder: (context, state) {
+                          final now = DateTime.now();
+                          final reminders =
+                              state.entries
+                                  .where(
+                                    (entry) =>
+                                        entry.reminderEveryMinutes > 0 &&
+                                        entry.nextReminderAt != null,
+                                  )
+                                  .toList()
+                                ..sort(
+                                  (a, b) => _nextReminderAt(
+                                    a,
+                                    now,
+                                  ).compareTo(_nextReminderAt(b, now)),
+                                );
 
-                      if (state.loading && state.entries.isEmpty) {
-                        return Center(
-                          child: CircularProgressIndicator(
-                            color: palette.accent,
-                          ),
-                        );
-                      }
-                      if (reminders.isEmpty) {
-                        return _EmptyReminders(onOpenWords: onOpenWords);
-                      }
-
-                      return ListView(
-                        physics: const BouncingScrollPhysics(),
-                        padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 28.h),
-                        children: [
-                          for (var index = 0; index < reminders.length; index++)
-                            Padding(
-                              padding: EdgeInsets.only(bottom: 12.h),
-                              child: _ReminderCard(
-                                entry: reminders[index],
-                                nextReminderAt: _nextReminderAt(
-                                  reminders[index],
-                                  now,
-                                ),
-                                index: index,
+                          if (state.loading &&
+                              state.entries.isEmpty &&
+                              inbox.isEmpty) {
+                            return Center(
+                              child: CircularProgressIndicator(
+                                color: palette.accent,
                               ),
-                            ),
-                        ],
+                            );
+                          }
+                          if (reminders.isEmpty && inbox.isEmpty) {
+                            return _EmptyReminders(onOpenWords: onOpenWords);
+                          }
+
+                          return ListView(
+                            physics: const BouncingScrollPhysics(),
+                            padding: EdgeInsets.fromLTRB(20.w, 6.h, 20.w, 28.h),
+                            children: [
+                              if (inbox.isNotEmpty) ...[
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        strings.notificationsPushSection,
+                                        style: AppTextStyles.fieldLabel(
+                                          context,
+                                        ),
+                                      ),
+                                    ),
+                                    TextButton(
+                                      onPressed: service.markAllRead,
+                                      child: Text(
+                                        strings.notificationsMarkAllRead,
+                                        style: AppTextStyles.caption(context)
+                                            .copyWith(
+                                              color: palette.accent,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 6.h),
+                                for (var i = 0; i < inbox.length; i++)
+                                  Padding(
+                                    padding: EdgeInsets.only(bottom: 10.h),
+                                    child: _InboxCard(item: inbox[i]),
+                                  ),
+                                SizedBox(height: 12.h),
+                              ],
+                              if (reminders.isNotEmpty) ...[
+                                Text(
+                                  strings.notificationsVocabSection,
+                                  style: AppTextStyles.fieldLabel(context),
+                                ),
+                                SizedBox(height: 10.h),
+                                for (
+                                  var index = 0;
+                                  index < reminders.length;
+                                  index++
+                                )
+                                  Padding(
+                                    padding: EdgeInsets.only(bottom: 12.h),
+                                    child: _ReminderCard(
+                                      entry: reminders[index],
+                                      nextReminderAt: _nextReminderAt(
+                                        reminders[index],
+                                        now,
+                                      ),
+                                      index: index,
+                                    ),
+                                  ),
+                              ],
+                            ],
+                          );
+                        },
                       );
                     },
                   ),
@@ -139,6 +221,140 @@ class NotificationsScreen extends StatelessWidget {
       next = next.add(Duration(minutes: minutes * missedPeriods));
     }
     return next;
+  }
+}
+
+class _FirebaseStatusStrip extends StatelessWidget {
+  const _FirebaseStatusStrip({required this.isOnlinePushReady});
+
+  final bool isOnlinePushReady;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    final strings = context.strings;
+    final color = isOnlinePushReady ? AppColors.success : AppColors.goldDeep;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: .10),
+        borderRadius: BorderRadius.circular(14.r),
+        border: Border.all(color: color.withValues(alpha: .30)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 8.r,
+            height: 8.r,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              isOnlinePushReady
+                  ? strings.notificationsFirebaseOnline
+                  : strings.notificationsOfflineReady,
+              style: AppTextStyles.caption(
+                context,
+              ).copyWith(color: palette.text, fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InboxCard extends StatelessWidget {
+  const _InboxCard({required this.item});
+
+  final AppNotificationItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    final materialStrings = MaterialLocalizations.of(context);
+    final time = materialStrings.formatTimeOfDay(
+      TimeOfDay.fromDateTime(item.receivedAt),
+    );
+    final date = materialStrings.formatShortDate(item.receivedAt);
+
+    return Container(
+      padding: EdgeInsets.all(15.r),
+      decoration: BoxDecoration(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(
+          color: item.read
+              ? palette.border
+              : palette.accent.withValues(alpha: .45),
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40.r,
+            height: 40.r,
+            decoration: BoxDecoration(
+              color: palette.accent.withValues(alpha: .12),
+              borderRadius: BorderRadius.circular(12.r),
+            ),
+            child: Icon(
+              item.source == 'announcement'
+                  ? SolarIconsBold.speaker
+                  : SolarIconsBold.bellBing,
+              color: palette.accent,
+              size: 20.r,
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        item.title,
+                        style: AppTextStyles.fieldLabel(context),
+                      ),
+                    ),
+                    if (!item.read)
+                      Container(
+                        width: 8.r,
+                        height: 8.r,
+                        decoration: BoxDecoration(
+                          color: palette.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                  ],
+                ),
+                if (item.body.isNotEmpty) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    item.body,
+                    style: AppTextStyles.caption(
+                      context,
+                    ).copyWith(color: palette.textSecondary),
+                  ),
+                ],
+                SizedBox(height: 6.h),
+                Text(
+                  '$date · $time',
+                  style: AppTextStyles.caption(
+                    context,
+                  ).copyWith(fontSize: 10.sp, color: palette.hint),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

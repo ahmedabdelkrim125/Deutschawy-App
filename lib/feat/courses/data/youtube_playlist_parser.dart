@@ -5,6 +5,36 @@ import 'models/course_lesson.dart';
 class YoutubePlaylistParser {
   const YoutubePlaylistParser._();
 
+  static String? extractPlaylistTitle(String html) {
+    try {
+      final data = _decodeInitialData(html);
+      if (data is Map) {
+        final metaTitle = _findText(
+          data['metadata']?['playlistMetadataRenderer']?['title'],
+        );
+        if (metaTitle.isNotEmpty) return metaTitle;
+        final headerTitle = _findText(
+          data['header']?['playlistHeaderRenderer']?['title'],
+        );
+        if (headerTitle.isNotEmpty) return headerTitle;
+      }
+    } catch (_) {}
+
+    final titleMatch = RegExp(
+      r'<title>(.*?)</title>',
+      caseSensitive: false,
+      dotAll: true,
+    ).firstMatch(html);
+    if (titleMatch != null) {
+      final cleaned = titleMatch
+          .group(1)!
+          .replaceAll(RegExp(r'\s*-\s*YouTube\s*$', caseSensitive: false), '')
+          .trim();
+      if (cleaned.isNotEmpty) return cleaned;
+    }
+    return null;
+  }
+
   static List<CourseLesson> parse(String html) {
     final initialData = _decodeInitialData(html);
     final lessonsById = <String, CourseLesson>{};

@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../../core/const/app_colors.dart';
 import '../../../../core/const/app_images.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/home_strings.dart';
 import '../../../../core/localization/main_strings.dart';
+import '../../../../core/notifications/app_notification_item.dart';
+import '../../../../core/notifications/firebase_notification_service.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
 import '../../../vocabulary/logic/vocab_cubit.dart';
@@ -74,38 +77,48 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = context.strings;
     final palette = context.colors;
+    final notifService = FirebaseNotificationService.instance;
 
     return BlocBuilder<HomeCubit, HomeState>(
-      buildWhen: (a, b) => a.data.name != b.data.name,
       builder: (context, state) {
         final name = state.data.name.isEmpty
             ? strings.defaultName
             : state.data.name;
+        final streak = state.data.streakAt(DateTime.now());
 
         return Padding(
-          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 18.h),
+          padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 16.h),
           child: Row(
             children: [
-              Container(
-                width: 56.r,
-                height: 56.r,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: palette.accent.withValues(alpha: .10),
-                  border: Border.all(
-                    color: palette.accent.withValues(alpha: .2),
+              GestureDetector(
+                onTap: () => _editName(context, state.data.name),
+                child: Container(
+                  width: 54.r,
+                  height: 54.r,
+                  padding: EdgeInsets.all(2.5.r),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [AppColors.red, AppColors.gold],
+                    ),
                   ),
-                ),
-                child: ClipOval(
-                  child: Image.asset(
-                    AppImages.homeAvatar,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) => Center(
-                      child: Text(
-                        name.substring(0, 1).toUpperCase(),
-                        style: AppTextStyles.onboardingTitle(
-                          context,
-                        ).copyWith(color: palette.accent, fontSize: 23.sp),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: palette.card,
+                    ),
+                    child: ClipOval(
+                      child: Image.asset(
+                        AppImages.homeAvatar,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Center(
+                          child: Text(
+                            name.substring(0, 1).toUpperCase(),
+                            style: AppTextStyles.onboardingTitle(
+                              context,
+                            ).copyWith(color: palette.accent, fontSize: 22.sp),
+                          ),
+                        ),
                       ),
                     ),
                   ),
@@ -125,7 +138,7 @@ class HomeHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.onboardingTitle(
                           context,
-                        ).copyWith(fontSize: 24.sp),
+                        ).copyWith(fontSize: 22.sp),
                       ),
                       SizedBox(height: 2.h),
                       Text(
@@ -134,90 +147,130 @@ class HomeHeader extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: AppTextStyles.caption(
                           context,
-                        ).copyWith(fontSize: 14.sp),
+                        ).copyWith(fontSize: 13.sp),
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(width: 6.w),
-              BlocBuilder<VocabCubit, VocabState>(
-                buildWhen: (previous, current) =>
-                    previous.entries.length != current.entries.length,
-                builder: (context, vocabState) {
-                  final reminderCount = vocabState.entries
-                      .where(
-                        (entry) =>
-                            entry.reminderEveryDays > 0 &&
-                            entry.nextReminderAt != null,
-                      )
-                      .length;
-                  return Stack(
-                    clipBehavior: Clip.none,
+              SizedBox(width: 8.w),
+              if (streak > 0) ...[
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFF7A3D).withValues(alpha: .12),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: const Color(0xFFFF7A3D).withValues(alpha: .30),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      Container(
-                        width: 44.r,
-                        height: 44.r,
-                        decoration: BoxDecoration(
-                          color: palette.card,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: palette.border),
-                        ),
-                        child: IconButton(
-                          onPressed: onNotificationsTap,
-                          tooltip: strings.notificationsTitle,
-                          padding: EdgeInsets.zero,
-                          icon: Icon(
-                            SolarIconsOutline.bell,
-                            color: palette.text,
-                            size: 22.r,
-                          ),
+                      Icon(
+                        SolarIconsBold.fire,
+                        size: 15.r,
+                        color: const Color(0xFFFF7A3D),
+                      ),
+                      SizedBox(width: 4.w),
+                      Text(
+                        strings.n(streak),
+                        style: AppTextStyles.caption(context).copyWith(
+                          color: const Color(0xFFFF7A3D),
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      if (reminderCount > 0)
-                        PositionedDirectional(
-                          top: -3.r,
-                          end: -3.r,
-                          child: Container(
-                            constraints: BoxConstraints(
-                              minWidth: 18.r,
-                              minHeight: 18.r,
-                            ),
-                            padding: EdgeInsets.symmetric(horizontal: 4.w),
+                    ],
+                  ),
+                ),
+                SizedBox(width: 8.w),
+              ],
+              StreamBuilder<List<AppNotificationItem>>(
+                initialData: notifService.currentInbox,
+                stream: notifService.inboxStream,
+                builder: (context, inboxSnap) {
+                  final unreadPush = (inboxSnap.data ?? const [])
+                      .where((item) => !item.read)
+                      .length;
+                  return BlocBuilder<VocabCubit, VocabState>(
+                    buildWhen: (previous, current) =>
+                        previous.entries.length != current.entries.length,
+                    builder: (context, vocabState) {
+                      final reminderCount = vocabState.entries
+                          .where(
+                            (entry) =>
+                                entry.reminderEveryMinutes > 0 &&
+                                entry.nextReminderAt != null,
+                          )
+                          .length;
+                      final totalBadge = reminderCount + unreadPush;
+                      return Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Container(
+                            width: 44.r,
+                            height: 44.r,
                             decoration: BoxDecoration(
-                              color: palette.accent,
-                              shape: BoxShape.rectangle,
-                              borderRadius: BorderRadius.circular(20.r),
-                              border: Border.all(
-                                color: palette.background,
-                                width: 1.5,
-                              ),
+                              color: palette.card,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: palette.border),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: .04),
+                                  blurRadius: 10.r,
+                                  offset: Offset(0, 3.h),
+                                ),
+                              ],
                             ),
-                            alignment: Alignment.center,
-                            child: Text(
-                              reminderCount > 9 ? '9+' : '$reminderCount',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 9.sp,
-                                fontWeight: FontWeight.w700,
-                                height: 1,
+                            child: IconButton(
+                              onPressed: onNotificationsTap,
+                              tooltip: strings.notificationsTitle,
+                              padding: EdgeInsets.zero,
+                              icon: Icon(
+                                SolarIconsOutline.bell,
+                                color: palette.text,
+                                size: 21.r,
                               ),
                             ),
                           ),
-                        ),
-                    ],
+                          if (totalBadge > 0)
+                            PositionedDirectional(
+                              top: -3.r,
+                              end: -3.r,
+                              child: Container(
+                                constraints: BoxConstraints(
+                                  minWidth: 19.r,
+                                  minHeight: 19.r,
+                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 4.w),
+                                decoration: BoxDecoration(
+                                  color: palette.accent,
+                                  borderRadius: BorderRadius.circular(20.r),
+                                  border: Border.all(
+                                    color: palette.background,
+                                    width: 1.6,
+                                  ),
+                                ),
+                                alignment: Alignment.center,
+                                child: Text(
+                                  totalBadge > 9 ? '9+' : '$totalBadge',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 9.sp,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
                   );
                 },
-              ),
-              SizedBox(width: 6.w),
-              Opacity(
-                opacity: .8,
-                child: Image.asset(
-                  AppImages.homeTower,
-                  width: 48.r,
-                  height: 60.r,
-                  fit: BoxFit.contain,
-                ),
               ),
             ],
           ),

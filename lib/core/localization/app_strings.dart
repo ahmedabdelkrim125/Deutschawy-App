@@ -93,6 +93,31 @@ class AppStrings {
   String get homeTitle => _t('homeTitle');
   String get homeWelcome => _t('homeWelcome');
 
+  String get otpResent => _t('otpResent');
+  String get otpInvalidOrExpired => _t('otpInvalidOrExpired');
+  String get invalidCredentials => _t('invalidCredentials');
+  String get emailNotConfirmed => _t('emailNotConfirmed');
+  String get emailAlreadyInUse => _t('emailAlreadyInUse');
+  String get rateLimitExceeded => _t('rateLimitExceeded');
+  String get networkError => _t('networkError');
+  String get authGenericError => _t('authGenericError');
+  String get resetPasswordTitle => _t('resetPasswordTitle');
+  String get resetPasswordSubtitle => _t('resetPasswordSubtitle');
+  String get newPassword => _t('newPassword');
+  String get newPasswordHint => _t('newPasswordHint');
+  String get updatePassword => _t('updatePassword');
+  String get passwordUpdated => _t('passwordUpdated');
+  String get sendCode => _t('sendCode');
+  String get accountSectionTitle => _t('accountSectionTitle');
+  String get signedInAs => _t('signedInAs');
+  String get cloudSynced => _t('cloudSynced');
+  String get signOut => _t('signOut');
+  String get signOutConfirmTitle => _t('signOutConfirmTitle');
+  String get signOutConfirmMessage => _t('signOutConfirmMessage');
+  String get signOutAllDevices => _t('signOutAllDevices');
+  String get syncNow => _t('syncNow');
+  String get syncSuccess => _t('syncSuccess');
+
   static const Map<String, Map<String, String>> _values = {
     'ar': {
       'appNamePrefix': 'دويتش',
@@ -158,6 +183,30 @@ class AppStrings {
       'startLearning': 'يلا نتعلم',
       'homeTitle': 'الرئيسية',
       'homeWelcome': 'أهلا بيك في دويتشاوي، هنجهز كورساتك هنا قريب.',
+      'otpResent': 'تم إرسال كود تأكيد جديد من 6 أرقام إلى بريدك.',
+      'otpInvalidOrExpired': 'الكود غير صحيح أو انتهت صلاحيته. جرّب مرة تانية.',
+      'invalidCredentials': 'البريد الإلكتروني أو كلمة السر غير صحيحة.',
+      'emailNotConfirmed': 'حسابك محتاج تأكيد بالكود اللي وصلك على الإيميل.',
+      'emailAlreadyInUse': 'البريد الإلكتروني مسجل بالفعل. سجّل دخولك.',
+      'rateLimitExceeded': 'بعتّ طلبات كتير، استنى شوية وحاول تاني.',
+      'networkError': 'تعذر الاتصال بالخادم، اتأكد من الإنترنت.',
+      'authGenericError': 'حصلت مشكلة غير متوقعة، حاول مرة تانية.',
+      'resetPasswordTitle': 'كلمة سر جديدة',
+      'resetPasswordSubtitle': 'دخل كود الـ 6 أرقام اللي وصلك على بريدك واختر كلمة سر جديدة.',
+      'newPassword': 'كلمة السر الجديدة',
+      'newPasswordHint': 'اكتب كلمة السر الجديدة',
+      'updatePassword': 'تحديث كلمة السر',
+      'passwordUpdated': 'تم تحديث كلمة السر بنجاح، تقدر تسجل دخولك دلوقتي.',
+      'sendCode': 'ابعتلي الكود',
+      'accountSectionTitle': 'الحساب والأمان',
+      'signedInAs': 'مسجل الدخول بحساب',
+      'cloudSynced': 'بياناتك محفوظة ومزامنة بأمان على السحابة',
+      'signOut': 'تسجيل الخروج',
+      'signOutConfirmTitle': 'تسجيل الخروج؟',
+      'signOutConfirmMessage': 'تقدر ترجع تدخل في أي وقت وكل بياناتك محفوظة في حسابك.',
+      'signOutAllDevices': 'تسجيل الخروج من كل الأجهزة',
+      'syncNow': 'مزامنة البيانات الآن',
+      'syncSuccess': 'تمت مزامنة بياناتك مع السحابة بنجاح.',
     },
     'en': {
       'appNamePrefix': 'Deutsch',
@@ -225,6 +274,32 @@ class AppStrings {
       'homeTitle': 'Home',
       'homeWelcome':
           'Welcome to Deutschawy. Your courses will be set up here soon.',
+      'otpResent': 'A new 6-digit verification code was sent to your email.',
+      'otpInvalidOrExpired': 'Invalid or expired 6-digit code. Please try again.',
+      'invalidCredentials': 'Incorrect email or password.',
+      'emailNotConfirmed': 'Please verify your account using the 6-digit email code.',
+      'emailAlreadyInUse': 'An account with this email already exists. Please log in.',
+      'rateLimitExceeded': 'Too many attempts. Please wait a moment and try again.',
+      'networkError': 'Connection failed. Check your internet and try again.',
+      'authGenericError': 'Something went wrong. Please try again.',
+      'resetPasswordTitle': 'Choose new password',
+      'resetPasswordSubtitle':
+          'Enter the 6-digit code sent to your email and set a new password.',
+      'newPassword': 'New password',
+      'newPasswordHint': 'Enter your new password',
+      'updatePassword': 'Update password',
+      'passwordUpdated': 'Password updated successfully. You can now log in.',
+      'sendCode': 'Send code',
+      'accountSectionTitle': 'Account & Security',
+      'signedInAs': 'Signed in as',
+      'cloudSynced': 'Your progress is securely synced to your account',
+      'signOut': 'Sign out',
+      'signOutConfirmTitle': 'Sign out?',
+      'signOutConfirmMessage':
+          'Your courses, words, and progress remain safely saved in your account.',
+      'signOutAllDevices': 'Sign out from all devices',
+      'syncNow': 'Sync now',
+      'syncSuccess': 'Your data is synced with the cloud.',
     },
     'de': {
       'appNamePrefix': 'Deutsch',
@@ -293,6 +368,39 @@ class AppStrings {
       'homeTitle': 'Start',
       'homeWelcome':
           'Willkommen bei Deutschawy. Hier richten wir bald deine Kurse ein.',
+      'otpResent': 'Ein neuer 6-stelliger Code wurde an deine E-Mail gesendet.',
+      'otpInvalidOrExpired':
+          'Der 6-stellige Code ist ungültig oder abgelaufen. Bitte erneut versuchen.',
+      'invalidCredentials': 'E-Mail oder Passwort ist falsch.',
+      'emailNotConfirmed':
+          'Bitte bestätige dein Konto zuerst mit dem 6-stelligen Code.',
+      'emailAlreadyInUse':
+          'Ein Konto mit dieser E-Mail existiert bereits. Bitte melde dich an.',
+      'rateLimitExceeded':
+          'Zu viele Versuche. Bitte warte kurz und versuche es erneut.',
+      'networkError':
+          'Verbindung fehlgeschlagen. Prüfe dein Internet und versuche es erneut.',
+      'authGenericError':
+          'Etwas ist schiefgelaufen. Bitte versuche es erneut.',
+      'resetPasswordTitle': 'Neues Passwort wählen',
+      'resetPasswordSubtitle':
+          'Gib den 6-stelligen Code aus deiner E-Mail ein und wähle ein neues Passwort.',
+      'newPassword': 'Neues Passwort',
+      'newPasswordHint': 'Neues Passwort eingeben',
+      'updatePassword': 'Passwort aktualisieren',
+      'passwordUpdated':
+          'Passwort erfolgreich aktualisiert. Du kannst dich jetzt anmelden.',
+      'sendCode': 'Code senden',
+      'accountSectionTitle': 'Konto & Sicherheit',
+      'signedInAs': 'Angemeldet als',
+      'cloudSynced': 'Dein Fortschritt wird sicher in deinem Konto gespeichert',
+      'signOut': 'Abmelden',
+      'signOutConfirmTitle': 'Abmelden?',
+      'signOutConfirmMessage':
+          'Deine Kurse, Wörter und Fortschritte bleiben sicher in deinem Konto gespeichert.',
+      'signOutAllDevices': 'Auf allen Geräten abmelden',
+      'syncNow': 'Jetzt synchronisieren',
+      'syncSuccess': 'Deine Daten wurden mit der Cloud synchronisiert.',
     },
   };
 }

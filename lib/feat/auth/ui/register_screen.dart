@@ -8,8 +8,11 @@ import '../../../core/routes/app_routes.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/fade_slide_in.dart';
+import '../data/auth_service.dart';
+import 'widgets/account_created_dialog.dart';
 import 'widgets/auth_scaffold.dart';
 import 'widgets/auth_switch_prompt.dart';
 import 'widgets/password_strength_bar.dart';
@@ -27,6 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _email = TextEditingController();
   final TextEditingController _password = TextEditingController();
   final TextEditingController _confirm = TextEditingController();
+  bool _loading = false;
 
   @override
   void dispose() {
@@ -37,16 +41,49 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
+    if (_loading) return;
     FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) {
       HapticFeedback.mediumImpact();
       return;
     }
     HapticFeedback.lightImpact();
-    Navigator.of(
-      context,
-    ).pushNamed(AppRoutes.otp, arguments: _email.text.trim());
+    final strings = context.strings;
+    final fullName = _name.text.trim();
+    final email = _email.text.trim();
+    setState(() => _loading = true);
+    try {
+      final res = await AuthService.instance.signUpWithEmail(
+        fullName: fullName,
+        email: email,
+        password: _password.text,
+        strings: strings,
+      );
+      if (!mounted) return;
+      if (res.session != null) {
+        await showAccountCreatedDialog(
+          context,
+          onContinue: () => Navigator.of(
+            context,
+          ).pushNamedAndRemoveUntil(AppRoutes.home, (route) => false),
+        );
+      } else {
+        Navigator.of(context).pushNamed(
+          AppRoutes.otp,
+          arguments: OtpScreenArgs(
+            email: email,
+            fullName: fullName,
+            mode: OtpVerificationMode.signup,
+          ),
+        );
+      }
+    } on AuthFailure catch (error) {
+      if (!mounted) return;
+      AppSnackBar.show(context, error.message);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
   }
 
   @override
@@ -128,6 +165,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           index: 6,
           child: AppButton(
             label: strings.createAccount,
+            isLoading: _loading,
             onPressed: _submit,
             showShadow: Theme.of(context).brightness == Brightness.light,
           ),

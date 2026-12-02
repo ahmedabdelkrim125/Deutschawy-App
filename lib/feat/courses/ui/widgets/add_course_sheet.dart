@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../../core/const/app_colors.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
 import '../../../../core/widgets/app_snackbar.dart';
+import '../../data/course_smart_organizer.dart';
+import '../../data/repo/courses_repo.dart';
 import '../../data/youtube_course_url.dart';
 import '../../logic/courses_cubit.dart';
 import '../../logic/courses_state.dart';
@@ -23,6 +27,12 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
   final _nameController = TextEditingController();
   final _urlController = TextEditingController();
 
+  CourseImportPreview? _preview;
+  String? _analyzedUrl;
+  String? _analyzeError;
+  bool _analyzing = false;
+  bool _smartSplit = true;
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -30,13 +40,70 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
     super.dispose();
   }
 
+  Future<void> _pasteFromClipboard() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text?.trim() ?? '';
+    if (text.isEmpty || !mounted) return;
+    _urlController.text = text;
+    if (YoutubeCourseUrl.tryParseSmart(text) != null) {
+      await _analyze();
+    }
+  }
+
+  Future<void> _analyze() async {
+    final url = _urlController.text.trim();
+    if (YoutubeCourseUrl.tryParseSmart(url) == null) {
+      _formKey.currentState?.validate();
+      return;
+    }
+    setState(() {
+      _analyzing = true;
+      _analyzeError = null;
+    });
+    try {
+      final preview = await context.read<CoursesCubit>().analyzeCourseUrl(url);
+      if (!mounted) return;
+      if (_nameController.text.trim().isEmpty &&
+          preview.detectedTitle.isNotEmpty) {
+        _nameController.text = preview.detectedTitle;
+      }
+      setState(() {
+        _preview = preview;
+        _analyzedUrl = url;
+        _analyzing = false;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _analyzing = false;
+        _analyzeError = error.toString();
+      });
+    }
+  }
+
   Future<void> _save() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    final cubit = context.read<CoursesCubit>();
+    final strings = CourseStrings.of(context);
+    final url = _urlController.text.trim();
+    final title = _nameController.text.trim();
+
     try {
-      await context.read<CoursesCubit>().addCourse(
-        title: _nameController.text.trim(),
-        url: _urlController.text.trim(),
-      );
+      if (_preview != null && _analyzedUrl == url) {
+        await cubit.addAnalyzedCourse(
+          title: title,
+          preview: _preview!,
+          smartSplit: _smartSplit,
+          localeCode: strings.code,
+        );
+      } else {
+        await cubit.addCourse(
+          title: title,
+          url: url,
+          smartSplit: _smartSplit,
+          localeCode: strings.code,
+        );
+      }
       if (mounted) Navigator.of(context).pop();
     } catch (error) {
       if (!mounted) return;
@@ -51,9 +118,19 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
 
     return BlocBuilder<CoursesCubit, CoursesState>(
       builder: (context, state) {
+        final preview = _preview;
+        final organized = preview == null
+            ? null
+            : CourseSmartOrganizer.organize(
+                rawLessons: preview.lessons,
+                localeCode: strings.code,
+                playlistUrl: preview.playlistUrl,
+                smartSplit: _smartSplit,
+              );
+
         return ConstrainedBox(
           constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * .9,
+            maxHeight: MediaQuery.sizeOf(context).height * .92,
           ),
           child: Padding(
             padding: EdgeInsets.fromLTRB(
@@ -79,7 +156,7 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                         ),
                       ),
                     ),
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 18.h),
                     Row(
                       children: [
                         Container(
@@ -124,59 +201,113 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 22.h),
-                    _CourseTextField(
-                      label: strings.courseName,
-                      hint: strings.courseNameHint,
-                      icon: SolarIconsOutline.bookBookmark,
-                      controller: _nameController,
-                      validator: (value) => (value ?? '').trim().isEmpty
-                          ? strings.courseName
-                          : null,
-                    ),
-                    SizedBox(height: 14.h),
+                    SizedBox(height: 18.h),
                     _CourseTextField(
                       label: strings.youtubeUrl,
                       hint: strings.youtubeUrlHint,
-                      icon: SolarIconsOutline.videoLibrary,
+                      icon: Icons.link_rounded,
                       controller: _urlController,
                       keyboardType: TextInputType.url,
+                      onChanged: (value) {
+                        if (_preview != null && value.trim() != _analyzedUrl) {
+                          setState(() => _preview = null);
+                        }
+                      },
+                      suffix: TextButton(
+                        onPressed: _pasteFromClipboard,
+                        child: Text(
+                          strings.pasteLink,
+                          style: AppTextStyles.caption(context).copyWith(
+                            color: palette.accent,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
                       validator: (value) =>
-                          YoutubeCourseUrl.tryParse(value ?? '') == null
+                          YoutubeCourseUrl.tryParseSmart(value ?? '') == null
                           ? strings.youtubeUrl
                           : null,
                     ),
                     SizedBox(height: 10.h),
-                    Container(
-                      padding: EdgeInsets.all(12.r),
-                      decoration: BoxDecoration(
-                        color: palette.accent.withValues(alpha: .07),
-                        borderRadius: BorderRadius.circular(14.r),
+                    OutlinedButton.icon(
+                      onPressed: _analyzing || state.saving ? null : _analyze,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: palette.accent,
+                        side: BorderSide(
+                          color: palette.accent.withValues(alpha: .42),
+                        ),
+                        padding: EdgeInsets.symmetric(vertical: 11.h),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
                       ),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Icon(
-                            SolarIconsOutline.infoCircle,
-                            color: palette.accent,
-                            size: 18.r,
-                          ),
-                          SizedBox(width: 8.w),
-                          Expanded(
-                            child: Text(
-                              strings.youtubeHint,
-                              style: AppTextStyles.caption(
-                                context,
-                              ).copyWith(color: palette.textSecondary),
-                            ),
-                          ),
-                        ],
+                      icon: _analyzing
+                          ? SizedBox(
+                              width: 16.r,
+                              height: 16.r,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: palette.accent,
+                              ),
+                            )
+                          : Icon(SolarIconsOutline.stars, size: 18.r),
+                      label: Text(
+                        _analyzing
+                            ? strings.analyzingLink
+                            : strings.analyzeLink,
                       ),
                     ),
+                    SizedBox(height: 12.h),
+                    _CourseTextField(
+                      label: strings.courseNameOptional,
+                      hint: strings.courseNameHint,
+                      icon: SolarIconsOutline.bookBookmark,
+                      controller: _nameController,
+                      validator: (_) => null,
+                    ),
+                    if (organized != null && preview != null) ...[
+                      SizedBox(height: 14.h),
+                      _SmartPreviewCard(
+                        preview: preview,
+                        organized: organized,
+                        smartSplit: _smartSplit,
+                        strings: strings,
+                        onSmartSplitChanged: (value) =>
+                            setState(() => _smartSplit = value),
+                      ),
+                    ] else ...[
+                      SizedBox(height: 10.h),
+                      Container(
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          color: palette.accent.withValues(alpha: .07),
+                          borderRadius: BorderRadius.circular(14.r),
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Icon(
+                              SolarIconsOutline.infoCircle,
+                              color: palette.accent,
+                              size: 18.r,
+                            ),
+                            SizedBox(width: 8.w),
+                            Expanded(
+                              child: Text(
+                                strings.youtubeHint,
+                                style: AppTextStyles.caption(
+                                  context,
+                                ).copyWith(color: palette.textSecondary),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                     AnimatedSize(
                       duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOutCubic,
-                      child: state.error == null
+                      child: (_analyzeError ?? state.error) == null
                           ? const SizedBox.shrink()
                           : Container(
                               width: double.infinity,
@@ -190,18 +321,18 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                                 ),
                               ),
                               child: Text(
-                                state.error!,
+                                _analyzeError ?? state.error!,
                                 style: AppTextStyles.caption(
                                   context,
                                 ).copyWith(color: palette.error),
                               ),
                             ),
                     ),
-                    SizedBox(height: 18.h),
+                    SizedBox(height: 16.h),
                     SizedBox(
                       height: 52.h,
                       child: FilledButton(
-                        onPressed: state.saving ? null : _save,
+                        onPressed: state.saving || _analyzing ? null : _save,
                         style: FilledButton.styleFrom(
                           backgroundColor: palette.accent,
                           foregroundColor: Colors.white,
@@ -260,6 +391,111 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
   }
 }
 
+class _SmartPreviewCard extends StatelessWidget {
+  const _SmartPreviewCard({
+    required this.preview,
+    required this.organized,
+    required this.smartSplit,
+    required this.strings,
+    required this.onSmartSplitChanged,
+  });
+
+  final CourseImportPreview preview;
+  final CourseOrganizationResult organized;
+  final bool smartSplit;
+  final CourseStrings strings;
+  final ValueChanged<bool> onSmartSplitChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+    final totalHours = (preview.totalDurationSeconds / 3600).toStringAsFixed(1);
+
+    return Container(
+      padding: EdgeInsets.all(14.r),
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.circular(18.r),
+        border: Border.all(color: AppColors.success.withValues(alpha: .40)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                SolarIconsBold.checkCircle,
+                color: AppColors.success,
+                size: 19.r,
+              ),
+              SizedBox(width: 8.w),
+              Expanded(
+                child: Text(
+                  '${organized.lessons.length} ${strings.lessons} · $totalHours ${strings.hours}',
+                  style: AppTextStyles.fieldLabel(
+                    context,
+                  ).copyWith(color: AppColors.success, fontSize: 13.sp),
+                ),
+              ),
+            ],
+          ),
+          if (organized.lessons.length > 1) ...[
+            SizedBox(height: 8.h),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              value: smartSplit,
+              activeTrackColor: palette.accent,
+              onChanged: onSmartSplitChanged,
+              title: Text(
+                strings.smartSplitTitle,
+                style: AppTextStyles.fieldLabel(
+                  context,
+                ).copyWith(fontSize: 13.sp),
+              ),
+              subtitle: Text(
+                strings.smartSplitHint,
+                style: AppTextStyles.caption(
+                  context,
+                ).copyWith(fontSize: 11.sp),
+              ),
+            ),
+          ],
+          SizedBox(height: 6.h),
+          Text(
+            strings.previewStages,
+            style: AppTextStyles.caption(
+              context,
+            ).copyWith(fontWeight: FontWeight.w700),
+          ),
+          SizedBox(height: 6.h),
+          Wrap(
+            spacing: 6.w,
+            runSpacing: 6.h,
+            children: [
+              for (final level in organized.levels)
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+                  decoration: BoxDecoration(
+                    color: palette.card,
+                    borderRadius: BorderRadius.circular(10.r),
+                    border: Border.all(color: palette.border),
+                  ),
+                  child: Text(
+                    '${level.title} (${level.lessons.length})',
+                    style: AppTextStyles.caption(
+                      context,
+                    ).copyWith(fontSize: 11.sp, fontWeight: FontWeight.w600),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _CourseTextField extends StatelessWidget {
   const _CourseTextField({
     required this.label,
@@ -268,6 +504,8 @@ class _CourseTextField extends StatelessWidget {
     required this.controller,
     required this.validator,
     this.keyboardType,
+    this.onChanged,
+    this.suffix,
   });
 
   final String label;
@@ -276,6 +514,8 @@ class _CourseTextField extends StatelessWidget {
   final TextEditingController controller;
   final String? Function(String?) validator;
   final TextInputType? keyboardType;
+  final ValueChanged<String>? onChanged;
+  final Widget? suffix;
 
   @override
   Widget build(BuildContext context) {
@@ -286,11 +526,13 @@ class _CourseTextField extends StatelessWidget {
       textDirection: TextDirection.ltr,
       textAlign: TextAlign.start,
       validator: validator,
+      onChanged: onChanged,
       style: AppTextStyles.fieldText(context),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
         prefixIcon: Icon(icon, color: palette.textSecondary, size: 21.r),
+        suffixIcon: suffix,
         filled: true,
         fillColor: palette.fieldFill,
         border: OutlineInputBorder(

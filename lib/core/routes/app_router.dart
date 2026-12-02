@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../feat/auth/data/auth_service.dart';
 import '../../feat/auth/ui/auth_screen.dart';
 import '../../feat/auth/ui/forget_password_screen.dart';
 import '../../feat/auth/ui/login_screen.dart';
@@ -25,8 +26,16 @@ class AppRouter {
       case AppRoutes.forgetPassword:
         return _slideFade(const ForgetPasswordScreen(), settings);
       case AppRoutes.otp:
+        final args = settings.arguments;
+        final otpArgs = args is OtpScreenArgs
+            ? args
+            : OtpScreenArgs(email: args as String? ?? '');
         return _slideFade(
-          OtpScreen(email: settings.arguments as String? ?? ''),
+          OtpScreen(
+            email: otpArgs.email,
+            fullName: otpArgs.fullName,
+            mode: otpArgs.mode,
+          ),
           settings,
         );
       case AppRoutes.home:

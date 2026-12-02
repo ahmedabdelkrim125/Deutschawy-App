@@ -76,6 +76,32 @@ extension MainStrings on AppStrings {
   String get profileFeedbackSetup => _m('profileFeedbackSetup');
   String get profileFeedbackNotSent => _m('profileFeedbackNotSent');
   String get profileEditName => _m('profileEditName');
+  String get notificationsTestSend => _m('notificationsTestSend');
+  String get notificationsTestSent => _m('notificationsTestSent');
+  String get notificationsFirebaseOnline => _m('notificationsFirebaseOnline');
+  String get notificationsOfflineReady => _m('notificationsOfflineReady');
+  String get notificationsPushSection => _m('notificationsPushSection');
+  String get notificationsVocabSection => _m('notificationsVocabSection');
+  String get notificationsMarkAllRead => _m('notificationsMarkAllRead');
+  String get profileNotificationsSection => _m('profileNotificationsSection');
+  String get profilePushTitle => _m('profilePushTitle');
+  String get profilePushHint => _m('profilePushHint');
+  String get profileDailyReminder => _m('profileDailyReminder');
+  String get profileDailyReminderHint => _m('profileDailyReminderHint');
+  String get profileTestNotif => _m('profileTestNotif');
+  String get profileMasteryTitle => _m('profileMasteryTitle');
+  String get profileMasteredWords => _m('profileMasteredWords');
+  String get profileDueWords => _m('profileDueWords');
+  String get profileFeedbackRate => _m('profileFeedbackRate');
+  String get profileFeedbackPlaceholder => _m('profileFeedbackPlaceholder');
+  String get profileFeedbackSend => _m('profileFeedbackSend');
+  String get profileFeedbackSent => _m('profileFeedbackSent');
+  String get profileFeedbackQueued => _m('profileFeedbackQueued');
+  String get homeAnkiDueTitle => _m('homeAnkiDueTitle');
+  String get homeAnkiAllCaughtUp => _m('homeAnkiAllCaughtUp');
+  String homeAnkiDueSub(int count) =>
+      _m('homeAnkiDueSub').replaceAll('{n}', count.toString());
+  String get homeWeeklyPulse => _m('homeWeeklyPulse');
 
   String get opportunitiesTitle => _m('opportunitiesTitle');
   String get opportunitiesSubtitle => _m('opportunitiesSubtitle');
@@ -183,6 +209,31 @@ const Map<String, Map<String, String>> _mainValues = {
     'profileFeedbackNotSent':
         'إرسال الملاحظات غير متاح حاليًا. اربط Firebase أولًا، ولم يتم إرسال أي شيء.',
     'profileEditName': 'تعديل الاسم',
+    'notificationsTestSend': 'جرّب إشعار الآن',
+    'notificationsTestSent': 'تم إرسال إشعار تجريبي إلى شريط الإشعارات.',
+    'notificationsFirebaseOnline': 'التنبيهات مفعّلة وتصلك في شريط الإشعارات',
+    'notificationsOfflineReady': 'تذكيرات المراجعة مفعّلة وتصلك في موعدها',
+    'notificationsPushSection': 'التنبيهات والتحديثات',
+    'notificationsVocabSection': 'تذكيرات مراجعة الكلمات',
+    'notificationsMarkAllRead': 'تحديد الكل كمقروء',
+    'profileNotificationsSection': 'الإشعارات والتذكير',
+    'profilePushTitle': 'تنبيهات الدروس والتحديثات',
+    'profilePushHint': 'استقبل تنبيهات المراجعة والمزايا الجديدة أعلى الشاشة',
+    'profileDailyReminder': 'تذكير المذاكرة اليومي',
+    'profileDailyReminderHint': 'يصلك إشعار تذكير يومي في الوقت اللي تختاره',
+    'profileTestNotif': 'جرّب الإشعار الآن',
+    'profileMasteryTitle': 'مستوى حفظ كلماتك (Anki)',
+    'profileMasteredWords': 'متقن',
+    'profileDueWords': 'مستحق للمراجعة',
+    'profileFeedbackRate': 'تقييمك للتطبيق',
+    'profileFeedbackPlaceholder': 'اكتب اقتراحك أو ملاحظتك هنا...',
+    'profileFeedbackSend': 'إرسال الملاحظة',
+    'profileFeedbackSent': 'شكرًا لك! تم إرسال ملاحظتك بنجاح.',
+    'profileFeedbackQueued': 'تم حفظ ملاحظتك وسيتم إرسالها تلقائيًا عند توفر الإنترنت.',
+    'homeAnkiDueTitle': 'مراجعة Anki',
+    'homeAnkiAllCaughtUp': 'ممتاز! مفيش كلمات متأخرة',
+    'homeAnkiDueSub': '{n} كلمة مستحقة الآن',
+    'homeWeeklyPulse': 'نشاط الأسبوع',
     'comingSoon': 'هتتضاف قريب',
     'opportunitiesTitle': 'فرص الأوسبيلدونغ والشغل',
     'opportunitiesSubtitle':
@@ -245,6 +296,31 @@ const Map<String, Map<String, String>> _mainValues = {
     'profileFeedbackNotSent':
         'Feedback cannot be submitted yet. Connect Firebase first; nothing was sent.',
     'profileEditName': 'Edit name',
+    'notificationsTestSend': 'Send test notification',
+    'notificationsTestSent': 'Test notification sent to your shade.',
+    'notificationsFirebaseOnline': 'Notifications are active and ready',
+    'notificationsOfflineReady': 'Word and review reminders are active',
+    'notificationsPushSection': 'Alerts & Updates',
+    'notificationsVocabSection': 'Vocabulary Review Reminders',
+    'notificationsMarkAllRead': 'Mark all read',
+    'profileNotificationsSection': 'Notifications & Reminders',
+    'profilePushTitle': 'Lesson & Update Alerts',
+    'profilePushHint': 'Receive reminders and new updates in your notification shade',
+    'profileDailyReminder': 'Daily Study Reminder',
+    'profileDailyReminderHint': 'Daily reminder notification at your chosen time',
+    'profileTestNotif': 'Try notification now',
+    'profileMasteryTitle': 'Vocabulary Mastery (Anki)',
+    'profileMasteredWords': 'Mastered',
+    'profileDueWords': 'Due now',
+    'profileFeedbackRate': 'Rate your experience',
+    'profileFeedbackPlaceholder': 'Write your suggestion or feedback...',
+    'profileFeedbackSend': 'Send Feedback',
+    'profileFeedbackSent': 'Thank you! Your feedback was sent.',
+    'profileFeedbackQueued': 'Saved and will send automatically once online.',
+    'homeAnkiDueTitle': 'Anki Review',
+    'homeAnkiAllCaughtUp': 'All caught up!',
+    'homeAnkiDueSub': '{n} words due now',
+    'homeWeeklyPulse': 'Weekly pulse',
     'comingSoon': 'Coming soon',
     'opportunitiesTitle': 'Ausbildung & work',
     'opportunitiesSubtitle':
@@ -308,6 +384,31 @@ const Map<String, Map<String, String>> _mainValues = {
     'profileFeedbackNotSent':
         'Feedback kann noch nicht gesendet werden. Verbinde zuerst Firebase; es wurde nichts gesendet.',
     'profileEditName': 'Name bearbeiten',
+    'notificationsTestSend': 'Testbenachrichtigung senden',
+    'notificationsTestSent': 'Testbenachrichtigung gesendet.',
+    'notificationsFirebaseOnline': 'Benachrichtigungen sind aktiv',
+    'notificationsOfflineReady': 'Wort- und Lernerinnerungen sind aktiv',
+    'notificationsPushSection': 'Hinweise & Updates',
+    'notificationsVocabSection': 'Vokabel-Erinnerungen',
+    'notificationsMarkAllRead': 'Alle gelesen',
+    'profileNotificationsSection': 'Benachrichtigungen',
+    'profilePushTitle': 'Lektions- & Update-Hinweise',
+    'profilePushHint': 'Erhalte Lernhinweise in deiner Benachrichtigungsleiste',
+    'profileDailyReminder': 'Tägliche Lernerinnerung',
+    'profileDailyReminderHint': 'Tägliche Erinnerung zu deiner Wunschzeit',
+    'profileTestNotif': 'Jetzt testen',
+    'profileMasteryTitle': 'Wortschatz-Fortschritt (Anki)',
+    'profileMasteredWords': 'Gemeistert',
+    'profileDueWords': 'Fällig',
+    'profileFeedbackRate': 'Deine Bewertung',
+    'profileFeedbackPlaceholder': 'Schreibe deinen Vorschlag oder dein Feedback...',
+    'profileFeedbackSend': 'Feedback senden',
+    'profileFeedbackSent': 'Danke! Dein Feedback wurde gesendet.',
+    'profileFeedbackQueued': 'Gespeichert – wird automatisch gesendet, sobald du online bist.',
+    'homeAnkiDueTitle': 'Anki-Wiederholung',
+    'homeAnkiAllCaughtUp': 'Alles erledigt!',
+    'homeAnkiDueSub': '{n} Wörter fällig',
+    'homeWeeklyPulse': 'Wochenaktivität',
     'comingSoon': 'Kommt bald',
     'opportunitiesTitle': 'Ausbildung & Arbeit',
     'opportunitiesSubtitle':

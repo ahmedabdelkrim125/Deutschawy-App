@@ -38,64 +38,45 @@ class HomeStatsRow extends StatelessWidget {
         );
 
         return BlocBuilder<VocabCubit, VocabState>(
-          builder: (context, vocabState) => LayoutBuilder(
-            builder: (context, constraints) {
-              final compact = constraints.maxWidth < 390.w;
-              final stats = [
-                _Stat(
-                  icon: SolarIconsBold.fire,
-                  tint: const Color(0xFFFF7A3D),
-                  value: strings.statStreakValue(data.streakAt(now)),
-                  label: strings.statStreak,
-                  onTap: onStreakTap,
-                ),
-                _Stat(
-                  icon: SolarIconsBold.copy,
-                  tint: AppColors.info,
-                  value: vocabState.loading && vocabState.entries.isEmpty
-                      ? '—'
-                      : strings.n(vocabState.entries.length),
-                  label: strings.statWordsLabel,
-                  onTap: onWordsTap,
-                ),
-                _Stat(
-                  icon: SolarIconsOutline.clockCircle,
-                  tint: AppColors.success,
-                  value: strings.statHoursValue(hours),
-                  label: strings.statWeekHours,
-                  onTap: onHoursTap,
-                ),
-              ];
+          builder: (context, vocabState) {
+            final stats = [
+              _Stat(
+                icon: SolarIconsBold.fire,
+                tint: const Color(0xFFFF7A3D),
+                value: strings.statStreakValue(data.streakAt(now)),
+                label: strings.statStreak,
+                onTap: onStreakTap,
+              ),
+              _Stat(
+                icon: SolarIconsBold.copy,
+                tint: AppColors.info,
+                value: vocabState.loading && vocabState.entries.isEmpty
+                    ? '—'
+                    : strings.n(vocabState.entries.length),
+                label: strings.statWordsLabel,
+                onTap: onWordsTap,
+              ),
+              _Stat(
+                icon: SolarIconsOutline.clockCircle,
+                tint: AppColors.success,
+                value: strings.statHoursValue(hours),
+                label: strings.statWeekHours,
+                onTap: onHoursTap,
+              ),
+            ];
 
-              return Padding(
-                padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 14.h),
-                child: compact
-                    ? Wrap(
-                        spacing: 10.w,
-                        runSpacing: 10.h,
-                        children: [
-                          for (final stat in stats)
-                            SizedBox(
-                              width: (constraints.maxWidth - 50.w) / 2,
-                              child: stat,
-                            ),
-                        ],
-                      )
-                    : Row(
-                        children: [
-                          for (
-                            var index = 0;
-                            index < stats.length;
-                            index++
-                          ) ...[
-                            if (index > 0) SizedBox(width: 10.w),
-                            Expanded(child: stats[index]),
-                          ],
-                        ],
-                      ),
-              );
-            },
-          ),
+            return Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+              child: Row(
+                children: [
+                  for (var index = 0; index < stats.length; index++) ...[
+                    if (index > 0) SizedBox(width: 10.w),
+                    Expanded(child: stats[index]),
+                  ],
+                ],
+              ),
+            );
+          },
         );
       },
     );
@@ -120,7 +101,7 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
-    final radius = BorderRadius.circular(24.r);
+    final radius = BorderRadius.circular(22.r);
 
     return Material(
       color: palette.card,
@@ -132,25 +113,21 @@ class _Stat extends StatelessWidget {
         borderRadius: radius,
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 6.w),
+          padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 8.w),
           child: Column(
             children: [
               Container(
-                width: 44.r,
-                height: 44.r,
+                width: 40.r,
+                height: 40.r,
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: tint.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(13.r),
+                  color: tint.withValues(alpha: 0.14),
                 ),
-                child: Icon(icon, size: 24.r, color: tint),
+                child: Icon(icon, size: 21.r, color: tint),
               ),
               SizedBox(height: 8.h),
               AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                transitionBuilder: (child, a) => ScaleTransition(
-                  scale: a,
-                  child: FadeTransition(opacity: a, child: child),
-                ),
+                duration: const Duration(milliseconds: 280),
                 child: Text(
                   value,
                   key: ValueKey(value),
@@ -158,7 +135,7 @@ class _Stat extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: AppTextStyles.onboardingTitle(
                     context,
-                  ).copyWith(fontSize: 20.sp, height: 1.2),
+                  ).copyWith(fontSize: 17.sp, height: 1.2),
                 ),
               ),
               SizedBox(height: 2.h),
@@ -167,7 +144,7 @@ class _Stat extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.caption(context).copyWith(fontSize: 11.sp),
+                style: AppTextStyles.caption(context).copyWith(fontSize: 10.sp),
               ),
             ],
           ),

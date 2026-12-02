@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/localization/app_strings.dart';
-import '../../../core/localization/home_strings.dart';
-import '../../../core/theme/app_palette.dart';
-import '../../../core/utils/responsive_extension.dart';
-import '../../../core/widgets/fade_slide_in.dart';
+import '../../../../core/localization/app_strings.dart';
+import '../../../../core/localization/home_strings.dart';
+import '../../../../core/theme/app_palette.dart';
+import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/fade_slide_in.dart';
 import '../../courses/data/models/course_track.dart';
 import '../../courses/logic/courses_cubit.dart';
 import '../../courses/ui/course_details_screen.dart';
@@ -19,8 +19,8 @@ import 'widgets/home_badge_card.dart';
 import 'widgets/home_continue_card.dart';
 import 'widgets/home_goal_card.dart';
 import 'widgets/home_header.dart';
+import 'widgets/home_quick_hub.dart';
 import 'widgets/home_stats_row.dart';
-import 'widgets/home_study_session_card.dart';
 import 'widgets/home_ui.dart';
 import 'widgets/home_week_chart.dart';
 
@@ -164,7 +164,10 @@ class _HomeViewState extends State<_HomeView> {
                           onNotificationsTap: _openNotifications,
                         ),
                       ),
-                      FadeSlideIn(index: 1, child: const HomeGoalCard()),
+                      FadeSlideIn(
+                        index: 1,
+                        child: HomeGoalCard(onStartSession: _startSession),
+                      ),
                       FadeSlideIn(
                         index: 2,
                         child: HomeStatsRow(
@@ -182,7 +185,10 @@ class _HomeViewState extends State<_HomeView> {
                       ),
                       FadeSlideIn(
                         index: 3,
-                        child: HomeStudySessionCard(onStart: _startSession),
+                        child: HomeQuickHub(
+                          onOpenWords: widget.onOpenWords,
+                          onOpenWeek: _openWeek,
+                        ),
                       ),
                       FadeSlideIn(
                         index: 4,

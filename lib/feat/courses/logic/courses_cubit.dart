@@ -84,10 +84,46 @@ class CoursesCubit extends Cubit<CoursesState> {
     }
   }
 
-  Future<void> addCourse({required String title, required String url}) async {
+  Future<CourseImportPreview> analyzeCourseUrl(String url) =>
+      _repo.analyzeCourseUrl(url);
+
+  Future<void> addAnalyzedCourse({
+    required String title,
+    required CourseImportPreview preview,
+    required bool smartSplit,
+    required String localeCode,
+  }) async {
     emit(state.copyWith(saving: true, clearError: true));
     try {
-      final course = await _repo.addFromYoutube(title: title, url: url);
+      final course = _repo.buildCustomCourse(
+        title: title,
+        preview: preview,
+        smartSplit: smartSplit,
+        localeCode: localeCode,
+      );
+      final courses = [...state.courses, course];
+      await _repo.save(courses);
+      emit(state.copyWith(courses: courses, saving: false));
+    } catch (error) {
+      emit(state.copyWith(saving: false, error: error.toString()));
+      rethrow;
+    }
+  }
+
+  Future<void> addCourse({
+    required String title,
+    required String url,
+    bool smartSplit = true,
+    String localeCode = 'ar',
+  }) async {
+    emit(state.copyWith(saving: true, clearError: true));
+    try {
+      final course = await _repo.addFromYoutube(
+        title: title,
+        url: url,
+        smartSplit: smartSplit,
+        localeCode: localeCode,
+      );
       final courses = [...state.courses, course];
       await _repo.save(courses);
       emit(state.copyWith(courses: courses, saving: false));
