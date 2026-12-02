@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>كود دخولك جاهز</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  body { margin: 0; padding: 0; width: 100% !important; }
+  table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+  img { border: 0; outline: none; text-decoration: none; display: block; -ms-interpolation-mode: bicubic; }
+  .font { font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, sans-serif; }
+
+  @keyframes fadeUp   { from { opacity: .55; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes popIn    { 0% { opacity: .6; transform: scale(.5); } 70% { transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes shimmer  { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+  @keyframes glow     { 0% { box-shadow: 0 0 0 0 rgba(217,56,41,.40); } 70% { box-shadow: 0 0 0 16px rgba(217,56,41,0); } 100% { box-shadow: 0 0 0 0 rgba(217,56,41,0); } }
+  @keyframes breathe  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+  @keyframes wiggle   { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+
+  .a1 { animation: fadeUp .7s ease-out .10s both; }
+  .a2 { animation: fadeUp .7s ease-out .25s both; }
+  .a3 { animation: fadeUp .7s ease-out .40s both; }
+  .a4 { animation: fadeUp .7s ease-out .55s both; }
+  .a5 { animation: fadeUp .7s ease-out .70s both; }
+  .step1 { animation: popIn .6s ease-out .80s both; }
+  .step2 { animation: popIn .6s ease-out .95s both; }
+  .step3 { animation: popIn .6s ease-out 1.10s both; }
+  .code-ring { background-size: 300% 100%; animation: shimmer 3.2s linear infinite, glow 2.4s ease-out infinite; }
+  .code { animation: breathe 2.6s ease-in-out infinite; -webkit-user-select: all; user-select: all; }
+  .emoji { display: inline-block; animation: wiggle 2.8s ease-in-out 1.2s infinite; }
+
+  @media only screen and (max-width: 620px) {
+    .container { width: 100% !important; }
+    .pad { padding-left: 20px !important; padding-right: 20px !important; }
+    .code { font-size: 36px !important; letter-spacing: 8px !important; }
+    .title { font-size: 24px !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .a1, .a2, .a3, .a4, .a5, .step1, .step2, .step3, .code-ring, .code, .emoji { animation: none !important; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .bg { background-color: #0F0F12 !important; }
+    .card { background-color: #1E1E24 !important; }
+    .t-ink { color: #FFFFFF !important; }
+    .t-body { color: #CFCFD6 !important; }
+    .t-mute { color: #8F8F9A !important; }
+    .code-box { background-color: #2A2A32 !important; }
+    .code { color: #FFC21A !important; }
+    .chip { background-color: #3A1F1C !important; color: #FF7A6E !important; }
+    .safe { background-color: #2B2514 !important; }
+    .footer { background-color: #17171A !important; }
+    .step-dot { border-color: #1E1E24 !important; }
+  }
+  [data-ogsc] .t-ink { color: #FFFFFF !important; }
+  [data-ogsc] .t-body { color: #CFCFD6 !important; }
+  [data-ogsb] .card { background-color: #1E1E24 !important; }
+  [data-ogsb] .bg { background-color: #0F0F12 !important; }
+</style>
+</head>
+<body class="bg font" style="margin:0;padding:0;background-color:#FAF7F2;">
+
+<div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
+  كود تسجيل الدخول: {{ .Token }} &#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;&#8204;&nbsp;
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg" bgcolor="#FAF7F2" style="background-color:#FAF7F2;">
+<tr><td align="center" style="padding:28px 12px;">
+
+  <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+  <tr><td>
+
+    <table role="presentation" class="card" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-collapse:separate;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(23,23,26,.10);">
+
+      <!-- hero (animated GIF) -->
+      <tr><td style="font-size:0;line-height:0;">
+        <img src="__ASSET_BASE__/hero.gif" width="600" alt="Deutschawy" style="width:100%;max-width:600px;height:auto;background-color:#17171A;">
+      </td></tr>
+
+      <!-- content -->
+      <tr><td class="pad font" align="center" style="padding:34px 36px 8px 36px;text-align:center;">
+
+        <div class="a1">
+          <span class="chip font" style="display:inline-block;background-color:#FADBD8;color:#D93829;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;letter-spacing:.2px;">
+            <span class="emoji">🔐</span>&nbsp; تسجيل الدخول &nbsp;·&nbsp; <span dir="ltr" style="font-size:11px;letter-spacing:1px;">SIGN IN</span>
+          </span>
+        </div>
+
+        <h1 class="title t-ink font a2" style="margin:18px 0 6px 0;font-size:28px;line-height:1.35;font-weight:800;color:#17171A;">كود دخولك جاهز</h1>
+        <div class="t-mute font a2" dir="ltr" style="font-size:14px;line-height:1.5;color:#8A8A93;">Your one-time sign-in code</div>
+
+        <p class="t-body font a3" style="margin:22px 0 26px 0;font-size:16px;line-height:1.9;color:#4A4A52;">اكتب الكود ده في التطبيق علشان تسجّل دخولك وتكمّل مذاكرتك من حيث وقفت.</p>
+
+        <!-- code -->
+        <div class="a4">
+          <div class="t-mute font" style="font-size:12px;font-weight:700;color:#8A8A93;margin-bottom:10px;letter-spacing:.4px;">كود الدخول &nbsp;·&nbsp; <span dir="ltr">VERIFICATION CODE</span></div>
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+          <tr><td class="code-ring" bgcolor="#D93829" style="padding:3px;border-radius:24px;background-color:#D93829;background-image:linear-gradient(90deg,#17171A,#D93829,#FFC21A,#D93829,#17171A,#D93829,#FFC21A);">
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td class="code-box" align="center" bgcolor="#FFF9EC" style="background-color:#FFF9EC;border-radius:21px;padding:20px 30px 20px 18px;">
+              <div class="code" dir="ltr" style="font-family:'SF Mono','SFMono-Regular',Menlo,Consolas,'Courier New',monospace;font-size:44px;line-height:1.1;font-weight:800;letter-spacing:12px;color:#17171A;text-align:center;">{{ .Token }}</div>
+            </td></tr></table>
+          </td></tr></table>
+          <div class="t-mute font" style="margin-top:14px;font-size:13px;line-height:1.7;color:#8A8A93;">
+            ⏱&nbsp; الكود صالح لفترة محدودة، ومتشاركوش مع أي حد.
+          </div>
+        </div>
+
+      </td></tr>
+
+      <!-- steps -->
+      <tr><td class="pad font" style="padding:22px 28px 6px 28px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
+          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
+            <div class="step1"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#17171A" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#17171A;color:#FFFFFF;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">١</td></tr></table></div>
+            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">افتح التطبيق</div>
+          </td>
+          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
+            <div class="step2"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#D93829" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#D93829;color:#FFFFFF;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">٢</td></tr></table></div>
+            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">اكتب الكود</div>
+          </td>
+          <td width="33%" align="center" valign="top" style="padding:0 4px;text-align:center;">
+            <div class="step3"><table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td class="step-dot" width="38" height="38" align="center" bgcolor="#FFC21A" style="width:38px;height:38px;text-align:center;line-height:32px;border-radius:19px;background-color:#FFC21A;color:#17171A;font-size:16px;font-weight:800;border:3px solid #FFFFFF;">٣</td></tr></table></div>
+            <div class="t-body font" style="margin-top:8px;font-size:12.5px;line-height:1.6;font-weight:500;color:#4A4A52;">كمّل مذاكرتك</div>
+          </td>
+        </tr></table>
+      </td></tr>
+
+      <!-- safety note -->
+      <tr><td class="pad a5" style="padding:22px 32px 30px 32px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
+          <td class="safe font" bgcolor="#FFF6E0" style="background-color:#FFF6E0;border-right:4px solid #FFC21A;border-radius:14px;padding:14px 18px;font-size:13px;line-height:1.8;color:#6B5A1E;">
+            🛡️&nbsp; لو إنت ما حاولتش تسجّل دخول، تجاهل الرسالة دي — حسابك في أمان.
+          </td>
+        </tr></table>
+      </td></tr>
+
+      <!-- flag stripe -->
+      <tr><td style="font-size:0;line-height:0;">
+        <table role="presentation" dir="ltr" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
+          <td width="34%" height="7" bgcolor="#17171A" style="height:7px;background-color:#17171A;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="33%" height="7" bgcolor="#D93829" style="height:7px;background-color:#D93829;font-size:0;line-height:0;">&nbsp;</td>
+          <td width="33%" height="7" bgcolor="#FFC21A" style="height:7px;background-color:#FFC21A;font-size:0;line-height:0;">&nbsp;</td>
+        </tr></table>
+      </td></tr>
+
+      <!-- footer -->
+      <tr><td class="footer pad font" align="center" bgcolor="#F6F1E7" style="background-color:#F6F1E7;padding:24px 28px 26px 28px;text-align:center;">
+        <img src="__ASSET_BASE__/logo.png" width="34" alt="Deutschawy" style="margin:0 auto 10px auto;width:34px;height:auto;">
+        <div class="t-ink font" dir="ltr" style="font-size:15px;font-weight:800;color:#17171A;">Deutschawy</div>
+        <div class="t-mute font" style="margin-top:4px;font-size:12.5px;line-height:1.7;color:#8A8A93;">تعلّم الألماني بسهولة، خطوة بخطوة.</div>
+        <div class="t-mute font" dir="ltr" style="margin-top:14px;font-size:11.5px;line-height:1.7;color:#A3A3AC;">Sent to {{ .Email }}</div>
+      </td></tr>
+
+    </table>
+
+    <div class="t-mute font" style="padding:16px 8px 0 8px;text-align:center;font-size:11.5px;line-height:1.7;color:#A3A3AC;">
+      دي رسالة تلقائية، من فضلك ما تردش عليها. &nbsp;·&nbsp; <span dir="ltr">&copy; Deutschawy</span>
+    </div>
+
+  </td></tr>
+  </table>
+
+</td></tr>
+</table>
+</body>
+</html>
