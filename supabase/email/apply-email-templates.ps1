@@ -51,7 +51,7 @@ $allow = @()
 if ($current.uri_allow_list) {
   $allow = $current.uri_allow_list -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ -ne "" }
 }
-$allow = $allow | Where-Object { $_ -notmatch "^https?://localhost:3000" }
+$allow = @($allow | Where-Object { $_ -notmatch "^https?://localhost:3000" })
 foreach ($entry in @($RedirectUrl, ($RedirectUrl.TrimEnd("/") + "/**"))) {
   if ($allow -notcontains $entry) { $allow += $entry }
 }
