@@ -1,0 +1,3547 @@
+diff --git a/assets/words/a1_words.json b/assets/words/a1_words.json
+new file mode 100644
+index 0000000..00f5256
+--- /dev/null
++++ b/assets/words/a1_words.json
+@@ -0,0 +1 @@
++{"version":1,"words":[{"id":"basics_001","de":"ich","ar":"أنا","c":"basics"},{"id":"basics_002","de":"du","ar":"أنت","c":"basics"},{"id":"basics_003","de":"er","ar":"هو","c":"basics"},{"id":"basics_004","de":"sie","ar":"هي","c":"basics"},{"id":"basics_005","de":"es","ar":"هو / هي (لغير العاقل)","c":"basics"},{"id":"basics_006","de":"wir","ar":"نحن","c":"basics"},{"id":"basics_007","de":"ihr","ar":"أنتم (للمخاطبين)","c":"basics"},{"id":"basics_008","de":"Sie","ar":"حضرتك (رسمي)","c":"basics"},{"id":"basics_009","de":"ja","ar":"نعم","c":"basics"},{"id":"basics_010","de":"nein","ar":"لا","c":"basics"},{"id":"basics_011","de":"bitte","ar":"من فضلك / عفواً","c":"basics"},{"id":"basics_012","de":"danke","ar":"شكراً","c":"basics"},{"id":"basics_013","de":"Entschuldigung","ar":"عذراً / آسف","c":"basics"},{"id":"basics_014","de":"Hallo","ar":"مرحباً","c":"basics"},{"id":"basics_015","de":"Guten Morgen","ar":"صباح الخير","c":"basics"},{"id":"basics_016","de":"Guten Tag","ar":"نهارك سعيد","c":"basics"},{"id":"basics_017","de":"Guten Abend","ar":"مساء الخير","c":"basics"},{"id":"basics_018","de":"Gute Nacht","ar":"تصبح على خير","c":"basics"},{"id":"basics_019","de":"Tschüss","ar":"وداعاً (غير رسمي)","c":"basics"},{"id":"basics_020","de":"Auf Wiedersehen","ar":"إلى اللقاء","c":"basics"},{"id":"basics_021","de":"Bis bald","ar":"إلى اللقاء قريباً","c":"basics"},{"id":"basics_022","de":"Wie geht es dir?","ar":"كيف حالك؟","c":"basics"},{"id":"basics_023","de":"gut","ar":"جيد","c":"basics"},{"id":"basics_024","de":"schlecht","ar":"سيئ","c":"basics"},{"id":"basics_025","de":"sehr","ar":"جداً","c":"basics"},{"id":"basics_026","de":"auch","ar":"أيضاً","c":"basics"},{"id":"basics_027","de":"und","ar":"و","c":"basics"},{"id":"basics_028","de":"oder","ar":"أو","c":"basics"},{"id":"basics_029","de":"aber","ar":"لكن","c":"basics"},{"id":"basics_030","de":"vielleicht","ar":"ربما","c":"basics"},{"id":"basics_031","de":"natürlich","ar":"طبعاً","c":"basics"},{"id":"basics_032","de":"genau","ar":"بالضبط","c":"basics"},{"id":"basics_033","de":"richtig","ar":"صحيح","c":"basics"},{"id":"basics_034","de":"falsch","ar":"خطأ","c":"basics"},{"id":"basics_035","de":"wer","ar":"من","c":"basics"},{"id":"basics_036","de":"was","ar":"ماذا","c":"basics"},{"id":"basics_037","de":"wo","ar":"أين","c":"basics"},{"id":"basics_038","de":"wann","ar":"متى","c":"basics"},{"id":"basics_039","de":"warum","ar":"لماذا","c":"basics"},{"id":"basics_040","de":"wie","ar":"كيف","c":"basics"},{"id":"basics_041","de":"wie viel","ar":"كم (كمية)","c":"basics"},{"id":"basics_042","de":"wie viele","ar":"كم (عدد)","c":"basics"},{"id":"basics_043","de":"welcher","ar":"أي / أيّ","c":"basics"},{"id":"basics_044","de":"woher","ar":"من أين","c":"basics"},{"id":"basics_045","de":"wohin","ar":"إلى أين","c":"basics"},{"id":"basics_046","de":"Ich heiße","ar":"اسمي","c":"basics"},{"id":"basics_047","de":"Ich komme aus","ar":"أنا من","c":"basics"},{"id":"basics_048","de":"Ich verstehe","ar":"أنا أفهم","c":"basics"},{"id":"basics_049","de":"Ich weiß nicht","ar":"لا أعرف","c":"basics"},{"id":"basics_050","de":"Noch einmal, bitte","ar":"مرة أخرى من فضلك","c":"basics"},{"id":"basics_051","de":"Langsamer, bitte","ar":"أبطأ من فضلك","c":"basics"},{"id":"basics_052","de":"Willkommen","ar":"أهلاً وسهلاً","c":"basics"},{"id":"basics_053","de":"Viel Glück","ar":"حظاً موفقاً","c":"basics"},{"id":"basics_054","de":"Gesundheit","ar":"بالصحة (عند العطس)","c":"basics"},{"id":"basics_055","de":"Prost","ar":"في صحتك","c":"basics"},{"id":"basics_056","de":"Herzlichen Glückwunsch","ar":"مبروك / تهانينا","c":"basics"},{"id":"basics_057","de":"Gern geschehen","ar":"على الرحب والسعة","c":"basics"},{"id":"basics_058","de":"Kein Problem","ar":"لا مشكلة","c":"basics"},{"id":"basics_059","de":"Alles Gute","ar":"كل التوفيق","c":"basics"},{"id":"numbers_001","de":"null","ar":"صفر","c":"numbers"},{"id":"numbers_002","de":"eins","ar":"واحد","c":"numbers"},{"id":"numbers_003","de":"zwei","ar":"اثنان","c":"numbers"},{"id":"numbers_004","de":"drei","ar":"ثلاثة","c":"numbers"},{"id":"numbers_005","de":"vier","ar":"أربعة","c":"numbers"},{"id":"numbers_006","de":"fünf","ar":"خمسة","c":"numbers"},{"id":"numbers_007","de":"sechs","ar":"ستة","c":"numbers"},{"id":"numbers_008","de":"sieben","ar":"سبعة","c":"numbers"},{"id":"numbers_009","de":"acht","ar":"ثمانية","c":"numbers"},{"id":"numbers_010","de":"neun","ar":"تسعة","c":"numbers"},{"id":"numbers_011","de":"zehn","ar":"عشرة","c":"numbers"},{"id":"numbers_012","de":"elf","ar":"أحد عشر","c":"numbers"},{"id":"numbers_013","de":"zwölf","ar":"اثنا عشر","c":"numbers"},{"id":"numbers_014","de":"dreizehn","ar":"ثلاثة عشر","c":"numbers"},{"id":"numbers_015","de":"vierzehn","ar":"أربعة عشر","c":"numbers"},{"id":"numbers_016","de":"fünfzehn","ar":"خمسة عشر","c":"numbers"},{"id":"numbers_017","de":"sechzehn","ar":"ستة عشر","c":"numbers"},{"id":"numbers_018","de":"siebzehn","ar":"سبعة عشر","c":"numbers"},{"id":"numbers_019","de":"achtzehn","ar":"ثمانية عشر","c":"numbers"},{"id":"numbers_020","de":"neunzehn","ar":"تسعة عشر","c":"numbers"},{"id":"numbers_021","de":"zwanzig","ar":"عشرون","c":"numbers"},{"id":"numbers_022","de":"dreißig","ar":"ثلاثون","c":"numbers"},{"id":"numbers_023","de":"vierzig","ar":"أربعون","c":"numbers"},{"id":"numbers_024","de":"fünfzig","ar":"خمسون","c":"numbers"},{"id":"numbers_025","de":"sechzig","ar":"ستون","c":"numbers"},{"id":"numbers_026","de":"siebzig","ar":"سبعون","c":"numbers"},{"id":"numbers_027","de":"achtzig","ar":"ثمانون","c":"numbers"},{"id":"numbers_028","de":"neunzig","ar":"تسعون","c":"numbers"},{"id":"numbers_029","de":"hundert","ar":"مئة","c":"numbers"},{"id":"numbers_030","de":"tausend","ar":"ألف","c":"numbers"},{"id":"numbers_031","de":"die Million","ar":"المليون","c":"numbers"},{"id":"numbers_032","de":"erste","ar":"الأول","c":"numbers"},{"id":"numbers_033","de":"zweite","ar":"الثاني","c":"numbers"},{"id":"numbers_034","de":"dritte","ar":"الثالث","c":"numbers"},{"id":"numbers_035","de":"die Zahl","ar":"الرقم / العدد","c":"numbers"},{"id":"numbers_036","de":"halb","ar":"نصف","c":"numbers"},{"id":"numbers_037","de":"das Viertel","ar":"الربع","c":"numbers"},{"id":"time_001","de":"die Zeit","ar":"الوقت","c":"time"},{"id":"time_002","de":"die Uhr","ar":"الساعة","c":"time"},{"id":"time_003","de":"die Stunde","ar":"الساعة (مدة)","c":"time"},{"id":"time_004","de":"die Minute","ar":"الدقيقة","c":"time"},{"id":"time_005","de":"die Sekunde","ar":"الثانية","c":"time"},{"id":"time_006","de":"der Tag","ar":"اليوم","c":"time"},{"id":"time_007","de":"die Woche","ar":"الأسبوع","c":"time"},{"id":"time_008","de":"der Monat","ar":"الشهر","c":"time"},{"id":"time_009","de":"das Jahr","ar":"السنة","c":"time"},{"id":"time_010","de":"heute","ar":"اليوم","c":"time"},{"id":"time_011","de":"morgen","ar":"غداً","c":"time"},{"id":"time_012","de":"gestern","ar":"أمس","c":"time"},{"id":"time_013","de":"jetzt","ar":"الآن","c":"time"},{"id":"time_014","de":"später","ar":"لاحقاً","c":"time"},{"id":"time_015","de":"früh","ar":"مبكراً","c":"time"},{"id":"time_016","de":"spät","ar":"متأخراً","c":"time"},{"id":"time_017","de":"immer","ar":"دائماً","c":"time"},{"id":"time_018","de":"oft","ar":"غالباً","c":"time"},{"id":"time_019","de":"manchmal","ar":"أحياناً","c":"time"},{"id":"time_020","de":"nie","ar":"أبداً","c":"time"},{"id":"time_021","de":"bald","ar":"قريباً","c":"time"},{"id":"time_022","de":"schon","ar":"بالفعل","c":"time"},{"id":"time_023","de":"noch","ar":"ما زال","c":"time"},{"id":"time_024","de":"der Morgen","ar":"الصباح","c":"time"},{"id":"time_025","de":"der Vormittag","ar":"قبل الظهر","c":"time"},{"id":"time_026","de":"der Mittag","ar":"الظهر","c":"time"},{"id":"time_027","de":"der Nachmittag","ar":"بعد الظهر","c":"time"},{"id":"time_028","de":"der Abend","ar":"المساء","c":"time"},{"id":"time_029","de":"die Nacht","ar":"الليل","c":"time"},{"id":"time_030","de":"Montag","ar":"الاثنين","c":"time"},{"id":"time_031","de":"Dienstag","ar":"الثلاثاء","c":"time"},{"id":"time_032","de":"Mittwoch","ar":"الأربعاء","c":"time"},{"id":"time_033","de":"Donnerstag","ar":"الخميس","c":"time"},{"id":"time_034","de":"Freitag","ar":"الجمعة","c":"time"},{"id":"time_035","de":"Samstag","ar":"السبت","c":"time"},{"id":"time_036","de":"Sonntag","ar":"الأحد","c":"time"},{"id":"time_037","de":"das Wochenende","ar":"عطلة نهاية الأسبوع","c":"time"},{"id":"time_038","de":"der Januar","ar":"يناير","c":"time"},{"id":"time_039","de":"der Februar","ar":"فبراير","c":"time"},{"id":"time_040","de":"der März","ar":"مارس","c":"time"},{"id":"time_041","de":"der April","ar":"أبريل","c":"time"},{"id":"time_042","de":"der Mai","ar":"مايو","c":"time"},{"id":"time_043","de":"der Juni","ar":"يونيو","c":"time"},{"id":"time_044","de":"der Juli","ar":"يوليو","c":"time"},{"id":"time_045","de":"der August","ar":"أغسطس","c":"time"},{"id":"time_046","de":"der September","ar":"سبتمبر","c":"time"},{"id":"time_047","de":"der Oktober","ar":"أكتوبر","c":"time"},{"id":"time_048","de":"der November","ar":"نوفمبر","c":"time"},{"id":"time_049","de":"der Dezember","ar":"ديسمبر","c":"time"},{"id":"time_050","de":"der Frühling","ar":"الربيع","c":"time"},{"id":"time_051","de":"der Sommer","ar":"الصيف","c":"time"},{"id":"time_052","de":"der Herbst","ar":"الخريف","c":"time"},{"id":"time_053","de":"der Winter","ar":"الشتاء","c":"time"},{"id":"time_054","de":"der Geburtstag","ar":"عيد الميلاد","c":"time"},{"id":"time_055","de":"der Termin","ar":"الموعد","c":"time"},{"id":"time_056","de":"der Urlaub","ar":"الإجازة","c":"time"},{"id":"time_057","de":"der Feiertag","ar":"العطلة الرسمية","c":"time"},{"id":"colors_001","de":"die Farbe","ar":"اللون","c":"colors"},{"id":"colors_002","de":"rot","ar":"أحمر","c":"colors"},{"id":"colors_003","de":"blau","ar":"أزرق","c":"colors"},{"id":"colors_004","de":"grün","ar":"أخضر","c":"colors"},{"id":"colors_005","de":"gelb","ar":"أصفر","c":"colors"},{"id":"colors_006","de":"schwarz","ar":"أسود","c":"colors"},{"id":"colors_007","de":"weiß","ar":"أبيض","c":"colors"},{"id":"colors_008","de":"grau","ar":"رمادي","c":"colors"},{"id":"colors_009","de":"braun","ar":"بني","c":"colors"},{"id":"colors_010","de":"orange","ar":"برتقالي","c":"colors"},{"id":"colors_011","de":"rosa","ar":"وردي","c":"colors"},{"id":"colors_012","de":"lila","ar":"بنفسجي","c":"colors"},{"id":"colors_013","de":"hell","ar":"فاتح","c":"colors"},{"id":"colors_014","de":"dunkel","ar":"غامق","c":"colors"},{"id":"colors_015","de":"bunt","ar":"ملوّن","c":"colors"},{"id":"colors_016","de":"golden","ar":"ذهبي","c":"colors"},{"id":"colors_017","de":"silbern","ar":"فضي","c":"colors"},{"id":"colors_018","de":"türkis","ar":"فيروزي","c":"colors"},{"id":"colors_019","de":"beige","ar":"بيج","c":"colors"},{"id":"family_001","de":"die Familie","ar":"العائلة","c":"family"},{"id":"family_002","de":"die Eltern","ar":"الوالدان","c":"family"},{"id":"family_003","de":"der Vater","ar":"الأب","c":"family"},{"id":"family_004","de":"die Mutter","ar":"الأم","c":"family"},{"id":"family_005","de":"der Sohn","ar":"الابن","c":"family"},{"id":"family_006","de":"die Tochter","ar":"الابنة","c":"family"},{"id":"family_007","de":"der Bruder","ar":"الأخ","c":"family"},{"id":"family_008","de":"die Schwester","ar":"الأخت","c":"family"},{"id":"family_009","de":"die Geschwister","ar":"الإخوة والأخوات","c":"family"},{"id":"family_010","de":"der Großvater","ar":"الجد","c":"family"},{"id":"family_011","de":"die Großmutter","ar":"الجدة","c":"family"},{"id":"family_012","de":"die Großeltern","ar":"الأجداد","c":"family"},{"id":"family_013","de":"der Onkel","ar":"العم / الخال","c":"family"},{"id":"family_014","de":"die Tante","ar":"العمة / الخالة","c":"family"},{"id":"family_015","de":"der Cousin","ar":"ابن العم / ابن الخال","c":"family"},{"id":"family_016","de":"die Cousine","ar":"بنت العم / بنت الخال","c":"family"},{"id":"family_017","de":"der Neffe","ar":"ابن الأخ / ابن الأخت","c":"family"},{"id":"family_018","de":"die Nichte","ar":"بنت الأخ / بنت الأخت","c":"family"},{"id":"family_019","de":"der Mann","ar":"الرجل / الزوج","c":"family"},{"id":"family_020","de":"die Frau","ar":"المرأة / الزوجة","c":"family"},{"id":"family_021","de":"der Ehemann","ar":"الزوج","c":"family"},{"id":"family_022","de":"die Ehefrau","ar":"الزوجة","c":"family"},{"id":"family_023","de":"das Kind","ar":"الطفل","c":"family"},{"id":"family_024","de":"die Kinder","ar":"الأطفال","c":"family"},{"id":"family_025","de":"das Baby","ar":"الرضيع","c":"family"},{"id":"family_026","de":"der Junge","ar":"الولد","c":"family"},{"id":"family_027","de":"das Mädchen","ar":"البنت","c":"family"},{"id":"family_028","de":"der Freund","ar":"الصديق","c":"family"},{"id":"family_029","de":"die Freundin","ar":"الصديقة","c":"family"},{"id":"family_030","de":"der Nachbar","ar":"الجار","c":"family"},{"id":"family_031","de":"die Nachbarin","ar":"الجارة","c":"family"},{"id":"family_032","de":"der Gast","ar":"الضيف","c":"family"},{"id":"family_033","de":"die Verwandten","ar":"الأقارب","c":"family"},{"id":"family_034","de":"verheiratet","ar":"متزوج","c":"family"},{"id":"family_035","de":"ledig","ar":"أعزب","c":"family"},{"id":"family_036","de":"geschieden","ar":"مطلّق","c":"family"},{"id":"family_037","de":"die Hochzeit","ar":"الزفاف","c":"family"},{"id":"family_038","de":"der Enkel","ar":"الحفيد","c":"family"},{"id":"family_039","de":"der Schwiegervater","ar":"حمو (والد الزوج أو الزوجة)","c":"family"},{"id":"food_001","de":"das Essen","ar":"الطعام","c":"food"},{"id":"food_002","de":"das Frühstück","ar":"الفطور","c":"food"},{"id":"food_003","de":"das Mittagessen","ar":"الغداء","c":"food"},{"id":"food_004","de":"das Abendessen","ar":"العشاء","c":"food"},{"id":"food_005","de":"das Brot","ar":"الخبز","c":"food"},{"id":"food_006","de":"das Brötchen","ar":"الخبز الصغير (رغيف)","c":"food"},{"id":"food_007","de":"die Butter","ar":"الزبدة","c":"food"},{"id":"food_008","de":"der Käse","ar":"الجبن","c":"food"},{"id":"food_009","de":"die Wurst","ar":"النقانق","c":"food"},{"id":"food_010","de":"der Schinken","ar":"الهام (لحم مقدّد)","c":"food"},{"id":"food_011","de":"das Fleisch","ar":"اللحم","c":"food"},{"id":"food_012","de":"das Hähnchen","ar":"الدجاج","c":"food"},{"id":"food_013","de":"das Rindfleisch","ar":"لحم البقر","c":"food"},{"id":"food_014","de":"der Fisch","ar":"السمك","c":"food"},{"id":"food_015","de":"das Ei","ar":"البيضة","c":"food"},{"id":"food_016","de":"die Eier","ar":"البيض","c":"food"},{"id":"food_017","de":"der Reis","ar":"الأرز","c":"food"},{"id":"food_018","de":"die Nudeln","ar":"المكرونة","c":"food"},{"id":"food_019","de":"die Kartoffel","ar":"البطاطس","c":"food"},{"id":"food_020","de":"die Pommes","ar":"البطاطس المقلية","c":"food"},{"id":"food_021","de":"die Suppe","ar":"الشوربة","c":"food"},{"id":"food_022","de":"der Salat","ar":"السلطة","c":"food"},{"id":"food_023","de":"die Pizza","ar":"البيتزا","c":"food"},{"id":"food_024","de":"der Kuchen","ar":"الكعكة","c":"food"},{"id":"food_025","de":"die Torte","ar":"التورتة","c":"food"},{"id":"food_026","de":"die Schokolade","ar":"الشوكولاتة","c":"food"},{"id":"food_027","de":"der Zucker","ar":"السكر","c":"food"},{"id":"food_028","de":"das Salz","ar":"الملح","c":"food"},{"id":"food_029","de":"der Pfeffer","ar":"الفلفل","c":"food"},{"id":"food_030","de":"das Öl","ar":"الزيت","c":"food"},{"id":"food_031","de":"der Essig","ar":"الخل","c":"food"},{"id":"food_032","de":"das Mehl","ar":"الدقيق","c":"food"},{"id":"food_033","de":"der Honig","ar":"العسل","c":"food"},{"id":"food_034","de":"die Marmelade","ar":"المربى","c":"food"},{"id":"food_035","de":"das Müsli","ar":"الميوسلي","c":"food"},{"id":"food_036","de":"der Joghurt","ar":"الزبادي","c":"food"},{"id":"food_037","de":"die Sahne","ar":"القشدة","c":"food"},{"id":"food_038","de":"das Eis","ar":"الآيس كريم / الثلج","c":"food"},{"id":"food_039","de":"die Soße","ar":"الصلصة","c":"food"},{"id":"food_040","de":"das Gewürz","ar":"التوابل","c":"food"},{"id":"food_041","de":"das Sandwich","ar":"الساندويتش","c":"food"},{"id":"food_042","de":"das Gericht","ar":"الطبق (وجبة)","c":"food"},{"id":"food_043","de":"der Teller","ar":"الطبق (وعاء)","c":"food"},{"id":"food_044","de":"das Messer","ar":"السكين","c":"food"},{"id":"food_045","de":"die Gabel","ar":"الشوكة","c":"food"},{"id":"food_046","de":"der Löffel","ar":"الملعقة","c":"food"},{"id":"food_047","de":"das Glas","ar":"الكوب (زجاج)","c":"food"},{"id":"food_048","de":"die Tasse","ar":"الفنجان","c":"food"},{"id":"food_049","de":"die Flasche","ar":"الزجاجة","c":"food"},{"id":"food_050","de":"die Schüssel","ar":"الوعاء","c":"food"},{"id":"food_051","de":"die Speisekarte","ar":"قائمة الطعام","c":"food"},{"id":"food_052","de":"die Rechnung","ar":"الفاتورة","c":"food"},{"id":"food_053","de":"das Restaurant","ar":"المطعم","c":"food"},{"id":"food_054","de":"lecker","ar":"لذيذ","c":"food"},{"id":"food_055","de":"hungrig","ar":"جائع","c":"food"},{"id":"food_056","de":"satt","ar":"شبعان","c":"food"},{"id":"drinks_001","de":"das Getränk","ar":"المشروب","c":"drinks"},{"id":"drinks_002","de":"das Wasser","ar":"الماء","c":"drinks"},{"id":"drinks_003","de":"der Tee","ar":"الشاي","c":"drinks"},{"id":"drinks_004","de":"der Kaffee","ar":"القهوة","c":"drinks"},{"id":"drinks_005","de":"die Milch","ar":"الحليب","c":"drinks"},{"id":"drinks_006","de":"der Saft","ar":"العصير","c":"drinks"},{"id":"drinks_007","de":"der Orangensaft","ar":"عصير البرتقال","c":"drinks"},{"id":"drinks_008","de":"die Limonade","ar":"الليموناد","c":"drinks"},{"id":"drinks_009","de":"die Cola","ar":"الكولا","c":"drinks"},{"id":"drinks_010","de":"das Bier","ar":"البيرة","c":"drinks"},{"id":"drinks_011","de":"der Wein","ar":"النبيذ","c":"drinks"},{"id":"drinks_012","de":"das Mineralwasser","ar":"المياه المعدنية","c":"drinks"},{"id":"drinks_013","de":"die heiße Schokolade","ar":"الشوكولاتة الساخنة","c":"drinks"},{"id":"drinks_014","de":"der Durst","ar":"العطش","c":"drinks"},{"id":"drinks_015","de":"durstig","ar":"عطشان","c":"drinks"},{"id":"drinks_016","de":"trinken","ar":"يشرب","c":"drinks"},{"id":"drinks_017","de":"kalt","ar":"بارد","c":"drinks"},{"id":"drinks_018","de":"heiß","ar":"ساخن","c":"drinks"},{"id":"drinks_019","de":"mit Milch","ar":"بالحليب","c":"drinks"},{"id":"drinks_020","de":"ohne Zucker","ar":"بدون سكر","c":"drinks"},{"id":"fruitveg_001","de":"das Obst","ar":"الفاكهة","c":"fruitveg"},{"id":"fruitveg_002","de":"das Gemüse","ar":"الخضروات","c":"fruitveg"},{"id":"fruitveg_003","de":"der Apfel","ar":"التفاحة","c":"fruitveg"},{"id":"fruitveg_004","de":"die Birne","ar":"الكمثرى","c":"fruitveg"},{"id":"fruitveg_005","de":"die Banane","ar":"الموزة","c":"fruitveg"},{"id":"fruitveg_006","de":"die Orange","ar":"البرتقالة","c":"fruitveg"},{"id":"fruitveg_007","de":"die Zitrone","ar":"الليمونة","c":"fruitveg"},{"id":"fruitveg_008","de":"die Erdbeere","ar":"الفراولة","c":"fruitveg"},{"id":"fruitveg_009","de":"die Traube","ar":"العنب (حبة)","c":"fruitveg"},{"id":"fruitveg_010","de":"die Kirsche","ar":"الكرز","c":"fruitveg"},{"id":"fruitveg_011","de":"die Pflaume","ar":"البرقوق","c":"fruitveg"},{"id":"fruitveg_012","de":"der Pfirsich","ar":"الخوخ","c":"fruitveg"},{"id":"fruitveg_013","de":"die Wassermelone","ar":"البطيخ","c":"fruitveg"},{"id":"fruitveg_014","de":"die Melone","ar":"الشمام","c":"fruitveg"},{"id":"fruitveg_015","de":"die Ananas","ar":"الأناناس","c":"fruitveg"},{"id":"fruitveg_016","de":"die Mango","ar":"المانجو","c":"fruitveg"},{"id":"fruitveg_017","de":"die Dattel","ar":"التمر","c":"fruitveg"},{"id":"fruitveg_018","de":"die Feige","ar":"التين","c":"fruitveg"},{"id":"fruitveg_019","de":"der Granatapfel","ar":"الرمان","c":"fruitveg"},{"id":"fruitveg_020","de":"die Aprikose","ar":"المشمش","c":"fruitveg"},{"id":"fruitveg_021","de":"die Tomate","ar":"الطماطم","c":"fruitveg"},{"id":"fruitveg_022","de":"die Gurke","ar":"الخيار","c":"fruitveg"},{"id":"fruitveg_023","de":"die Karotte","ar":"الجزر","c":"fruitveg"},{"id":"fruitveg_024","de":"die Zwiebel","ar":"البصل","c":"fruitveg"},{"id":"fruitveg_025","de":"der Knoblauch","ar":"الثوم","c":"fruitveg"},{"id":"fruitveg_026","de":"die Paprika","ar":"الفلفل الرومي","c":"fruitveg"},{"id":"fruitveg_027","de":"der Kohl","ar":"الكرنب","c":"fruitveg"},{"id":"fruitveg_028","de":"der Blumenkohl","ar":"القرنبيط","c":"fruitveg"},{"id":"fruitveg_029","de":"der Spinat","ar":"السبانخ","c":"fruitveg"},{"id":"fruitveg_030","de":"der Pilz","ar":"الفطر","c":"fruitveg"},{"id":"fruitveg_031","de":"die Erbse","ar":"البازلاء","c":"fruitveg"},{"id":"fruitveg_032","de":"die Bohne","ar":"الفاصوليا","c":"fruitveg"},{"id":"fruitveg_033","de":"der Mais","ar":"الذرة","c":"fruitveg"},{"id":"fruitveg_034","de":"die Aubergine","ar":"الباذنجان","c":"fruitveg"},{"id":"fruitveg_035","de":"die Zucchini","ar":"الكوسة","c":"fruitveg"},{"id":"fruitveg_036","de":"der Kopfsalat","ar":"الخس","c":"fruitveg"},{"id":"fruitveg_037","de":"die Nuss","ar":"الجوزة","c":"fruitveg"},{"id":"fruitveg_038","de":"die Olive","ar":"الزيتونة","c":"fruitveg"},{"id":"fruitveg_039","de":"die Linse","ar":"العدس","c":"fruitveg"},{"id":"fruitveg_040","de":"die Frucht","ar":"الثمرة","c":"fruitveg"},{"id":"home_001","de":"das Haus","ar":"البيت","c":"home"},{"id":"home_002","de":"die Wohnung","ar":"الشقة","c":"home"},{"id":"home_003","de":"das Zimmer","ar":"الغرفة","c":"home"},{"id":"home_004","de":"der Raum","ar":"المكان / القاعة","c":"home"},{"id":"home_005","de":"das Wohnzimmer","ar":"غرفة المعيشة","c":"home"},{"id":"home_006","de":"das Schlafzimmer","ar":"غرفة النوم","c":"home"},{"id":"home_007","de":"das Badezimmer","ar":"الحمام","c":"home"},{"id":"home_008","de":"die Küche","ar":"المطبخ","c":"home"},{"id":"home_009","de":"der Flur","ar":"الممر","c":"home"},{"id":"home_010","de":"der Balkon","ar":"الشرفة","c":"home"},{"id":"home_011","de":"der Garten","ar":"الحديقة","c":"home"},{"id":"home_012","de":"die Tür","ar":"الباب","c":"home"},{"id":"home_013","de":"das Fenster","ar":"الشباك","c":"home"},{"id":"home_014","de":"die Wand","ar":"الجدار","c":"home"},{"id":"home_015","de":"der Boden","ar":"الأرضية","c":"home"},{"id":"home_016","de":"die Decke","ar":"السقف / البطانية","c":"home"},{"id":"home_017","de":"die Treppe","ar":"السلم","c":"home"},{"id":"home_018","de":"der Aufzug","ar":"المصعد","c":"home"},{"id":"home_019","de":"der Schlüssel","ar":"المفتاح","c":"home"},{"id":"home_020","de":"der Tisch","ar":"الطاولة","c":"home"},{"id":"home_021","de":"der Stuhl","ar":"الكرسي","c":"home"},{"id":"home_022","de":"das Bett","ar":"السرير","c":"home"},{"id":"home_023","de":"das Sofa","ar":"الأريكة","c":"home"},{"id":"home_024","de":"der Schrank","ar":"الخزانة","c":"home"},{"id":"home_025","de":"das Regal","ar":"الرف","c":"home"},{"id":"home_026","de":"die Lampe","ar":"المصباح","c":"home"},{"id":"home_027","de":"der Teppich","ar":"السجادة","c":"home"},{"id":"home_028","de":"der Spiegel","ar":"المرآة","c":"home"},{"id":"home_029","de":"das Bild","ar":"الصورة / اللوحة","c":"home"},{"id":"home_030","de":"der Vorhang","ar":"الستارة","c":"home"},{"id":"home_031","de":"das Kissen","ar":"الوسادة","c":"home"},{"id":"home_032","de":"die Dusche","ar":"الدش","c":"home"},{"id":"home_033","de":"die Toilette","ar":"المرحاض","c":"home"},{"id":"home_034","de":"das Waschbecken","ar":"حوض الغسيل","c":"home"},{"id":"home_035","de":"der Kühlschrank","ar":"الثلاجة","c":"home"},{"id":"home_036","de":"der Herd","ar":"الموقد","c":"home"},{"id":"home_037","de":"der Ofen","ar":"الفرن","c":"home"},{"id":"home_038","de":"die Waschmaschine","ar":"الغسالة","c":"home"},{"id":"home_039","de":"die Miete","ar":"الإيجار","c":"home"},{"id":"home_040","de":"der Vermieter","ar":"المؤجّر / صاحب البيت","c":"home"},{"id":"home_041","de":"der Mieter","ar":"المستأجر","c":"home"},{"id":"home_042","de":"die Heizung","ar":"التدفئة","c":"home"},{"id":"home_043","de":"die Klimaanlage","ar":"مكيّف الهواء","c":"home"},{"id":"home_044","de":"der Müll","ar":"القمامة","c":"home"},{"id":"home_045","de":"die Seife","ar":"الصابون","c":"home"},{"id":"home_046","de":"das Handtuch","ar":"المنشفة","c":"home"},{"id":"home_047","de":"die Zahnbürste","ar":"فرشاة الأسنان","c":"home"},{"id":"home_048","de":"die Zahnpasta","ar":"معجون الأسنان","c":"home"},{"id":"home_049","de":"der Besen","ar":"المكنسة","c":"home"},{"id":"home_050","de":"das Licht","ar":"الضوء","c":"home"},{"id":"home_051","de":"die Adresse","ar":"العنوان","c":"home"},{"id":"home_052","de":"die Nachbarschaft","ar":"الحي","c":"home"},{"id":"body_001","de":"der Körper","ar":"الجسم","c":"body"},{"id":"body_002","de":"der Kopf","ar":"الرأس","c":"body"},{"id":"body_003","de":"das Gesicht","ar":"الوجه","c":"body"},{"id":"body_004","de":"das Haar","ar":"الشعر","c":"body"},{"id":"body_005","de":"das Auge","ar":"العين","c":"body"},{"id":"body_006","de":"das Ohr","ar":"الأذن","c":"body"},{"id":"body_007","de":"die Nase","ar":"الأنف","c":"body"},{"id":"body_008","de":"der Mund","ar":"الفم","c":"body"},{"id":"body_009","de":"der Zahn","ar":"السن","c":"body"},{"id":"body_010","de":"die Zunge","ar":"اللسان","c":"body"},{"id":"body_011","de":"die Lippe","ar":"الشفة","c":"body"},{"id":"body_012","de":"der Hals","ar":"الرقبة / الحلق","c":"body"},{"id":"body_013","de":"die Schulter","ar":"الكتف","c":"body"},{"id":"body_014","de":"der Arm","ar":"الذراع","c":"body"},{"id":"body_015","de":"die Hand","ar":"اليد","c":"body"},{"id":"body_016","de":"der Finger","ar":"الإصبع","c":"body"},{"id":"body_017","de":"der Rücken","ar":"الظهر","c":"body"},{"id":"body_018","de":"die Brust","ar":"الصدر","c":"body"},{"id":"body_019","de":"der Bauch","ar":"البطن","c":"body"},{"id":"body_020","de":"das Bein","ar":"الرجل (الساق)","c":"body"},{"id":"body_021","de":"das Knie","ar":"الركبة","c":"body"},{"id":"body_022","de":"der Fuß","ar":"القدم","c":"body"},{"id":"body_023","de":"der Zeh","ar":"إصبع القدم","c":"body"},{"id":"body_024","de":"das Herz","ar":"القلب","c":"body"},{"id":"body_025","de":"der Magen","ar":"المعدة","c":"body"},{"id":"body_026","de":"die Haut","ar":"الجلد","c":"body"},{"id":"body_027","de":"der Knochen","ar":"العظم","c":"body"},{"id":"body_028","de":"das Blut","ar":"الدم","c":"body"},{"id":"body_029","de":"der Ellenbogen","ar":"الكوع","c":"body"},{"id":"body_030","de":"das Gehirn","ar":"المخ","c":"body"},{"id":"body_031","de":"der Bart","ar":"اللحية","c":"body"},{"id":"body_032","de":"die Stirn","ar":"الجبهة","c":"body"},{"id":"body_033","de":"die Wange","ar":"الخد","c":"body"},{"id":"body_034","de":"das Kinn","ar":"الذقن","c":"body"},{"id":"body_035","de":"der Nagel","ar":"الظفر","c":"body"},{"id":"body_036","de":"die Stimme","ar":"الصوت","c":"body"},{"id":"clothes_001","de":"die Kleidung","ar":"الملابس","c":"clothes"},{"id":"clothes_002","de":"das Hemd","ar":"القميص","c":"clothes"},{"id":"clothes_003","de":"das T-Shirt","ar":"التي شيرت","c":"clothes"},{"id":"clothes_004","de":"die Hose","ar":"البنطلون","c":"clothes"},{"id":"clothes_005","de":"die Jeans","ar":"الجينز","c":"clothes"},{"id":"clothes_006","de":"der Rock","ar":"التنورة","c":"clothes"},{"id":"clothes_007","de":"das Kleid","ar":"الفستان","c":"clothes"},{"id":"clothes_008","de":"der Pullover","ar":"البلوفر","c":"clothes"},{"id":"clothes_009","de":"die Jacke","ar":"الجاكيت","c":"clothes"},{"id":"clothes_010","de":"der Mantel","ar":"المعطف","c":"clothes"},{"id":"clothes_011","de":"der Anzug","ar":"البدلة","c":"clothes"},{"id":"clothes_012","de":"die Krawatte","ar":"رابطة العنق","c":"clothes"},{"id":"clothes_013","de":"die Socke","ar":"الجورب","c":"clothes"},{"id":"clothes_014","de":"der Schuh","ar":"الحذاء","c":"clothes"},{"id":"clothes_015","de":"der Stiefel","ar":"الحذاء الطويل (البوت)","c":"clothes"},{"id":"clothes_016","de":"die Mütze","ar":"القبعة الصوفية","c":"clothes"},{"id":"clothes_017","de":"der Hut","ar":"القبعة","c":"clothes"},{"id":"clothes_018","de":"der Schal","ar":"الوشاح","c":"clothes"},{"id":"clothes_019","de":"der Handschuh","ar":"القفاز","c":"clothes"},{"id":"clothes_020","de":"der Gürtel","ar":"الحزام","c":"clothes"},{"id":"clothes_021","de":"die Tasche","ar":"الحقيبة","c":"clothes"},{"id":"clothes_022","de":"die Brille","ar":"النظارة","c":"clothes"},{"id":"clothes_023","de":"die Armbanduhr","ar":"ساعة اليد","c":"clothes"},{"id":"clothes_024","de":"der Ring","ar":"الخاتم","c":"clothes"},{"id":"clothes_025","de":"das Kopftuch","ar":"الحجاب / الإيشارب","c":"clothes"},{"id":"clothes_026","de":"die Unterwäsche","ar":"الملابس الداخلية","c":"clothes"},{"id":"clothes_027","de":"der Pyjama","ar":"البيجامة","c":"clothes"},{"id":"clothes_028","de":"die Größe","ar":"المقاس","c":"clothes"},{"id":"clothes_029","de":"anziehen","ar":"يرتدي","c":"clothes"},{"id":"clothes_030","de":"ausziehen","ar":"يخلع","c":"clothes"},{"id":"clothes_031","de":"tragen","ar":"يرتدي / يحمل","c":"clothes"},{"id":"clothes_032","de":"passen","ar":"يناسب / يلائم","c":"clothes"},{"id":"city_001","de":"die Stadt","ar":"المدينة","c":"city"},{"id":"city_002","de":"das Dorf","ar":"القرية","c":"city"},{"id":"city_003","de":"das Land","ar":"البلد / الريف","c":"city"},{"id":"city_004","de":"die Straße","ar":"الشارع","c":"city"},{"id":"city_005","de":"der Platz","ar":"الميدان / المكان","c":"city"},{"id":"city_006","de":"die Ecke","ar":"الزاوية","c":"city"},{"id":"city_007","de":"die Brücke","ar":"الجسر","c":"city"},{"id":"city_008","de":"das Gebäude","ar":"المبنى","c":"city"},{"id":"city_009","de":"das Zentrum","ar":"وسط المدينة","c":"city"},{"id":"city_010","de":"der Park","ar":"الحديقة العامة","c":"city"},{"id":"city_011","de":"der Markt","ar":"السوق","c":"city"},{"id":"city_012","de":"das Geschäft","ar":"المحل","c":"city"},{"id":"city_013","de":"der Supermarkt","ar":"السوبرماركت","c":"city"},{"id":"city_014","de":"die Bäckerei","ar":"المخبز","c":"city"},{"id":"city_015","de":"die Apotheke","ar":"الصيدلية","c":"city"},{"id":"city_016","de":"das Krankenhaus","ar":"المستشفى","c":"city"},{"id":"city_017","de":"die Schule","ar":"المدرسة","c":"city"},{"id":"city_018","de":"die Universität","ar":"الجامعة","c":"city"},{"id":"city_019","de":"die Bibliothek","ar":"المكتبة","c":"city"},{"id":"city_020","de":"das Kino","ar":"السينما","c":"city"},{"id":"city_021","de":"das Theater","ar":"المسرح","c":"city"},{"id":"city_022","de":"das Museum","ar":"المتحف","c":"city"},{"id":"city_023","de":"die Kirche","ar":"الكنيسة","c":"city"},{"id":"city_024","de":"die Moschee","ar":"المسجد","c":"city"},{"id":"city_025","de":"das Hotel","ar":"الفندق","c":"city"},{"id":"city_026","de":"die Bank","ar":"البنك","c":"city"},{"id":"city_027","de":"die Post","ar":"البريد","c":"city"},{"id":"city_028","de":"die Polizei","ar":"الشرطة","c":"city"},{"id":"city_029","de":"das Rathaus","ar":"مجلس المدينة","c":"city"},{"id":"city_030","de":"die Ampel","ar":"إشارة المرور","c":"city"},{"id":"city_031","de":"die Haltestelle","ar":"محطة الوقوف","c":"city"},{"id":"city_032","de":"der Bahnhof","ar":"محطة القطار","c":"city"},{"id":"city_033","de":"der Flughafen","ar":"المطار","c":"city"},{"id":"city_034","de":"die Tankstelle","ar":"محطة البنزين","c":"city"},{"id":"city_035","de":"der Spielplatz","ar":"الملعب (للأطفال)","c":"city"},{"id":"city_036","de":"das Schwimmbad","ar":"حمام السباحة","c":"city"},{"id":"city_037","de":"der Fluss","ar":"النهر","c":"city"},{"id":"city_038","de":"der See","ar":"البحيرة","c":"city"},{"id":"city_039","de":"das Meer","ar":"البحر","c":"city"},{"id":"city_040","de":"der Strand","ar":"الشاطئ","c":"city"},{"id":"city_041","de":"der Berg","ar":"الجبل","c":"city"},{"id":"city_042","de":"links","ar":"يسار","c":"city"},{"id":"city_043","de":"rechts","ar":"يمين","c":"city"},{"id":"city_044","de":"geradeaus","ar":"مباشرةً","c":"city"},{"id":"city_045","de":"nah","ar":"قريب","c":"city"},{"id":"city_046","de":"weit","ar":"بعيد","c":"city"},{"id":"city_047","de":"hier","ar":"هنا","c":"city"},{"id":"city_048","de":"dort","ar":"هناك","c":"city"},{"id":"city_049","de":"neben","ar":"بجانب","c":"city"},{"id":"city_050","de":"gegenüber","ar":"مقابل","c":"city"},{"id":"transport_001","de":"das Auto","ar":"السيارة","c":"transport"},{"id":"transport_002","de":"der Bus","ar":"الحافلة","c":"transport"},{"id":"transport_003","de":"die Straßenbahn","ar":"الترام","c":"transport"},{"id":"transport_004","de":"die U-Bahn","ar":"المترو","c":"transport"},{"id":"transport_005","de":"die S-Bahn","ar":"قطار المدينة السريع","c":"transport"},{"id":"transport_006","de":"der Zug","ar":"القطار","c":"transport"},{"id":"transport_007","de":"das Fahrrad","ar":"الدراجة","c":"transport"},{"id":"transport_008","de":"das Motorrad","ar":"الدراجة النارية","c":"transport"},{"id":"transport_009","de":"das Taxi","ar":"التاكسي","c":"transport"},{"id":"transport_010","de":"das Flugzeug","ar":"الطائرة","c":"transport"},{"id":"transport_011","de":"das Schiff","ar":"السفينة","c":"transport"},{"id":"transport_012","de":"das Boot","ar":"القارب","c":"transport"},{"id":"transport_013","de":"der Lastwagen","ar":"الشاحنة","c":"transport"},{"id":"transport_014","de":"die Fahrkarte","ar":"تذكرة السفر","c":"transport"},{"id":"transport_015","de":"das Ticket","ar":"التذكرة","c":"transport"},{"id":"transport_016","de":"der Fahrplan","ar":"جدول المواعيد","c":"transport"},{"id":"transport_017","de":"das Gleis","ar":"الرصيف (للقطار)","c":"transport"},{"id":"transport_018","de":"die Abfahrt","ar":"المغادرة","c":"transport"},{"id":"transport_019","de":"die Ankunft","ar":"الوصول","c":"transport"},{"id":"transport_020","de":"die Verspätung","ar":"التأخير","c":"transport"},{"id":"transport_021","de":"umsteigen","ar":"يغيّر وسيلة النقل","c":"transport"},{"id":"transport_022","de":"einsteigen","ar":"يركب","c":"transport"},{"id":"transport_023","de":"aussteigen","ar":"ينزل","c":"transport"},{"id":"transport_024","de":"fahren","ar":"يسافر / يقود","c":"transport"},{"id":"transport_025","de":"fliegen","ar":"يطير","c":"transport"},{"id":"transport_026","de":"der Fahrer","ar":"السائق","c":"transport"},{"id":"transport_027","de":"der Führerschein","ar":"رخصة القيادة","c":"transport"},{"id":"transport_028","de":"der Verkehr","ar":"المرور","c":"transport"},{"id":"transport_029","de":"der Stau","ar":"الازدحام المروري","c":"transport"},{"id":"transport_030","de":"die Autobahn","ar":"الطريق السريع","c":"transport"},{"id":"transport_031","de":"das Benzin","ar":"البنزين","c":"transport"},{"id":"transport_032","de":"der Parkplatz","ar":"موقف السيارات","c":"transport"},{"id":"transport_033","de":"der Fußgänger","ar":"المشاة","c":"transport"},{"id":"transport_034","de":"zu Fuß","ar":"سيراً على الأقدام","c":"transport"},{"id":"transport_035","de":"die Reise","ar":"الرحلة","c":"transport"},{"id":"transport_036","de":"der Weg","ar":"الطريق","c":"transport"},{"id":"travel_001","de":"die Ferien","ar":"العطلة الطويلة","c":"travel"},{"id":"travel_002","de":"der Koffer","ar":"الحقيبة الكبيرة","c":"travel"},{"id":"travel_003","de":"der Rucksack","ar":"حقيبة الظهر","c":"travel"},{"id":"travel_004","de":"der Reisepass","ar":"جواز السفر","c":"travel"},{"id":"travel_005","de":"das Visum","ar":"التأشيرة","c":"travel"},{"id":"travel_006","de":"die Grenze","ar":"الحدود","c":"travel"},{"id":"travel_007","de":"der Zoll","ar":"الجمارك","c":"travel"},{"id":"travel_008","de":"das Gepäck","ar":"الأمتعة","c":"travel"},{"id":"travel_009","de":"der Flug","ar":"الرحلة الجوية","c":"travel"},{"id":"travel_010","de":"das Flugticket","ar":"تذكرة الطائرة","c":"travel"},{"id":"travel_011","de":"der Pilot","ar":"الطيار","c":"travel"},{"id":"travel_012","de":"die Passkontrolle","ar":"مراقبة الجوازات","c":"travel"},{"id":"travel_013","de":"das Gate","ar":"بوابة الصعود","c":"travel"},{"id":"travel_014","de":"buchen","ar":"يحجز","c":"travel"},{"id":"travel_015","de":"die Reservierung","ar":"الحجز","c":"travel"},{"id":"travel_016","de":"das Hotelzimmer","ar":"غرفة الفندق","c":"travel"},{"id":"travel_017","de":"das Doppelzimmer","ar":"غرفة مزدوجة","c":"travel"},{"id":"travel_018","de":"das Einzelzimmer","ar":"غرفة فردية","c":"travel"},{"id":"travel_019","de":"die Rezeption","ar":"الاستقبال","c":"travel"},{"id":"travel_020","de":"das Frühstücksbuffet","ar":"بوفيه الفطور","c":"travel"},{"id":"travel_021","de":"die Touristin","ar":"السائحة","c":"travel"},{"id":"travel_022","de":"der Tourist","ar":"السائح","c":"travel"},{"id":"travel_023","de":"die Sehenswürdigkeit","ar":"المعلم السياحي","c":"travel"},{"id":"travel_024","de":"die Landkarte","ar":"الخريطة","c":"travel"},{"id":"travel_025","de":"der Stadtplan","ar":"خريطة المدينة","c":"travel"},{"id":"travel_026","de":"das Souvenir","ar":"التذكار","c":"travel"},{"id":"travel_027","de":"das Foto","ar":"الصورة الفوتوغرافية","c":"travel"},{"id":"travel_028","de":"die Kamera","ar":"الكاميرا","c":"travel"},{"id":"travel_029","de":"besichtigen","ar":"يزور (معلماً)","c":"travel"},{"id":"travel_030","de":"reisen","ar":"يسافر","c":"travel"},{"id":"travel_031","de":"ankommen","ar":"يصل","c":"travel"},{"id":"travel_032","de":"abfahren","ar":"يغادر","c":"travel"},{"id":"travel_033","de":"bleiben","ar":"يبقى","c":"travel"},{"id":"travel_034","de":"das Ausland","ar":"الخارج (بلد أجنبي)","c":"travel"},{"id":"travel_035","de":"das Heimatland","ar":"الوطن","c":"travel"},{"id":"travel_036","de":"der Reiseführer","ar":"المرشد السياحي","c":"travel"},{"id":"travel_037","de":"die Währung","ar":"العملة","c":"travel"},{"id":"travel_038","de":"der Geldautomat","ar":"ماكينة الصراف الآلي","c":"travel"},{"id":"jobs_001","de":"der Beruf","ar":"المهنة","c":"jobs"},{"id":"jobs_002","de":"die Arbeit","ar":"العمل","c":"jobs"},{"id":"jobs_003","de":"der Job","ar":"الوظيفة","c":"jobs"},{"id":"jobs_004","de":"der Arzt","ar":"الطبيب","c":"jobs"},{"id":"jobs_005","de":"die Ärztin","ar":"الطبيبة","c":"jobs"},{"id":"jobs_006","de":"der Krankenpfleger","ar":"الممرض","c":"jobs"},{"id":"jobs_007","de":"die Krankenschwester","ar":"الممرضة","c":"jobs"},{"id":"jobs_008","de":"der Lehrer","ar":"المعلم","c":"jobs"},{"id":"jobs_009","de":"die Lehrerin","ar":"المعلمة","c":"jobs"},{"id":"jobs_010","de":"der Student","ar":"الطالب (جامعي)","c":"jobs"},{"id":"jobs_011","de":"die Studentin","ar":"الطالبة (جامعية)","c":"jobs"},{"id":"jobs_012","de":"der Ingenieur","ar":"المهندس","c":"jobs"},{"id":"jobs_013","de":"der Programmierer","ar":"المبرمج","c":"jobs"},{"id":"jobs_014","de":"der Anwalt","ar":"المحامي","c":"jobs"},{"id":"jobs_015","de":"der Richter","ar":"القاضي","c":"jobs"},{"id":"jobs_016","de":"der Polizist","ar":"الشرطي","c":"jobs"},{"id":"jobs_017","de":"der Feuerwehrmann","ar":"رجل الإطفاء","c":"jobs"},{"id":"jobs_018","de":"der Koch","ar":"الطباخ","c":"jobs"},{"id":"jobs_019","de":"der Kellner","ar":"النادل","c":"jobs"},{"id":"jobs_020","de":"der Bäcker","ar":"الخباز","c":"jobs"},{"id":"jobs_021","de":"der Fleischer","ar":"الجزار","c":"jobs"},{"id":"jobs_022","de":"der Verkäufer","ar":"البائع","c":"jobs"},{"id":"jobs_023","de":"die Verkäuferin","ar":"البائعة","c":"jobs"},{"id":"jobs_024","de":"der Busfahrer","ar":"سائق الحافلة","c":"jobs"},{"id":"jobs_025","de":"der Mechaniker","ar":"الميكانيكي","c":"jobs"},{"id":"jobs_026","de":"der Elektriker","ar":"الكهربائي","c":"jobs"},{"id":"jobs_027","de":"der Maler","ar":"الرسام / النقاش","c":"jobs"},{"id":"jobs_028","de":"der Friseur","ar":"الحلاق","c":"jobs"},{"id":"jobs_029","de":"der Bauer","ar":"المزارع","c":"jobs"},{"id":"jobs_030","de":"der Soldat","ar":"الجندي","c":"jobs"},{"id":"jobs_031","de":"der Journalist","ar":"الصحفي","c":"jobs"},{"id":"jobs_032","de":"der Künstler","ar":"الفنان","c":"jobs"},{"id":"jobs_033","de":"der Sänger","ar":"المغني","c":"jobs"},{"id":"jobs_034","de":"der Schauspieler","ar":"الممثل","c":"jobs"},{"id":"jobs_035","de":"der Manager","ar":"المدير التنفيذي","c":"jobs"},{"id":"jobs_036","de":"der Chef","ar":"المدير / الرئيس","c":"jobs"},{"id":"jobs_037","de":"der Kollege","ar":"الزميل","c":"jobs"},{"id":"jobs_038","de":"die Kollegin","ar":"الزميلة","c":"jobs"},{"id":"jobs_039","de":"das Büro","ar":"المكتب","c":"jobs"},{"id":"jobs_040","de":"die Firma","ar":"الشركة","c":"jobs"},{"id":"jobs_041","de":"die Fabrik","ar":"المصنع","c":"jobs"},{"id":"jobs_042","de":"das Gehalt","ar":"الراتب","c":"jobs"},{"id":"jobs_043","de":"der Lohn","ar":"الأجر","c":"jobs"},{"id":"jobs_044","de":"die Bewerbung","ar":"طلب التوظيف","c":"jobs"},{"id":"jobs_045","de":"der Lebenslauf","ar":"السيرة الذاتية","c":"jobs"},{"id":"jobs_046","de":"das Vorstellungsgespräch","ar":"مقابلة التوظيف","c":"jobs"},{"id":"jobs_047","de":"die Erfahrung","ar":"الخبرة","c":"jobs"},{"id":"jobs_048","de":"arbeitslos","ar":"عاطل عن العمل","c":"jobs"},{"id":"jobs_049","de":"arbeiten","ar":"يعمل","c":"jobs"},{"id":"jobs_050","de":"verdienen","ar":"يكسب","c":"jobs"},{"id":"jobs_051","de":"die Pause","ar":"الاستراحة","c":"jobs"},{"id":"jobs_052","de":"die Besprechung","ar":"الاجتماع","c":"jobs"},{"id":"school_001","de":"der Unterricht","ar":"الحصة / الدرس","c":"school"},{"id":"school_002","de":"der Kurs","ar":"الدورة / الكورس","c":"school"},{"id":"school_003","de":"die Klasse","ar":"الصف","c":"school"},{"id":"school_004","de":"der Schüler","ar":"التلميذ","c":"school"},{"id":"school_005","de":"die Schülerin","ar":"التلميذة","c":"school"},{"id":"school_006","de":"die Prüfung","ar":"الامتحان","c":"school"},{"id":"school_007","de":"der Test","ar":"الاختبار القصير","c":"school"},{"id":"school_008","de":"die Note","ar":"الدرجة","c":"school"},{"id":"school_009","de":"die Hausaufgabe","ar":"الواجب المنزلي","c":"school"},{"id":"school_010","de":"die Aufgabe","ar":"المهمة / التمرين","c":"school"},{"id":"school_011","de":"die Frage","ar":"السؤال","c":"school"},{"id":"school_012","de":"die Antwort","ar":"الإجابة","c":"school"},{"id":"school_013","de":"das Beispiel","ar":"المثال","c":"school"},{"id":"school_014","de":"die Übung","ar":"التمرين","c":"school"},{"id":"school_015","de":"das Buch","ar":"الكتاب","c":"school"},{"id":"school_016","de":"das Heft","ar":"الدفتر","c":"school"},{"id":"school_017","de":"das Papier","ar":"الورق","c":"school"},{"id":"school_018","de":"der Stift","ar":"القلم","c":"school"},{"id":"school_019","de":"der Bleistift","ar":"قلم الرصاص","c":"school"},{"id":"school_020","de":"der Kugelschreiber","ar":"القلم الجاف","c":"school"},{"id":"school_021","de":"der Radiergummi","ar":"الممحاة","c":"school"},{"id":"school_022","de":"das Lineal","ar":"المسطرة","c":"school"},{"id":"school_023","de":"die Schere","ar":"المقص","c":"school"},{"id":"school_024","de":"der Computer","ar":"الكمبيوتر","c":"school"},{"id":"school_025","de":"die Tafel","ar":"السبورة","c":"school"},{"id":"school_026","de":"das Wörterbuch","ar":"القاموس","c":"school"},{"id":"school_027","de":"das Wort","ar":"الكلمة","c":"school"},{"id":"school_028","de":"der Satz","ar":"الجملة","c":"school"},{"id":"school_029","de":"der Buchstabe","ar":"الحرف","c":"school"},{"id":"school_030","de":"die Sprache","ar":"اللغة","c":"school"},{"id":"school_031","de":"die Grammatik","ar":"القواعد","c":"school"},{"id":"school_032","de":"die Aussprache","ar":"النطق","c":"school"},{"id":"school_033","de":"die Übersetzung","ar":"الترجمة","c":"school"},{"id":"school_034","de":"das Alphabet","ar":"الأبجدية","c":"school"},{"id":"school_035","de":"das Fach","ar":"المادة الدراسية","c":"school"},{"id":"school_036","de":"die Mathematik","ar":"الرياضيات","c":"school"},{"id":"school_037","de":"die Geschichte","ar":"التاريخ / القصة","c":"school"},{"id":"school_038","de":"die Geografie","ar":"الجغرافيا","c":"school"},{"id":"school_039","de":"die Physik","ar":"الفيزياء","c":"school"},{"id":"school_040","de":"die Chemie","ar":"الكيمياء","c":"school"},{"id":"school_041","de":"die Biologie","ar":"الأحياء","c":"school"},{"id":"school_042","de":"lernen","ar":"يتعلم","c":"school"},{"id":"school_043","de":"lesen","ar":"يقرأ","c":"school"},{"id":"school_044","de":"schreiben","ar":"يكتب","c":"school"},{"id":"school_045","de":"rechnen","ar":"يحسب","c":"school"},{"id":"school_046","de":"üben","ar":"يتمرن","c":"school"},{"id":"school_047","de":"wiederholen","ar":"يراجع / يكرر","c":"school"},{"id":"school_048","de":"verstehen","ar":"يفهم","c":"school"},{"id":"school_049","de":"erklären","ar":"يشرح","c":"school"},{"id":"school_050","de":"buchstabieren","ar":"يتهجّى","c":"school"},{"id":"school_051","de":"das Zeugnis","ar":"الشهادة المدرسية","c":"school"},{"id":"school_052","de":"der Abschluss","ar":"التخرج / الشهادة النهائية","c":"school"},{"id":"health_001","de":"die Krankheit","ar":"المرض","c":"health"},{"id":"health_002","de":"krank","ar":"مريض","c":"health"},{"id":"health_003","de":"gesund","ar":"سليم / صحي","c":"health"},{"id":"health_004","de":"der Patient","ar":"المريض","c":"health"},{"id":"health_005","de":"die Medizin","ar":"الدواء","c":"health"},{"id":"health_006","de":"das Medikament","ar":"العقار","c":"health"},{"id":"health_007","de":"die Tablette","ar":"القرص (دواء)","c":"health"},{"id":"health_008","de":"das Rezept","ar":"الوصفة الطبية","c":"health"},{"id":"health_009","de":"die Spritze","ar":"الحقنة","c":"health"},{"id":"health_010","de":"der Verband","ar":"الضمادة","c":"health"},{"id":"health_011","de":"das Pflaster","ar":"اللاصقة الطبية","c":"health"},{"id":"health_012","de":"das Fieber","ar":"الحمى","c":"health"},{"id":"health_013","de":"die Erkältung","ar":"نزلة البرد","c":"health"},{"id":"health_014","de":"der Husten","ar":"السعال","c":"health"},{"id":"health_015","de":"der Schnupfen","ar":"الزكام","c":"health"},{"id":"health_016","de":"die Grippe","ar":"الإنفلونزا","c":"health"},{"id":"health_017","de":"die Allergie","ar":"الحساسية","c":"health"},{"id":"health_018","de":"der Schmerz","ar":"الألم","c":"health"},{"id":"health_019","de":"die Schmerzen","ar":"الآلام","c":"health"},{"id":"health_020","de":"Kopfschmerzen","ar":"صداع","c":"health"},{"id":"health_021","de":"Bauchschmerzen","ar":"ألم في البطن","c":"health"},{"id":"health_022","de":"Zahnschmerzen","ar":"ألم في الأسنان","c":"health"},{"id":"health_023","de":"Halsschmerzen","ar":"ألم في الحلق","c":"health"},{"id":"health_024","de":"die Wunde","ar":"الجرح","c":"health"},{"id":"health_025","de":"der Unfall","ar":"الحادث","c":"health"},{"id":"health_026","de":"der Notfall","ar":"الطوارئ","c":"health"},{"id":"health_027","de":"der Krankenwagen","ar":"سيارة الإسعاف","c":"health"},{"id":"health_028","de":"die Notaufnahme","ar":"قسم الطوارئ","c":"health"},{"id":"health_029","de":"der Zahnarzt","ar":"طبيب الأسنان","c":"health"},{"id":"health_030","de":"die Praxis","ar":"العيادة","c":"health"},{"id":"health_031","de":"der Arzttermin","ar":"موعد الطبيب","c":"health"},{"id":"health_032","de":"die Untersuchung","ar":"الفحص","c":"health"},{"id":"health_033","de":"die Behandlung","ar":"العلاج","c":"health"},{"id":"health_034","de":"die Versicherung","ar":"التأمين","c":"health"},{"id":"health_035","de":"schlafen","ar":"ينام","c":"health"},{"id":"health_036","de":"sich ausruhen","ar":"يرتاح","c":"health"},{"id":"health_037","de":"gesund werden","ar":"يتعافى","c":"health"},{"id":"health_038","de":"Gute Besserung","ar":"الشفاء العاجل","c":"health"},{"id":"health_039","de":"das Gewicht","ar":"الوزن","c":"health"},{"id":"health_040","de":"die Diät","ar":"الحمية","c":"health"},{"id":"health_041","de":"der Sport","ar":"الرياضة","c":"health"},{"id":"nature_001","de":"die Natur","ar":"الطبيعة","c":"nature"},{"id":"nature_002","de":"das Wetter","ar":"الطقس","c":"nature"},{"id":"nature_003","de":"die Sonne","ar":"الشمس","c":"nature"},{"id":"nature_004","de":"der Mond","ar":"القمر","c":"nature"},{"id":"nature_005","de":"der Stern","ar":"النجمة","c":"nature"},{"id":"nature_006","de":"der Himmel","ar":"السماء","c":"nature"},{"id":"nature_007","de":"die Wolke","ar":"السحابة","c":"nature"},{"id":"nature_008","de":"der Regen","ar":"المطر","c":"nature"},{"id":"nature_009","de":"der Schnee","ar":"الثلج","c":"nature"},{"id":"nature_010","de":"der Wind","ar":"الرياح","c":"nature"},{"id":"nature_011","de":"der Sturm","ar":"العاصفة","c":"nature"},{"id":"nature_012","de":"das Gewitter","ar":"العاصفة الرعدية","c":"nature"},{"id":"nature_013","de":"der Nebel","ar":"الضباب","c":"nature"},{"id":"nature_014","de":"die Temperatur","ar":"درجة الحرارة","c":"nature"},{"id":"nature_015","de":"der Grad","ar":"الدرجة","c":"nature"},{"id":"nature_016","de":"warm","ar":"دافئ","c":"nature"},{"id":"nature_017","de":"kühl","ar":"منعش / بارد قليلاً","c":"nature"},{"id":"nature_018","de":"sonnig","ar":"مشمس","c":"nature"},{"id":"nature_019","de":"windig","ar":"عاصف (ريح)","c":"nature"},{"id":"nature_020","de":"bewölkt","ar":"غائم","c":"nature"},{"id":"nature_021","de":"nass","ar":"مبلل","c":"nature"},{"id":"nature_022","de":"trocken","ar":"جاف","c":"nature"},{"id":"nature_023","de":"regnen","ar":"يمطر","c":"nature"},{"id":"nature_024","de":"schneien","ar":"يثلج","c":"nature"},{"id":"nature_025","de":"scheinen","ar":"يسطع","c":"nature"},{"id":"nature_026","de":"die Erde","ar":"الأرض","c":"nature"},{"id":"nature_027","de":"die Welt","ar":"العالم","c":"nature"},{"id":"nature_028","de":"das Feuer","ar":"النار","c":"nature"},{"id":"nature_029","de":"die Luft","ar":"الهواء","c":"nature"},{"id":"nature_030","de":"der Wald","ar":"الغابة","c":"nature"},{"id":"nature_031","de":"der Baum","ar":"الشجرة","c":"nature"},{"id":"nature_032","de":"die Blume","ar":"الزهرة","c":"nature"},{"id":"nature_033","de":"das Gras","ar":"العشب","c":"nature"},{"id":"nature_034","de":"das Blatt","ar":"الورقة","c":"nature"},{"id":"nature_035","de":"die Pflanze","ar":"النبات","c":"nature"},{"id":"nature_036","de":"der Stein","ar":"الحجر","c":"nature"},{"id":"nature_037","de":"der Sand","ar":"الرمل","c":"nature"},{"id":"nature_038","de":"die Wüste","ar":"الصحراء","c":"nature"},{"id":"nature_039","de":"die Insel","ar":"الجزيرة","c":"nature"},{"id":"nature_040","de":"die Welle","ar":"الموجة","c":"nature"},{"id":"nature_041","de":"das Tal","ar":"الوادي","c":"nature"},{"id":"nature_042","de":"der Hügel","ar":"التلّة","c":"nature"},{"id":"nature_043","de":"die Umwelt","ar":"البيئة","c":"nature"},{"id":"nature_044","de":"der Regenschirm","ar":"المظلة","c":"nature"},{"id":"nature_045","de":"die Jahreszeit","ar":"الفصل (من السنة)","c":"nature"},{"id":"animals_001","de":"das Tier","ar":"الحيوان","c":"animals"},{"id":"animals_002","de":"der Hund","ar":"الكلب","c":"animals"},{"id":"animals_003","de":"die Katze","ar":"القطة","c":"animals"},{"id":"animals_004","de":"das Pferd","ar":"الحصان","c":"animals"},{"id":"animals_005","de":"die Kuh","ar":"البقرة","c":"animals"},{"id":"animals_006","de":"das Schaf","ar":"الخروف","c":"animals"},{"id":"animals_007","de":"die Ziege","ar":"الماعز","c":"animals"},{"id":"animals_008","de":"das Schwein","ar":"الخنزير","c":"animals"},{"id":"animals_009","de":"das Huhn","ar":"الدجاجة","c":"animals"},{"id":"animals_010","de":"die Ente","ar":"البطة","c":"animals"},{"id":"animals_011","de":"die Gans","ar":"الإوزة","c":"animals"},{"id":"animals_012","de":"der Esel","ar":"الحمار","c":"animals"},{"id":"animals_013","de":"das Kamel","ar":"الجمل","c":"animals"},{"id":"animals_014","de":"der Vogel","ar":"الطائر","c":"animals"},{"id":"animals_015","de":"die Forelle","ar":"سمك السلمون المرقط","c":"animals"},{"id":"animals_016","de":"die Maus","ar":"الفأر","c":"animals"},{"id":"animals_017","de":"der Hase","ar":"الأرنب البري","c":"animals"},{"id":"animals_018","de":"das Kaninchen","ar":"الأرنب","c":"animals"},{"id":"animals_019","de":"der Löwe","ar":"الأسد","c":"animals"},{"id":"animals_020","de":"der Tiger","ar":"النمر","c":"animals"},{"id":"animals_021","de":"der Bär","ar":"الدب","c":"animals"},{"id":"animals_022","de":"der Wolf","ar":"الذئب","c":"animals"},{"id":"animals_023","de":"der Fuchs","ar":"الثعلب","c":"animals"},{"id":"animals_024","de":"der Elefant","ar":"الفيل","c":"animals"},{"id":"animals_025","de":"das Krokodil","ar":"التمساح","c":"animals"},{"id":"animals_026","de":"die Schlange","ar":"الثعبان","c":"animals"},{"id":"animals_027","de":"der Affe","ar":"القرد","c":"animals"},{"id":"animals_028","de":"die Giraffe","ar":"الزرافة","c":"animals"},{"id":"animals_029","de":"der Delfin","ar":"الدلفين","c":"animals"},{"id":"animals_030","de":"der Hai","ar":"القرش","c":"animals"},{"id":"animals_031","de":"der Frosch","ar":"الضفدع","c":"animals"},{"id":"animals_032","de":"die Schildkröte","ar":"السلحفاة","c":"animals"},{"id":"animals_033","de":"die Biene","ar":"النحلة","c":"animals"},{"id":"animals_034","de":"die Fliege","ar":"الذبابة","c":"animals"},{"id":"animals_035","de":"die Spinne","ar":"العنكبوت","c":"animals"},{"id":"animals_036","de":"der Schmetterling","ar":"الفراشة","c":"animals"},{"id":"animals_037","de":"die Ameise","ar":"النملة","c":"animals"},{"id":"animals_038","de":"der Adler","ar":"النسر","c":"animals"},{"id":"animals_039","de":"die Taube","ar":"الحمامة","c":"animals"},{"id":"verbs_001","de":"sein","ar":"يكون","c":"verbs"},{"id":"verbs_002","de":"haben","ar":"يملك","c":"verbs"},{"id":"verbs_003","de":"werden","ar":"يصبح","c":"verbs"},{"id":"verbs_004","de":"können","ar":"يستطيع","c":"verbs"},{"id":"verbs_005","de":"müssen","ar":"يجب عليه","c":"verbs"},{"id":"verbs_006","de":"wollen","ar":"يريد","c":"verbs"},{"id":"verbs_007","de":"sollen","ar":"ينبغي","c":"verbs"},{"id":"verbs_008","de":"dürfen","ar":"يُسمح له","c":"verbs"},{"id":"verbs_009","de":"mögen","ar":"يحب","c":"verbs"},{"id":"verbs_010","de":"möchten","ar":"يودّ","c":"verbs"},{"id":"verbs_011","de":"machen","ar":"يفعل / يصنع","c":"verbs"},{"id":"verbs_012","de":"tun","ar":"يفعل","c":"verbs"},{"id":"verbs_013","de":"gehen","ar":"يذهب (مشياً)","c":"verbs"},{"id":"verbs_014","de":"kommen","ar":"يأتي","c":"verbs"},{"id":"verbs_015","de":"sehen","ar":"يرى","c":"verbs"},{"id":"verbs_016","de":"schauen","ar":"ينظر","c":"verbs"},{"id":"verbs_017","de":"hören","ar":"يسمع","c":"verbs"},{"id":"verbs_018","de":"sprechen","ar":"يتحدث","c":"verbs"},{"id":"verbs_019","de":"sagen","ar":"يقول","c":"verbs"},{"id":"verbs_020","de":"fragen","ar":"يسأل","c":"verbs"},{"id":"verbs_021","de":"antworten","ar":"يجيب","c":"verbs"},{"id":"verbs_022","de":"rufen","ar":"ينادي","c":"verbs"},{"id":"verbs_023","de":"anrufen","ar":"يتصل هاتفياً","c":"verbs"},{"id":"verbs_024","de":"denken","ar":"يفكر","c":"verbs"},{"id":"verbs_025","de":"glauben","ar":"يعتقد","c":"verbs"},{"id":"verbs_026","de":"wissen","ar":"يعرف (معلومة)","c":"verbs"},{"id":"verbs_027","de":"kennen","ar":"يعرف (شخصاً)","c":"verbs"},{"id":"verbs_028","de":"finden","ar":"يجد","c":"verbs"},{"id":"verbs_029","de":"suchen","ar":"يبحث","c":"verbs"},{"id":"verbs_030","de":"geben","ar":"يعطي","c":"verbs"},{"id":"verbs_031","de":"nehmen","ar":"يأخذ","c":"verbs"},{"id":"verbs_032","de":"bringen","ar":"يحضر","c":"verbs"},{"id":"verbs_033","de":"holen","ar":"يجلب","c":"verbs"},{"id":"verbs_034","de":"halten","ar":"يمسك","c":"verbs"},{"id":"verbs_035","de":"legen","ar":"يضع (أفقياً)","c":"verbs"},{"id":"verbs_036","de":"stellen","ar":"يضع (عمودياً)","c":"verbs"},{"id":"verbs_037","de":"setzen","ar":"يجلس / يضع","c":"verbs"},{"id":"verbs_038","de":"sitzen","ar":"يجلس","c":"verbs"},{"id":"verbs_039","de":"stehen","ar":"يقف","c":"verbs"},{"id":"verbs_040","de":"liegen","ar":"يستلقي","c":"verbs"},{"id":"verbs_041","de":"laufen","ar":"يجري / يمشي","c":"verbs"},{"id":"verbs_042","de":"rennen","ar":"يركض","c":"verbs"},{"id":"verbs_043","de":"springen","ar":"يقفز","c":"verbs"},{"id":"verbs_044","de":"tanzen","ar":"يرقص","c":"verbs"},{"id":"verbs_045","de":"singen","ar":"يغني","c":"verbs"},{"id":"verbs_046","de":"spielen","ar":"يلعب","c":"verbs"},{"id":"verbs_047","de":"essen","ar":"يأكل","c":"verbs"},{"id":"verbs_048","de":"kochen","ar":"يطبخ","c":"verbs"},{"id":"verbs_049","de":"backen","ar":"يخبز","c":"verbs"},{"id":"verbs_050","de":"kaufen","ar":"يشتري","c":"verbs"},{"id":"verbs_051","de":"verkaufen","ar":"يبيع","c":"verbs"},{"id":"verbs_052","de":"bezahlen","ar":"يدفع","c":"verbs"},{"id":"verbs_053","de":"kosten","ar":"يكلّف","c":"verbs"},{"id":"verbs_054","de":"öffnen","ar":"يفتح","c":"verbs"},{"id":"verbs_055","de":"schließen","ar":"يغلق","c":"verbs"},{"id":"verbs_056","de":"anfangen","ar":"يبدأ","c":"verbs"},{"id":"verbs_057","de":"beginnen","ar":"يبدأ (رسمي)","c":"verbs"},{"id":"verbs_058","de":"enden","ar":"ينتهي","c":"verbs"},{"id":"verbs_059","de":"aufhören","ar":"يتوقف","c":"verbs"},{"id":"verbs_060","de":"warten","ar":"ينتظر","c":"verbs"},{"id":"verbs_061","de":"brauchen","ar":"يحتاج","c":"verbs"},{"id":"verbs_062","de":"helfen","ar":"يساعد","c":"verbs"},{"id":"verbs_063","de":"danken","ar":"يشكر","c":"verbs"},{"id":"verbs_064","de":"bitten","ar":"يطلب (برجاء)","c":"verbs"},{"id":"verbs_065","de":"lieben","ar":"يحب (عشقاً)","c":"verbs"},{"id":"verbs_066","de":"leben","ar":"يعيش","c":"verbs"},{"id":"verbs_067","de":"wohnen","ar":"يسكن","c":"verbs"},{"id":"verbs_068","de":"sterben","ar":"يموت","c":"verbs"},{"id":"verbs_069","de":"heiraten","ar":"يتزوج","c":"verbs"},{"id":"verbs_070","de":"treffen","ar":"يقابل","c":"verbs"},{"id":"verbs_071","de":"besuchen","ar":"يزور","c":"verbs"},{"id":"verbs_072","de":"einladen","ar":"يدعو","c":"verbs"},{"id":"verbs_073","de":"mitkommen","ar":"يأتي معه","c":"verbs"},{"id":"verbs_074","de":"feiern","ar":"يحتفل","c":"verbs"},{"id":"verbs_075","de":"lachen","ar":"يضحك","c":"verbs"},{"id":"verbs_076","de":"weinen","ar":"يبكي","c":"verbs"},{"id":"verbs_077","de":"lächeln","ar":"يبتسم","c":"verbs"},{"id":"verbs_078","de":"träumen","ar":"يحلم","c":"verbs"},{"id":"verbs_079","de":"aufstehen","ar":"يستيقظ / ينهض","c":"verbs"},{"id":"verbs_080","de":"waschen","ar":"يغسل","c":"verbs"},{"id":"verbs_081","de":"putzen","ar":"ينظف","c":"verbs"},{"id":"verbs_082","de":"duschen","ar":"يستحم","c":"verbs"},{"id":"verbs_083","de":"fallen","ar":"يسقط","c":"verbs"},{"id":"verbs_084","de":"ziehen","ar":"يسحب","c":"verbs"},{"id":"verbs_085","de":"drücken","ar":"يضغط / يدفع","c":"verbs"},{"id":"verbs_086","de":"schieben","ar":"يدفع","c":"verbs"},{"id":"verbs_087","de":"werfen","ar":"يرمي","c":"verbs"},{"id":"verbs_088","de":"fangen","ar":"يمسك (شيئاً متحركاً)","c":"verbs"},{"id":"verbs_089","de":"schneiden","ar":"يقطع","c":"verbs"},{"id":"verbs_090","de":"kleben","ar":"يلصق","c":"verbs"},{"id":"verbs_091","de":"malen","ar":"يرسم / يلوّن","c":"verbs"},{"id":"verbs_092","de":"zeichnen","ar":"يرسم (خطوط)","c":"verbs"},{"id":"verbs_093","de":"bauen","ar":"يبني","c":"verbs"},{"id":"verbs_094","de":"reparieren","ar":"يصلّح","c":"verbs"},{"id":"verbs_095","de":"benutzen","ar":"يستخدم","c":"verbs"},{"id":"verbs_096","de":"nutzen","ar":"ينتفع / يستخدم","c":"verbs"},{"id":"verbs_097","de":"zeigen","ar":"يُظهر / يُري","c":"verbs"},{"id":"verbs_098","de":"erzählen","ar":"يحكي / يروي","c":"verbs"},{"id":"verbs_099","de":"vergessen","ar":"ينسى","c":"verbs"},{"id":"verbs_100","de":"merken","ar":"يلاحظ / يتذكر","c":"verbs"},{"id":"verbs_101","de":"versuchen","ar":"يحاول","c":"verbs"},{"id":"verbs_102","de":"gewinnen","ar":"يفوز","c":"verbs"},{"id":"verbs_103","de":"verlieren","ar":"يخسر / يفقد","c":"verbs"},{"id":"verbs_104","de":"sparen","ar":"يوفّر","c":"verbs"},{"id":"verbs_105","de":"schicken","ar":"يرسل","c":"verbs"},{"id":"verbs_106","de":"senden","ar":"يرسل (رسمي)","c":"verbs"},{"id":"verbs_107","de":"bekommen","ar":"يحصل على","c":"verbs"},{"id":"verbs_108","de":"erhalten","ar":"يتلقى","c":"verbs"},{"id":"verbs_109","de":"schenken","ar":"يهدي","c":"verbs"},{"id":"verbs_110","de":"leihen","ar":"يستعير / يعير","c":"verbs"},{"id":"verbs_111","de":"mieten","ar":"يستأجر","c":"verbs"},{"id":"verbs_112","de":"wechseln","ar":"يغيّر","c":"verbs"},{"id":"verbs_113","de":"ändern","ar":"يعدّل","c":"verbs"},{"id":"verbs_114","de":"entscheiden","ar":"يقرر","c":"verbs"},{"id":"verbs_115","de":"wählen","ar":"يختار","c":"verbs"},{"id":"verbs_116","de":"gefallen","ar":"يعجبه","c":"verbs"},{"id":"verbs_117","de":"passieren","ar":"يحدث","c":"verbs"},{"id":"verbs_118","de":"geschehen","ar":"يقع (حدث)","c":"verbs"},{"id":"verbs_119","de":"stimmen","ar":"يصح / يطابق","c":"verbs"},{"id":"verbs_120","de":"dauern","ar":"يستغرق","c":"verbs"},{"id":"verbs_121","de":"gehören","ar":"ينتمي / يخص","c":"verbs"},{"id":"verbs_122","de":"folgen","ar":"يتبع","c":"verbs"},{"id":"verbs_123","de":"fehlen","ar":"يغيب / ينقص","c":"verbs"},{"id":"verbs_124","de":"vorbereiten","ar":"يحضّر","c":"verbs"},{"id":"verbs_125","de":"teilnehmen","ar":"يشارك","c":"verbs"},{"id":"verbs_126","de":"sich freuen","ar":"يفرح","c":"verbs"},{"id":"verbs_127","de":"sich treffen","ar":"يلتقي","c":"verbs"},{"id":"adjectives_001","de":"groß","ar":"كبير","c":"adjectives"},{"id":"adjectives_002","de":"klein","ar":"صغير","c":"adjectives"},{"id":"adjectives_003","de":"lang","ar":"طويل (شيء)","c":"adjectives"},{"id":"adjectives_004","de":"kurz","ar":"قصير","c":"adjectives"},{"id":"adjectives_005","de":"hoch","ar":"عالٍ","c":"adjectives"},{"id":"adjectives_006","de":"niedrig","ar":"منخفض","c":"adjectives"},{"id":"adjectives_007","de":"breit","ar":"عريض","c":"adjectives"},{"id":"adjectives_008","de":"eng","ar":"ضيق","c":"adjectives"},{"id":"adjectives_009","de":"dick","ar":"سميك / سمين","c":"adjectives"},{"id":"adjectives_010","de":"dünn","ar":"رفيع / نحيف","c":"adjectives"},{"id":"adjectives_011","de":"schwer","ar":"ثقيل / صعب","c":"adjectives"},{"id":"adjectives_012","de":"leicht","ar":"خفيف / سهل","c":"adjectives"},{"id":"adjectives_013","de":"neu","ar":"جديد","c":"adjectives"},{"id":"adjectives_014","de":"alt","ar":"قديم / كبير في السن","c":"adjectives"},{"id":"adjectives_015","de":"jung","ar":"شاب","c":"adjectives"},{"id":"adjectives_016","de":"schön","ar":"جميل","c":"adjectives"},{"id":"adjectives_017","de":"hässlich","ar":"قبيح","c":"adjectives"},{"id":"adjectives_018","de":"sauber","ar":"نظيف","c":"adjectives"},{"id":"adjectives_019","de":"schmutzig","ar":"متّسخ","c":"adjectives"},{"id":"adjectives_020","de":"teuer","ar":"غالٍ","c":"adjectives"},{"id":"adjectives_021","de":"billig","ar":"رخيص","c":"adjectives"},{"id":"adjectives_022","de":"günstig","ar":"مناسب السعر","c":"adjectives"},{"id":"adjectives_023","de":"reich","ar":"غني","c":"adjectives"},{"id":"adjectives_024","de":"arm","ar":"فقير","c":"adjectives"},{"id":"adjectives_025","de":"stark","ar":"قوي","c":"adjectives"},{"id":"adjectives_026","de":"schwach","ar":"ضعيف","c":"adjectives"},{"id":"adjectives_027","de":"schnell","ar":"سريع","c":"adjectives"},{"id":"adjectives_028","de":"langsam","ar":"بطيء","c":"adjectives"},{"id":"adjectives_029","de":"laut","ar":"عالي الصوت","c":"adjectives"},{"id":"adjectives_030","de":"leise","ar":"هادئ / منخفض الصوت","c":"adjectives"},{"id":"adjectives_031","de":"freundlich","ar":"ودود","c":"adjectives"},{"id":"adjectives_032","de":"nett","ar":"لطيف","c":"adjectives"},{"id":"adjectives_033","de":"böse","ar":"شرير","c":"adjectives"},{"id":"adjectives_034","de":"klug","ar":"ذكي","c":"adjectives"},{"id":"adjectives_035","de":"dumm","ar":"غبي","c":"adjectives"},{"id":"adjectives_036","de":"fleißig","ar":"مجتهد","c":"adjectives"},{"id":"adjectives_037","de":"faul","ar":"كسول","c":"adjectives"},{"id":"adjectives_038","de":"höflich","ar":"مؤدب","c":"adjectives"},{"id":"adjectives_039","de":"ehrlich","ar":"صادق","c":"adjectives"},{"id":"adjectives_040","de":"mutig","ar":"شجاع","c":"adjectives"},{"id":"adjectives_041","de":"ruhig","ar":"هادئ","c":"adjectives"},{"id":"adjectives_042","de":"interessant","ar":"مثير للاهتمام","c":"adjectives"},{"id":"adjectives_043","de":"langweilig","ar":"ممل","c":"adjectives"},{"id":"adjectives_044","de":"lustig","ar":"مضحك","c":"adjectives"},{"id":"adjectives_045","de":"wichtig","ar":"مهم","c":"adjectives"},{"id":"adjectives_046","de":"möglich","ar":"ممكن","c":"adjectives"},{"id":"adjectives_047","de":"unmöglich","ar":"مستحيل","c":"adjectives"},{"id":"adjectives_048","de":"einfach","ar":"بسيط","c":"adjectives"},{"id":"adjectives_049","de":"schwierig","ar":"صعب","c":"adjectives"},{"id":"adjectives_050","de":"frei","ar":"حر / فارغ","c":"adjectives"},{"id":"adjectives_051","de":"besetzt","ar":"مشغول / محجوز","c":"adjectives"},{"id":"adjectives_052","de":"offen","ar":"مفتوح","c":"adjectives"},{"id":"adjectives_053","de":"geschlossen","ar":"مغلق","c":"adjectives"},{"id":"adjectives_054","de":"voll","ar":"ممتلئ","c":"adjectives"},{"id":"adjectives_055","de":"leer","ar":"فارغ","c":"adjectives"},{"id":"adjectives_056","de":"wach","ar":"مستيقظ","c":"adjectives"},{"id":"adjectives_057","de":"bereit","ar":"مستعد","c":"adjectives"},{"id":"adjectives_058","de":"fertig","ar":"منتهٍ / جاهز","c":"adjectives"},{"id":"adjectives_059","de":"sicher","ar":"آمن / متأكد","c":"adjectives"},{"id":"adjectives_060","de":"gefährlich","ar":"خطير","c":"adjectives"},{"id":"adjectives_061","de":"wunderbar","ar":"رائع","c":"adjectives"},{"id":"adjectives_062","de":"toll","ar":"عظيم","c":"adjectives"},{"id":"adjectives_063","de":"super","ar":"ممتاز","c":"adjectives"},{"id":"adjectives_064","de":"normal","ar":"عادي","c":"adjectives"},{"id":"adjectives_065","de":"anders","ar":"مختلف","c":"adjectives"},{"id":"adjectives_066","de":"gleich","ar":"متساوٍ / نفسه","c":"adjectives"},{"id":"adjectives_067","de":"ähnlich","ar":"مشابه","c":"adjectives"},{"id":"adjectives_068","de":"nächste","ar":"التالي / الأقرب","c":"adjectives"},{"id":"adjectives_069","de":"letzte","ar":"الأخير","c":"adjectives"},{"id":"adjectives_070","de":"ganz","ar":"كامل","c":"adjectives"},{"id":"adjectives_071","de":"wenig","ar":"قليل","c":"adjectives"},{"id":"adjectives_072","de":"viel","ar":"كثير","c":"adjectives"},{"id":"objects_001","de":"das Handy","ar":"الموبايل","c":"objects"},{"id":"objects_002","de":"das Telefon","ar":"الهاتف","c":"objects"},{"id":"objects_003","de":"der Fernseher","ar":"التلفاز","c":"objects"},{"id":"objects_004","de":"das Radio","ar":"الراديو","c":"objects"},{"id":"objects_005","de":"der Laptop","ar":"اللابتوب","c":"objects"},{"id":"objects_006","de":"die Tastatur","ar":"لوحة المفاتيح","c":"objects"},{"id":"objects_007","de":"das Internet","ar":"الإنترنت","c":"objects"},{"id":"objects_008","de":"die E-Mail","ar":"البريد الإلكتروني","c":"objects"},{"id":"objects_009","de":"die Nachricht","ar":"الرسالة / الخبر","c":"objects"},{"id":"objects_010","de":"der Brief","ar":"الرسالة الورقية","c":"objects"},{"id":"objects_011","de":"das Passwort","ar":"كلمة المرور","c":"objects"},{"id":"objects_012","de":"das Konto","ar":"الحساب","c":"objects"},{"id":"objects_013","de":"die App","ar":"التطبيق","c":"objects"},{"id":"objects_014","de":"das Ladegerät","ar":"الشاحن","c":"objects"},{"id":"objects_015","de":"die Batterie","ar":"البطارية","c":"objects"},{"id":"objects_016","de":"die Steckdose","ar":"المقبس الكهربائي","c":"objects"},{"id":"objects_017","de":"der Drucker","ar":"الطابعة","c":"objects"},{"id":"objects_018","de":"die Zeitung","ar":"الجريدة","c":"objects"},{"id":"objects_019","de":"die Zeitschrift","ar":"المجلة","c":"objects"},{"id":"objects_020","de":"der Ausweis","ar":"بطاقة الهوية","c":"objects"},{"id":"objects_021","de":"das Geld","ar":"المال","c":"objects"},{"id":"objects_022","de":"das Bargeld","ar":"النقد","c":"objects"},{"id":"objects_023","de":"die Kreditkarte","ar":"بطاقة الائتمان","c":"objects"},{"id":"objects_024","de":"das Portemonnaie","ar":"المحفظة","c":"objects"},{"id":"objects_025","de":"die Münze","ar":"العملة المعدنية","c":"objects"},{"id":"objects_026","de":"der Schein","ar":"الورقة النقدية","c":"objects"},{"id":"objects_027","de":"das Feuerzeug","ar":"الولاعة","c":"objects"},{"id":"objects_028","de":"die Kerze","ar":"الشمعة","c":"objects"},{"id":"objects_029","de":"der Eimer","ar":"الدلو","c":"objects"},{"id":"objects_030","de":"die Dose","ar":"العلبة","c":"objects"},{"id":"objects_031","de":"die Kiste","ar":"الصندوق","c":"objects"},{"id":"objects_032","de":"die Tüte","ar":"الكيس","c":"objects"},{"id":"objects_033","de":"der Korb","ar":"السلة","c":"objects"},{"id":"objects_034","de":"das Seil","ar":"الحبل","c":"objects"},{"id":"objects_035","de":"der Hammer","ar":"المطرقة","c":"objects"},{"id":"objects_036","de":"die Schraube","ar":"المسمار اللولبي","c":"objects"},{"id":"objects_037","de":"das Werkzeug","ar":"الأداة","c":"objects"},{"id":"objects_038","de":"das Spielzeug","ar":"اللعبة","c":"objects"},{"id":"objects_039","de":"das Geschenk","ar":"الهدية","c":"objects"},{"id":"objects_040","de":"die Flagge","ar":"العلم","c":"objects"},{"id":"objects_041","de":"die Sache","ar":"الشيء","c":"objects"},{"id":"objects_042","de":"der Gegenstand","ar":"الغرض","c":"objects"},{"id":"feelings_001","de":"das Gefühl","ar":"الشعور","c":"feelings"},{"id":"feelings_002","de":"glücklich","ar":"سعيد","c":"feelings"},{"id":"feelings_003","de":"traurig","ar":"حزين","c":"feelings"},{"id":"feelings_004","de":"froh","ar":"مسرور","c":"feelings"},{"id":"feelings_005","de":"wütend","ar":"غاضب","c":"feelings"},{"id":"feelings_006","de":"nervös","ar":"متوتر","c":"feelings"},{"id":"feelings_007","de":"ängstlich","ar":"خائف","c":"feelings"},{"id":"feelings_008","de":"die Angst","ar":"الخوف","c":"feelings"},{"id":"feelings_009","de":"stolz","ar":"فخور","c":"feelings"},{"id":"feelings_010","de":"eifersüchtig","ar":"غيور","c":"feelings"},{"id":"feelings_011","de":"einsam","ar":"وحيد","c":"feelings"},{"id":"feelings_012","de":"allein","ar":"بمفرده","c":"feelings"},{"id":"feelings_013","de":"überrascht","ar":"متفاجئ","c":"feelings"},{"id":"feelings_014","de":"verliebt","ar":"واقع في الحب","c":"feelings"},{"id":"feelings_015","de":"die Liebe","ar":"الحب","c":"feelings"},{"id":"feelings_016","de":"der Hass","ar":"الكراهية","c":"feelings"},{"id":"feelings_017","de":"die Freude","ar":"الفرحة","c":"feelings"},{"id":"feelings_018","de":"der Spaß","ar":"المتعة","c":"feelings"},{"id":"feelings_019","de":"der Stress","ar":"الضغط العصبي","c":"feelings"},{"id":"feelings_020","de":"die Sorge","ar":"القلق","c":"feelings"},{"id":"feelings_021","de":"die Hoffnung","ar":"الأمل","c":"feelings"},{"id":"feelings_022","de":"der Traum","ar":"الحلم","c":"feelings"},{"id":"feelings_023","de":"die Überraschung","ar":"المفاجأة","c":"feelings"},{"id":"feelings_024","de":"die Laune","ar":"المزاج","c":"feelings"},{"id":"feelings_025","de":"gut gelaunt","ar":"في مزاج جيد","c":"feelings"},{"id":"feelings_026","de":"entspannt","ar":"مسترخٍ","c":"feelings"},{"id":"feelings_027","de":"gelangweilt","ar":"يشعر بالملل","c":"feelings"},{"id":"feelings_028","de":"enttäuscht","ar":"محبط","c":"feelings"},{"id":"feelings_029","de":"dankbar","ar":"ممتن","c":"feelings"},{"id":"feelings_030","de":"neugierig","ar":"فضولي","c":"feelings"},{"id":"feelings_031","de":"zufrieden","ar":"راضٍ","c":"feelings"},{"id":"feelings_032","de":"verlegen","ar":"محرج","c":"feelings"},{"id":"feelings_033","de":"müde","ar":"متعب","c":"feelings"},{"id":"feelings_034","de":"aufgeregt","ar":"متحمس","c":"feelings"},{"id":"shopping_001","de":"einkaufen","ar":"يتسوق","c":"shopping"},{"id":"shopping_002","de":"der Einkauf","ar":"المشتريات","c":"shopping"},{"id":"shopping_003","de":"der Laden","ar":"الدكان","c":"shopping"},{"id":"shopping_004","de":"das Kaufhaus","ar":"المتجر الكبير","c":"shopping"},{"id":"shopping_005","de":"der Preis","ar":"السعر","c":"shopping"},{"id":"shopping_006","de":"der Euro","ar":"اليورو","c":"shopping"},{"id":"shopping_007","de":"der Cent","ar":"السنت","c":"shopping"},{"id":"shopping_008","de":"das Angebot","ar":"العرض","c":"shopping"},{"id":"shopping_009","de":"der Rabatt","ar":"الخصم","c":"shopping"},{"id":"shopping_010","de":"die Kasse","ar":"الكاشير","c":"shopping"},{"id":"shopping_011","de":"der Kassenzettel","ar":"إيصال الشراء","c":"shopping"},{"id":"shopping_012","de":"der Kunde","ar":"الزبون","c":"shopping"},{"id":"shopping_013","de":"die Kundin","ar":"الزبونة","c":"shopping"},{"id":"shopping_014","de":"die Auswahl","ar":"الاختيار / التشكيلة","c":"shopping"},{"id":"shopping_015","de":"das Stück","ar":"القطعة","c":"shopping"},{"id":"shopping_016","de":"das Kilo","ar":"الكيلوغرام","c":"shopping"},{"id":"shopping_017","de":"das Pfund","ar":"نصف كيلو","c":"shopping"},{"id":"shopping_018","de":"der Liter","ar":"اللتر","c":"shopping"},{"id":"shopping_019","de":"die Packung","ar":"العبوة","c":"shopping"},{"id":"shopping_020","de":"die Verpackung","ar":"التغليف","c":"shopping"},{"id":"shopping_021","de":"die Einkaufsliste","ar":"قائمة التسوق","c":"shopping"},{"id":"shopping_022","de":"der Einkaufswagen","ar":"عربة التسوق","c":"shopping"},{"id":"shopping_023","de":"die Einkaufstasche","ar":"حقيبة التسوق","c":"shopping"},{"id":"shopping_024","de":"umtauschen","ar":"يستبدل","c":"shopping"},{"id":"shopping_025","de":"zurückgeben","ar":"يرجع / يعيد","c":"shopping"},{"id":"shopping_026","de":"anprobieren","ar":"يجرّب (ملابس)","c":"shopping"},{"id":"shopping_027","de":"Was kostet das?","ar":"كم يكلف هذا؟","c":"shopping"},{"id":"shopping_028","de":"Das ist zu teuer","ar":"هذا غالٍ جداً","c":"shopping"},{"id":"shopping_029","de":"Ich nehme es","ar":"سآخذه","c":"shopping"},{"id":"shopping_030","de":"Haben Sie...?","ar":"هل لديكم...؟","c":"shopping"},{"id":"shopping_031","de":"Ich suche...","ar":"أبحث عن...","c":"shopping"},{"id":"shopping_032","de":"Bar oder mit Karte?","ar":"نقداً أم بالبطاقة؟","c":"shopping"},{"id":"shopping_033","de":"das Wechselgeld","ar":"الباقي (فكة)","c":"shopping"},{"id":"shopping_034","de":"die Quittung","ar":"الإيصال","c":"shopping"},{"id":"shopping_035","de":"der Verkauf","ar":"البيع","c":"shopping"},{"id":"shopping_036","de":"der Flohmarkt","ar":"سوق الأشياء المستعملة","c":"shopping"},{"id":"shopping_037","de":"das Sonderangebot","ar":"العرض الخاص","c":"shopping"},{"id":"hobbies_001","de":"das Hobby","ar":"الهواية","c":"hobbies"},{"id":"hobbies_002","de":"die Freizeit","ar":"وقت الفراغ","c":"hobbies"},{"id":"hobbies_003","de":"die Musik","ar":"الموسيقى","c":"hobbies"},{"id":"hobbies_004","de":"das Lied","ar":"الأغنية","c":"hobbies"},{"id":"hobbies_005","de":"das Konzert","ar":"الحفلة الموسيقية","c":"hobbies"},{"id":"hobbies_006","de":"die Gitarre","ar":"الجيتار","c":"hobbies"},{"id":"hobbies_007","de":"das Klavier","ar":"البيانو","c":"hobbies"},{"id":"hobbies_008","de":"der Film","ar":"الفيلم","c":"hobbies"},{"id":"hobbies_009","de":"das Fernsehen","ar":"التلفزيون","c":"hobbies"},{"id":"hobbies_010","de":"die Serie","ar":"المسلسل","c":"hobbies"},{"id":"hobbies_011","de":"das Spiel","ar":"اللعبة","c":"hobbies"},{"id":"hobbies_012","de":"das Videospiel","ar":"لعبة الفيديو","c":"hobbies"},{"id":"hobbies_013","de":"der Fußball","ar":"كرة القدم","c":"hobbies"},{"id":"hobbies_014","de":"der Ball","ar":"الكرة","c":"hobbies"},{"id":"hobbies_015","de":"das Schwimmen","ar":"السباحة","c":"hobbies"},{"id":"hobbies_016","de":"das Radfahren","ar":"ركوب الدراجة","c":"hobbies"},{"id":"hobbies_017","de":"das Wandern","ar":"المشي لمسافات طويلة","c":"hobbies"},{"id":"hobbies_018","de":"das Laufen","ar":"الجري","c":"hobbies"},{"id":"hobbies_019","de":"das Team","ar":"الفريق","c":"hobbies"},{"id":"hobbies_020","de":"das Training","ar":"التدريب","c":"hobbies"},{"id":"hobbies_021","de":"das Fitnessstudio","ar":"صالة الألعاب الرياضية","c":"hobbies"},{"id":"hobbies_022","de":"das Malen","ar":"الرسم","c":"hobbies"},{"id":"hobbies_023","de":"das Kochen","ar":"الطبخ","c":"hobbies"},{"id":"hobbies_024","de":"das Lesen","ar":"القراءة","c":"hobbies"},{"id":"hobbies_025","de":"der Roman","ar":"الرواية","c":"hobbies"},{"id":"hobbies_026","de":"das Gedicht","ar":"القصيدة","c":"hobbies"},{"id":"hobbies_027","de":"die Party","ar":"الحفلة","c":"hobbies"},{"id":"hobbies_028","de":"das Fest","ar":"الاحتفال","c":"hobbies"},{"id":"hobbies_029","de":"der Ausflug","ar":"الرحلة القصيرة","c":"hobbies"},{"id":"hobbies_030","de":"das Picknick","ar":"النزهة","c":"hobbies"},{"id":"hobbies_031","de":"das Camping","ar":"التخييم","c":"hobbies"},{"id":"hobbies_032","de":"der Verein","ar":"النادي / الجمعية","c":"hobbies"},{"id":"hobbies_033","de":"die Mannschaft","ar":"الفريق الرياضي","c":"hobbies"},{"id":"hobbies_034","de":"das Tor","ar":"الهدف / البوابة","c":"hobbies"},{"id":"hobbies_035","de":"der Spieler","ar":"اللاعب","c":"hobbies"},{"id":"grammar_001","de":"in","ar":"في","c":"grammar"},{"id":"grammar_002","de":"an","ar":"على / عند (ملاصق)","c":"grammar"},{"id":"grammar_003","de":"auf","ar":"فوق / على","c":"grammar"},{"id":"grammar_004","de":"unter","ar":"تحت","c":"grammar"},{"id":"grammar_005","de":"über","ar":"فوق / حول","c":"grammar"},{"id":"grammar_006","de":"vor","ar":"أمام / قبل","c":"grammar"},{"id":"grammar_007","de":"hinter","ar":"خلف","c":"grammar"},{"id":"grammar_008","de":"zwischen","ar":"بين","c":"grammar"},{"id":"grammar_009","de":"mit","ar":"مع","c":"grammar"},{"id":"grammar_010","de":"ohne","ar":"بدون","c":"grammar"},{"id":"grammar_011","de":"für","ar":"من أجل","c":"grammar"},{"id":"grammar_012","de":"gegen","ar":"ضد","c":"grammar"},{"id":"grammar_013","de":"bei","ar":"عند","c":"grammar"},{"id":"grammar_014","de":"nach","ar":"بعد / إلى","c":"grammar"},{"id":"grammar_015","de":"aus","ar":"من (داخل)","c":"grammar"},{"id":"grammar_016","de":"von","ar":"من","c":"grammar"},{"id":"grammar_017","de":"zu","ar":"إلى","c":"grammar"},{"id":"grammar_018","de":"um","ar":"حوالي / حول","c":"grammar"},{"id":"grammar_019","de":"durch","ar":"عبر","c":"grammar"},{"id":"grammar_020","de":"seit","ar":"منذ","c":"grammar"},{"id":"grammar_021","de":"bis","ar":"حتى","c":"grammar"},{"id":"grammar_022","de":"während","ar":"أثناء","c":"grammar"},{"id":"grammar_023","de":"wegen","ar":"بسبب","c":"grammar"},{"id":"grammar_024","de":"weil","ar":"لأن","c":"grammar"},{"id":"grammar_025","de":"dass","ar":"أن (حرف توكيد)","c":"grammar"},{"id":"grammar_026","de":"wenn","ar":"إذا / عندما","c":"grammar"},{"id":"grammar_027","de":"dann","ar":"ثم / حينها","c":"grammar"},{"id":"grammar_028","de":"denn","ar":"لأن (تعليل)","c":"grammar"},{"id":"grammar_029","de":"deshalb","ar":"لذلك","c":"grammar"},{"id":"grammar_030","de":"trotzdem","ar":"مع ذلك","c":"grammar"},{"id":"grammar_031","de":"sondern","ar":"بل","c":"grammar"},{"id":"grammar_032","de":"doch","ar":"بلى / لكن","c":"grammar"},{"id":"grammar_033","de":"nur","ar":"فقط","c":"grammar"},{"id":"grammar_034","de":"zuerst","ar":"أولاً","c":"grammar"},{"id":"grammar_035","de":"danach","ar":"بعد ذلك","c":"grammar"},{"id":"grammar_036","de":"etwas","ar":"شيء ما","c":"grammar"},{"id":"grammar_037","de":"nichts","ar":"لا شيء","c":"grammar"},{"id":"grammar_038","de":"alles","ar":"كل شيء","c":"grammar"},{"id":"grammar_039","de":"jemand","ar":"شخص ما","c":"grammar"},{"id":"grammar_040","de":"niemand","ar":"لا أحد","c":"grammar"},{"id":"grammar_041","de":"man","ar":"المرء (ضمير عام)","c":"grammar"},{"id":"grammar_042","de":"mein","ar":"ملكي","c":"grammar"},{"id":"grammar_043","de":"dein","ar":"ملكك","c":"grammar"},{"id":"grammar_044","de":"unser","ar":"ملكنا","c":"grammar"},{"id":"grammar_045","de":"dieser","ar":"هذا","c":"grammar"},{"id":"grammar_046","de":"jeder","ar":"كل","c":"grammar"},{"id":"grammar_047","de":"alle","ar":"الجميع","c":"grammar"},{"id":"grammar_048","de":"einige","ar":"بعض","c":"grammar"},{"id":"grammar_049","de":"mehr","ar":"أكثر","c":"grammar"},{"id":"grammar_050","de":"weniger","ar":"أقل","c":"grammar"},{"id":"grammar_051","de":"genug","ar":"كافٍ","c":"grammar"},{"id":"grammar_052","de":"zusammen","ar":"معاً","c":"grammar"}]}
+\ No newline at end of file
+diff --git a/lib/feat/auth/ui/widgets/auth_scaffold.dart b/lib/feat/auth/ui/widgets/auth_scaffold.dart
+index 3aadcd7..f186b79 100644
+--- a/lib/feat/auth/ui/widgets/auth_scaffold.dart
++++ b/lib/feat/auth/ui/widgets/auth_scaffold.dart
+@@ -52,8 +52,7 @@ class _AuthScaffoldState extends State<AuthScaffold>
+   @override
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+-    final showImage = widget.image != null && !context.isKeyboardVisible;
+-    final canPop = Navigator.of(context).canPop();
++        final canPop = Navigator.of(context).canPop();
+ 
+     return GestureDetector(
+       behavior: HitTestBehavior.translucent,
+@@ -95,20 +94,12 @@ class _AuthScaffoldState extends State<AuthScaffold>
+                     child: Column(
+                       children: [
+                         if (widget.image != null)
+-                          AnimatedCrossFade(
+-                            duration: const Duration(milliseconds: 220),
+-                            sizeCurve: Curves.easeOutCubic,
+-                            crossFadeState: showImage
+-                                ? CrossFadeState.showFirst
+-                                : CrossFadeState.showSecond,
+-                            firstChild: _FloatingImage(
++                          RepaintBoundary(
++                            child: _FloatingImage(
+                               image: widget.image!,
+                               height: widget.imageHeight.h,
+                               float: _float,
+                             ),
+-                            secondChild: const SizedBox(
+-                              width: double.infinity,
+-                            ),
+                           ),
+                         FadeSlideIn(
+                           index: 1,
+diff --git a/lib/feat/vocabulary/ui/vocabulary_screen.dart b/lib/feat/vocabulary/ui/vocabulary_screen.dart
+index fcf8069..806178d 100644
+--- a/lib/feat/vocabulary/ui/vocabulary_screen.dart
++++ b/lib/feat/vocabulary/ui/vocabulary_screen.dart
+@@ -13,6 +13,9 @@ import '../../../core/theme/app_palette.dart';
+ import '../../../core/utils/responsive_extension.dart';
+ import '../../../core/widgets/app_skeleton.dart';
+ import '../../../core/widgets/app_snackbar.dart';
++import '../../home/logic/home_cubit.dart';
++import '../../wordgame/ui/widgets/word_game_banner.dart';
++import '../../wordgame/ui/word_categories_screen.dart';
+ import '../data/models/vocab_entry.dart';
+ import '../data/repo/german_pronunciation_player.dart';
+ import '../logic/vocab_cubit.dart';
+@@ -139,6 +142,17 @@ class _VocabularyViewState extends State<_VocabularyView>
+     }
+   }
+ 
++  void _openWordGame() {
++    final home = context.read<HomeCubit>();
++    Navigator.of(context).push(
++      MaterialPageRoute<void>(
++        builder: (_) => WordCategoriesScreen(
++          onSessionDone: (minutes) => home.addStudyMinutes(minutes),
++        ),
++      ),
++    );
++  }
++
+   @override
+   Widget build(BuildContext context) {
+     final palette = context.colors;
+@@ -183,6 +197,12 @@ class _VocabularyViewState extends State<_VocabularyView>
+                       child: _Header(onAdd: _addEntry),
+                     ),
+                   ),
++                  SliverPadding(
++                    padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
++                    sliver: SliverToBoxAdapter(
++                      child: WordGameBanner(onTap: _openWordGame),
++                    ),
++                  ),
+                   if (!state.loading && state.entries.isNotEmpty)
+                     SliverPadding(
+                       padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
+diff --git a/lib/feat/wordgame/data/models/word_card.dart b/lib/feat/wordgame/data/models/word_card.dart
+new file mode 100644
+index 0000000..cb55ba4
+--- /dev/null
++++ b/lib/feat/wordgame/data/models/word_card.dart
+@@ -0,0 +1,40 @@
++class WordCard {
++  const WordCard({
++    required this.id,
++    required this.german,
++    required this.arabic,
++    required this.category,
++  });
++
++  factory WordCard.fromJson(Map<String, dynamic> json) {
++    return WordCard(
++      id: json['id'] as String,
++      german: json['de'] as String,
++      arabic: json['ar'] as String,
++      category: json['c'] as String,
++    );
++  }
++
++  static const Set<String> _articles = {'der', 'die', 'das'};
++
++  final String id;
++  final String german;
++  final String arabic;
++  final String category;
++
++  String? get article {
++    final space = german.indexOf(' ');
++    if (space <= 0) return null;
++    final first = german.substring(0, space);
++    return _articles.contains(first) ? first : null;
++  }
++
++  bool get isNoun => article != null;
++
++  String get bare {
++    final art = article;
++    return art == null ? german : german.substring(art.length + 1);
++  }
++
++  int get letterCount => german.replaceAll(' ', '').length;
++}
+diff --git a/lib/feat/wordgame/data/models/word_category.dart b/lib/feat/wordgame/data/models/word_category.dart
+new file mode 100644
+index 0000000..617aa16
+--- /dev/null
++++ b/lib/feat/wordgame/data/models/word_category.dart
+@@ -0,0 +1,213 @@
++class WordCategory {
++  const WordCategory({
++    required this.key,
++    required this.emoji,
++    required this.ar,
++    required this.en,
++    required this.de,
++  });
++
++  final String key;
++  final String emoji;
++  final String ar;
++  final String en;
++  final String de;
++
++  String name(String code) => switch (code) {
++    'ar' => ar,
++    'de' => de,
++    _ => en,
++  };
++
++  static const List<WordCategory> all = [
++    WordCategory(
++      key: 'basics',
++      emoji: '👋',
++      ar: 'أساسيات وتحيات',
++      en: 'Basics & greetings',
++      de: 'Grundlagen',
++    ),
++    WordCategory(
++      key: 'numbers',
++      emoji: '🔢',
++      ar: 'الأرقام',
++      en: 'Numbers',
++      de: 'Zahlen',
++    ),
++    WordCategory(
++      key: 'time',
++      emoji: '⏰',
++      ar: 'الوقت والتواريخ',
++      en: 'Time & dates',
++      de: 'Zeit',
++    ),
++    WordCategory(
++      key: 'colors',
++      emoji: '🎨',
++      ar: 'الألوان',
++      en: 'Colors',
++      de: 'Farben',
++    ),
++    WordCategory(
++      key: 'family',
++      emoji: '👨‍👩‍👧',
++      ar: 'العائلة',
++      en: 'Family',
++      de: 'Familie',
++    ),
++    WordCategory(
++      key: 'food',
++      emoji: '🍽️',
++      ar: 'الأكل',
++      en: 'Food',
++      de: 'Essen',
++    ),
++    WordCategory(
++      key: 'drinks',
++      emoji: '☕',
++      ar: 'المشروبات',
++      en: 'Drinks',
++      de: 'Getränke',
++    ),
++    WordCategory(
++      key: 'fruitveg',
++      emoji: '🍎',
++      ar: 'فواكه وخضار',
++      en: 'Fruit & vegetables',
++      de: 'Obst & Gemüse',
++    ),
++    WordCategory(
++      key: 'home',
++      emoji: '🏠',
++      ar: 'البيت',
++      en: 'Home',
++      de: 'Wohnen',
++    ),
++    WordCategory(
++      key: 'body',
++      emoji: '🧍',
++      ar: 'الجسم',
++      en: 'Body',
++      de: 'Körper',
++    ),
++    WordCategory(
++      key: 'clothes',
++      emoji: '👕',
++      ar: 'الملابس',
++      en: 'Clothes',
++      de: 'Kleidung',
++    ),
++    WordCategory(
++      key: 'city',
++      emoji: '🏙️',
++      ar: 'المدينة والأماكن',
++      en: 'City & places',
++      de: 'Stadt',
++    ),
++    WordCategory(
++      key: 'transport',
++      emoji: '🚌',
++      ar: 'المواصلات',
++      en: 'Transport',
++      de: 'Verkehr',
++    ),
++    WordCategory(
++      key: 'travel',
++      emoji: '✈️',
++      ar: 'السفر',
++      en: 'Travel',
++      de: 'Reisen',
++    ),
++    WordCategory(
++      key: 'jobs',
++      emoji: '💼',
++      ar: 'الشغل والمهن',
++      en: 'Work & jobs',
++      de: 'Beruf',
++    ),
++    WordCategory(
++      key: 'school',
++      emoji: '🎓',
++      ar: 'الدراسة واللغة',
++      en: 'School & language',
++      de: 'Schule',
++    ),
++    WordCategory(
++      key: 'health',
++      emoji: '🩺',
++      ar: 'الصحة',
++      en: 'Health',
++      de: 'Gesundheit',
++    ),
++    WordCategory(
++      key: 'nature',
++      emoji: '🌦️',
++      ar: 'الطبيعة والطقس',
++      en: 'Nature & weather',
++      de: 'Natur & Wetter',
++    ),
++    WordCategory(
++      key: 'animals',
++      emoji: '🐪',
++      ar: 'الحيوانات',
++      en: 'Animals',
++      de: 'Tiere',
++    ),
++    WordCategory(
++      key: 'verbs',
++      emoji: '🏃',
++      ar: 'أفعال أساسية',
++      en: 'Essential verbs',
++      de: 'Verben',
++    ),
++    WordCategory(
++      key: 'adjectives',
++      emoji: '✨',
++      ar: 'صفات',
++      en: 'Adjectives',
++      de: 'Adjektive',
++    ),
++    WordCategory(
++      key: 'objects',
++      emoji: '📱',
++      ar: 'أشياء وتكنولوجيا',
++      en: 'Things & tech',
++      de: 'Dinge & Technik',
++    ),
++    WordCategory(
++      key: 'feelings',
++      emoji: '😊',
++      ar: 'المشاعر',
++      en: 'Feelings',
++      de: 'Gefühle',
++    ),
++    WordCategory(
++      key: 'shopping',
++      emoji: '🛍️',
++      ar: 'التسوق',
++      en: 'Shopping',
++      de: 'Einkaufen',
++    ),
++    WordCategory(
++      key: 'hobbies',
++      emoji: '⚽',
++      ar: 'الهوايات',
++      en: 'Hobbies',
++      de: 'Freizeit',
++    ),
++    WordCategory(
++      key: 'grammar',
++      emoji: '🔗',
++      ar: 'حروف وكلمات ربط',
++      en: 'Little words',
++      de: 'Kleine Wörter',
++    ),
++  ];
++
++  static WordCategory? byKey(String key) {
++    for (final category in all) {
++      if (category.key == key) return category;
++    }
++    return null;
++  }
++}
+diff --git a/lib/feat/wordgame/data/models/word_progress.dart b/lib/feat/wordgame/data/models/word_progress.dart
+new file mode 100644
+index 0000000..cc9a948
+--- /dev/null
++++ b/lib/feat/wordgame/data/models/word_progress.dart
+@@ -0,0 +1,126 @@
++class WordProgress {
++  const WordProgress({
++    required this.wordId,
++    required this.updatedAt,
++    this.box = 0,
++    this.correct = 0,
++    this.wrong = 0,
++    this.dueAt,
++    this.lastSeenAt,
++    this.masteredAt,
++  });
++
++  factory WordProgress.fromJson(Map<String, dynamic> json) {
++    return WordProgress(
++      wordId: json['id'] as String,
++      box: (json['box'] as num?)?.toInt() ?? 0,
++      correct: (json['correct'] as num?)?.toInt() ?? 0,
++      wrong: (json['wrong'] as num?)?.toInt() ?? 0,
++      dueAt: _parse(json['due']),
++      lastSeenAt: _parse(json['seen']),
++      masteredAt: _parse(json['mastered']),
++      updatedAt: _parse(json['updated']) ?? DateTime.fromMillisecondsSinceEpoch(0),
++    );
++  }
++
++  factory WordProgress.fromRow(Map<String, dynamic> row) {
++    return WordProgress(
++      wordId: row['word_id'] as String,
++      box: (row['box'] as num?)?.toInt() ?? 0,
++      correct: (row['correct_count'] as num?)?.toInt() ?? 0,
++      wrong: (row['wrong_count'] as num?)?.toInt() ?? 0,
++      dueAt: _parse(row['due_at']),
++      lastSeenAt: _parse(row['last_seen_at']),
++      masteredAt: _parse(row['mastered_at']),
++      updatedAt:
++          _parse(row['updated_at']) ?? DateTime.fromMillisecondsSinceEpoch(0),
++    );
++  }
++
++  static const int maxBox = 5;
++
++  static const List<Duration> intervals = [
++    Duration.zero,
++    Duration(days: 1),
++    Duration(days: 2),
++    Duration(days: 4),
++    Duration(days: 7),
++    Duration(days: 14),
++  ];
++
++  final String wordId;
++  final int box;
++  final int correct;
++  final int wrong;
++  final DateTime? dueAt;
++  final DateTime? lastSeenAt;
++  final DateTime? masteredAt;
++  final DateTime updatedAt;
++
++  bool get isMastered => box >= maxBox;
++
++  bool get isFresh => box == 0 && correct == 0 && wrong == 0;
++
++  bool isDue(DateTime now) {
++    if (isFresh) return false;
++    final due = dueAt;
++    return due == null || !due.isAfter(now);
++  }
++
++  WordProgress answered({required bool right, required DateTime now}) {
++    final nextBox = right
++        ? (box + 1 > maxBox ? maxBox : box + 1)
++        : (box >= 2 ? box - 2 : 0);
++    return WordProgress(
++      wordId: wordId,
++      box: nextBox,
++      correct: correct + (right ? 1 : 0),
++      wrong: wrong + (right ? 0 : 1),
++      dueAt: now.add(right ? intervals[nextBox] : Duration.zero),
++      lastSeenAt: now,
++      masteredAt: nextBox >= maxBox ? (masteredAt ?? now) : masteredAt,
++      updatedAt: now,
++    );
++  }
++
++  WordProgress seen({required DateTime now}) {
++    return WordProgress(
++      wordId: wordId,
++      box: box,
++      correct: correct,
++      wrong: wrong,
++      dueAt: dueAt ?? now,
++      lastSeenAt: now,
++      masteredAt: masteredAt,
++      updatedAt: now,
++    );
++  }
++
++  Map<String, dynamic> toJson() => {
++    'id': wordId,
++    'box': box,
++    'correct': correct,
++    'wrong': wrong,
++    'due': dueAt?.toUtc().toIso8601String(),
++    'seen': lastSeenAt?.toUtc().toIso8601String(),
++    'mastered': masteredAt?.toUtc().toIso8601String(),
++    'updated': updatedAt.toUtc().toIso8601String(),
++  };
++
++  Map<String, dynamic> toRow(String userId) => {
++    'user_id': userId,
++    'word_id': wordId,
++    'box': box,
++    'correct_count': correct,
++    'wrong_count': wrong,
++    'due_at': dueAt?.toUtc().toIso8601String(),
++    'last_seen_at': lastSeenAt?.toUtc().toIso8601String(),
++    'mastered_at': masteredAt?.toUtc().toIso8601String(),
++    'updated_at': updatedAt.toUtc().toIso8601String(),
++  };
++
++  static DateTime? _parse(Object? value) {
++    if (value is! String || value.isEmpty) return null;
++    return DateTime.tryParse(value)?.toLocal();
++  }
++}
+diff --git a/lib/feat/wordgame/data/word_bank.dart b/lib/feat/wordgame/data/word_bank.dart
+new file mode 100644
+index 0000000..8d03a7e
+--- /dev/null
++++ b/lib/feat/wordgame/data/word_bank.dart
+@@ -0,0 +1,29 @@
++import 'dart:convert';
++
++import 'package:flutter/services.dart';
++
++import 'models/word_card.dart';
++
++class WordBank {
++  WordBank._();
++
++  static final WordBank instance = WordBank._();
++
++  static const String _asset = 'assets/words/a1_words.json';
++
++  List<WordCard>? _cache;
++
++  Future<List<WordCard>> load() async {
++    final cached = _cache;
++    if (cached != null) return cached;
++    final raw = await rootBundle.loadString(_asset);
++    final decoded = jsonDecode(raw) as Map<String, dynamic>;
++    final list = decoded['words'] as List;
++    final words = [
++      for (final item in list)
++        WordCard.fromJson(Map<String, dynamic>.from(item as Map)),
++    ];
++    _cache = words;
++    return words;
++  }
++}
+diff --git a/lib/feat/wordgame/data/word_game_repo.dart b/lib/feat/wordgame/data/word_game_repo.dart
+new file mode 100644
+index 0000000..39138f3
+--- /dev/null
++++ b/lib/feat/wordgame/data/word_game_repo.dart
+@@ -0,0 +1,159 @@
++import 'dart:convert';
++
++import 'package:flutter/foundation.dart';
++import 'package:shared_preferences/shared_preferences.dart';
++import 'package:supabase_flutter/supabase_flutter.dart';
++
++import '../../../core/supabase/supabase_service.dart';
++import 'models/word_progress.dart';
++
++class WordGameRepo {
++  static const String _progressKey = 'word_game_progress_v1';
++  static const String _pendingKey = 'word_game_pending_v1';
++  static const String _table = 'word_game_progress';
++  static const int _pageSize = 500;
++  static const int _pushChunk = 200;
++
++  String get _scopedProgressKey =>
++      SupabaseService.instance.scopedStorageKey(_progressKey);
++
++  String get _scopedPendingKey =>
++      SupabaseService.instance.scopedStorageKey(_pendingKey);
++
++  Future<Map<String, WordProgress>> loadLocal() async {
++    final prefs = await SharedPreferences.getInstance();
++    return _decode(prefs.getString(_scopedProgressKey));
++  }
++
++  Future<Map<String, WordProgress>?> syncRemote(
++    Map<String, WordProgress> local,
++  ) async {
++    final client = SupabaseService.instance.client;
++    final userId = SupabaseService.instance.currentUserId;
++    if (client == null || userId == null) return null;
++    try {
++      final prefs = await SharedPreferences.getInstance();
++      final remote = await _fetchRemote(client, userId);
++      final merged = <String, WordProgress>{...remote};
++      for (final entry in local.entries) {
++        final other = merged[entry.key];
++        if (other == null || entry.value.updatedAt.isAfter(other.updatedAt)) {
++          merged[entry.key] = entry.value;
++        }
++      }
++      await _saveLocal(prefs, merged);
++
++      final toPush = <String>{
++        ...?prefs.getStringList(_scopedPendingKey),
++        for (final entry in merged.entries)
++          if (remote[entry.key] == null ||
++              entry.value.updatedAt.isAfter(remote[entry.key]!.updatedAt))
++            entry.key,
++      };
++      if (toPush.isNotEmpty) {
++        await _push(client, userId, [
++          for (final id in toPush)
++            if (merged[id] != null) merged[id]!,
++        ]);
++        await prefs.remove(_scopedPendingKey);
++      }
++      return merged;
++    } catch (error) {
++      debugPrint('WordGameRepo sync failed, keeping local progress: $error');
++      return null;
++    }
++  }
++
++  Future<void> save(
++    Map<String, WordProgress> all,
++    Set<String> changedIds,
++  ) async {
++    final prefs = await SharedPreferences.getInstance();
++    await _saveLocal(prefs, all);
++    final pending = <String>{
++      ...?prefs.getStringList(_scopedPendingKey),
++      ...changedIds,
++    };
++    await prefs.setStringList(_scopedPendingKey, pending.toList());
++
++    final client = SupabaseService.instance.client;
++    final userId = SupabaseService.instance.currentUserId;
++    if (client == null || userId == null) return;
++    try {
++      await _push(client, userId, [
++        for (final id in pending)
++          if (all[id] != null) all[id]!,
++      ]);
++      await prefs.remove(_scopedPendingKey);
++    } catch (error) {
++      debugPrint('WordGameRepo push queued for retry: $error');
++    }
++  }
++
++  Future<Map<String, WordProgress>> _fetchRemote(
++    SupabaseClient client,
++    String userId,
++  ) async {
++    final result = <String, WordProgress>{};
++    var from = 0;
++    while (true) {
++      final rows = await client
++          .from(_table)
++          .select()
++          .eq('user_id', userId)
++          .order('word_id')
++          .range(from, from + _pageSize - 1)
++          .timeout(const Duration(seconds: 12));
++      for (final row in rows) {
++        final progress = WordProgress.fromRow(row);
++        result[progress.wordId] = progress;
++      }
++      if (rows.length < _pageSize) break;
++      from += _pageSize;
++    }
++    return result;
++  }
++
++  Future<void> _push(
++    SupabaseClient client,
++    String userId,
++    List<WordProgress> items,
++  ) async {
++    for (var i = 0; i < items.length; i += _pushChunk) {
++      final chunk = items.sublist(
++        i,
++        i + _pushChunk > items.length ? items.length : i + _pushChunk,
++      );
++      await client
++          .from(_table)
++          .upsert([for (final item in chunk) item.toRow(userId)],
++              onConflict: 'user_id,word_id')
++          .timeout(const Duration(seconds: 12));
++    }
++  }
++
++  Map<String, WordProgress> _decode(String? raw) {
++    if (raw == null) return {};
++    try {
++      final list = jsonDecode(raw) as List;
++      return {
++        for (final item in list)
++          (item as Map)['id'] as String: WordProgress.fromJson(
++            Map<String, dynamic>.from(item),
++          ),
++      };
++    } catch (_) {
++      return {};
++    }
++  }
++
++  Future<void> _saveLocal(
++    SharedPreferences prefs,
++    Map<String, WordProgress> all,
++  ) {
++    return prefs.setString(
++      _scopedProgressKey,
++      jsonEncode([for (final item in all.values) item.toJson()]),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/logic/word_game_cubit.dart b/lib/feat/wordgame/logic/word_game_cubit.dart
+new file mode 100644
+index 0000000..fb90818
+--- /dev/null
++++ b/lib/feat/wordgame/logic/word_game_cubit.dart
+@@ -0,0 +1,253 @@
++import 'dart:math' as math;
++
++import 'package:flutter/foundation.dart';
++import 'package:flutter_bloc/flutter_bloc.dart';
++
++import '../../vocabulary/data/vocab_answer_checker.dart';
++import '../data/models/word_card.dart';
++import '../data/models/word_progress.dart';
++import '../data/word_bank.dart';
++import '../data/word_game_repo.dart';
++import 'word_game_state.dart';
++
++class WordGameCubit extends Cubit<WordGameState> {
++  WordGameCubit(this._repo, {WordBank? bank})
++    : _bank = bank ?? WordBank.instance,
++      super(const WordGameState());
++
++  static const int sessionSize = 12;
++  static const int maxDuePerSession = 8;
++  static const int requeueGap = 3;
++
++  final WordGameRepo _repo;
++  final WordBank _bank;
++  final math.Random _random = math.Random();
++  Future<void> _saving = Future<void>.value();
++
++  Future<void> load() async {
++    final words = await _bank.load();
++    final local = await _repo.loadLocal();
++    if (isClosed) return;
++    emit(state.copyWith(loading: false, words: words, progress: local));
++    final merged = await _repo.syncRemote(local);
++    if (isClosed || merged == null) return;
++    if (state.phase == WordGamePhase.menu) {
++      emit(state.copyWith(progress: merged));
++    }
++  }
++
++  void start(String? categoryKey) {
++    final now = DateTime.now();
++    final due = <WordCard>[];
++    final fresh = <WordCard>[];
++    final known = <WordCard>[];
++    for (final word in state.words) {
++      if (categoryKey != null && word.category != categoryKey) continue;
++      final progress = state.progress[word.id];
++      if (progress == null || progress.isFresh) {
++        fresh.add(word);
++      } else if (progress.isDue(now)) {
++        due.add(word);
++      } else {
++        known.add(word);
++      }
++    }
++    due.sort((a, b) {
++      final left = state.progress[a.id]?.dueAt ?? now;
++      final right = state.progress[b.id]?.dueAt ?? now;
++      return left.compareTo(right);
++    });
++    if (categoryKey == null) fresh.shuffle(_random);
++    known.shuffle(_random);
++
++    final picked = <SessionCard>[];
++    for (final word in due.take(maxDuePerSession)) {
++      picked.add(SessionCard(word: word, stage: CardStage.recall));
++    }
++    for (final word in fresh) {
++      if (picked.length >= sessionSize) break;
++      picked.add(
++        SessionCard(word: word, stage: CardStage.learn, wasFresh: true),
++      );
++    }
++    for (final word in known) {
++      if (picked.length >= sessionSize) break;
++      picked.add(
++        SessionCard(word: word, stage: CardStage.recall, practice: true),
++      );
++    }
++    if (picked.isEmpty) return;
++    picked.shuffle(_random);
++
++    emit(
++      WordGameState(
++        loading: false,
++        words: state.words,
++        progress: state.progress,
++        phase: WordGamePhase.playing,
++        categoryKey: categoryKey,
++        queue: picked,
++        total: picked.length,
++        throwSeed: _random.nextInt(1 << 30),
++        startedAt: now,
++      ),
++    );
++  }
++
++  void useHint() {
++    final card = state.current;
++    if (card == null || state.feedback != AnswerFeedback.none) return;
++    if (card.stage == CardStage.learn) return;
++    final max = card.word.german.length;
++    if (state.hintLevel >= max) return;
++    emit(state.copyWith(hintLevel: state.hintLevel + 1));
++  }
++
++  void submit(String input) {
++    final card = state.current;
++    if (card == null || state.feedback != AnswerFeedback.none) return;
++    final text = input.trim();
++    if (text.isEmpty) return;
++    final result = VocabAnswerChecker.check(
++      expected: card.word.german,
++      userInput: text,
++    );
++    final now = DateTime.now();
++    if (result.isCorrect) {
++      _onCorrect(card, result, now);
++    } else {
++      _onWrong(card, result, now);
++    }
++  }
++
++  void next() {
++    final card = state.current;
++    if (card == null || state.feedback == AnswerFeedback.none) return;
++    final wasCorrect = state.feedback == AnswerFeedback.correct;
++    var queue = state.queue.sublist(1);
++
++    if (card.stage == CardStage.learn) {
++      final again = wasCorrect ? card.copyWith(stage: CardStage.recall) : card;
++      queue = _insert(queue, again, wasCorrect ? requeueGap : 2);
++    } else if (!wasCorrect) {
++      queue = _insert(queue, card.copyWith(stage: CardStage.learn), 2);
++    }
++
++    if (state.lives <= 0 || queue.isEmpty) {
++      emit(
++        state.copyWith(
++          queue: const [],
++          phase: WordGamePhase.summary,
++          feedback: AnswerFeedback.none,
++          clearCheck: true,
++          hintLevel: 0,
++          finishedAt: DateTime.now(),
++        ),
++      );
++      return;
++    }
++
++    emit(
++      state.copyWith(
++        queue: queue,
++        feedback: AnswerFeedback.none,
++        clearCheck: true,
++        hintLevel: 0,
++        throwSeed: _random.nextInt(1 << 30),
++      ),
++    );
++  }
++
++  void backToMenu() {
++    emit(
++      WordGameState(
++        loading: false,
++        words: state.words,
++        progress: state.progress,
++      ),
++    );
++  }
++
++  void _onCorrect(SessionCard card, VocabCheckResult result, DateTime now) {
++    final hinted = state.hintLevel > 0;
++    final recall = card.stage == CardStage.recall;
++    var progress = state.progress;
++
++    if (recall && !card.practice) {
++      final base =
++          progress[card.word.id] ??
++          WordProgress(wordId: card.word.id, updatedAt: now);
++      final updated = hinted
++          ? base.seen(now: now)
++          : base.answered(right: true, now: now);
++      progress = {...progress, card.word.id: updated};
++    }
++
++    final combo = hinted ? 0 : state.combo + 1;
++    final bonus = combo > 10 ? 10 : combo;
++    final gained = recall ? (hinted ? 4 : 10 + 2 * bonus) : 3;
++    final learned = recall && card.wasFresh && !hinted
++        ? {...state.learnedIds, card.word.id}
++        : state.learnedIds;
++
++    emit(
++      state.copyWith(
++        progress: progress,
++        feedback: AnswerFeedback.correct,
++        lastCheck: result,
++        score: state.score + gained,
++        combo: combo,
++        bestCombo: combo > state.bestCombo ? combo : state.bestCombo,
++        correctCount: state.correctCount + (recall ? 1 : 0),
++        learnedIds: learned,
++      ),
++    );
++    if (recall && !card.practice) _persist({card.word.id});
++  }
++
++  void _onWrong(SessionCard card, VocabCheckResult result, DateTime now) {
++    final recall = card.stage == CardStage.recall;
++    var progress = state.progress;
++    var missed = state.missed;
++
++    if (recall) {
++      final base =
++          progress[card.word.id] ??
++          WordProgress(wordId: card.word.id, updatedAt: now);
++      progress = {
++        ...progress,
++        card.word.id: base.answered(right: false, now: now),
++      };
++      if (!missed.any((word) => word.id == card.word.id)) {
++        missed = [...missed, card.word];
++      }
++    }
++
++    emit(
++      state.copyWith(
++        progress: progress,
++        feedback: AnswerFeedback.wrong,
++        lastCheck: result,
++        combo: 0,
++        lives: recall ? state.lives - 1 : state.lives,
++        wrongCount: state.wrongCount + (recall ? 1 : 0),
++        missed: missed,
++      ),
++    );
++    if (recall) _persist({card.word.id});
++  }
++
++  List<SessionCard> _insert(List<SessionCard> list, SessionCard card, int at) {
++    final index = at > list.length ? list.length : at;
++    return [...list.sublist(0, index), card, ...list.sublist(index)];
++  }
++
++  void _persist(Set<String> ids) {
++    final snapshot = Map<String, WordProgress>.of(state.progress);
++    _saving = _saving
++        .then((_) => _repo.save(snapshot, ids))
++        .catchError((Object error) {
++          debugPrint('WordGameCubit save failed: $error');
++        });
++  }
++}
+diff --git a/lib/feat/wordgame/logic/word_game_state.dart b/lib/feat/wordgame/logic/word_game_state.dart
+new file mode 100644
+index 0000000..3578cdb
+--- /dev/null
++++ b/lib/feat/wordgame/logic/word_game_state.dart
+@@ -0,0 +1,198 @@
++import '../../vocabulary/data/vocab_answer_checker.dart';
++import '../data/models/word_card.dart';
++import '../data/models/word_progress.dart';
++
++enum WordGamePhase { menu, playing, summary }
++
++enum AnswerFeedback { none, correct, wrong }
++
++enum CardStage { learn, recall }
++
++class SessionCard {
++  const SessionCard({
++    required this.word,
++    required this.stage,
++    this.wasFresh = false,
++    this.practice = false,
++  });
++
++  final WordCard word;
++  final CardStage stage;
++  final bool wasFresh;
++  final bool practice;
++
++  SessionCard copyWith({CardStage? stage}) {
++    return SessionCard(
++      word: word,
++      stage: stage ?? this.stage,
++      wasFresh: wasFresh,
++      practice: practice,
++    );
++  }
++}
++
++class WordGameState {
++  const WordGameState({
++    this.loading = true,
++    this.words = const [],
++    this.progress = const {},
++    this.phase = WordGamePhase.menu,
++    this.categoryKey,
++    this.queue = const [],
++    this.total = 0,
++    this.feedback = AnswerFeedback.none,
++    this.lastCheck,
++    this.hintLevel = 0,
++    this.lives = maxLives,
++    this.score = 0,
++    this.combo = 0,
++    this.bestCombo = 0,
++    this.correctCount = 0,
++    this.wrongCount = 0,
++    this.learnedIds = const {},
++    this.missed = const [],
++    this.throwSeed = 0,
++    this.startedAt,
++    this.finishedAt,
++  });
++
++  static const int maxLives = 5;
++
++  final bool loading;
++  final List<WordCard> words;
++  final Map<String, WordProgress> progress;
++  final WordGamePhase phase;
++  final String? categoryKey;
++  final List<SessionCard> queue;
++  final int total;
++  final AnswerFeedback feedback;
++  final VocabCheckResult? lastCheck;
++  final int hintLevel;
++  final int lives;
++  final int score;
++  final int combo;
++  final int bestCombo;
++  final int correctCount;
++  final int wrongCount;
++  final Set<String> learnedIds;
++  final List<WordCard> missed;
++  final int throwSeed;
++  final DateTime? startedAt;
++  final DateTime? finishedAt;
++
++  SessionCard? get current => queue.isEmpty ? null : queue.first;
++
++  int get remaining => queue.length;
++
++  int get sessionMinutes {
++    final start = startedAt;
++    if (start == null) return 0;
++    final end = finishedAt ?? DateTime.now();
++    final seconds = end.difference(start).inSeconds;
++    return seconds <= 0 ? 0 : (seconds / 60).ceil();
++  }
++
++  double get accuracy {
++    final answered = correctCount + wrongCount;
++    return answered == 0 ? 0 : correctCount / answered;
++  }
++
++  int masteredCount() => [
++    for (final p in progress.values)
++      if (p.isMastered) p,
++  ].length;
++
++  int learnedCount() => [
++    for (final p in progress.values)
++      if (!p.isFresh) p,
++  ].length;
++
++  int dueCount(DateTime now, {String? category}) {
++    final byId = {for (final w in words) w.id: w};
++    var count = 0;
++    for (final p in progress.values) {
++      if (!p.isDue(now)) continue;
++      final word = byId[p.wordId];
++      if (word == null) continue;
++      if (category != null && word.category != category) continue;
++      count++;
++    }
++    return count;
++  }
++
++  int totalIn(String category) => [
++    for (final w in words)
++      if (w.category == category) w,
++  ].length;
++
++  int learnedIn(String category) {
++    var count = 0;
++    for (final w in words) {
++      if (w.category != category) continue;
++      final p = progress[w.id];
++      if (p != null && !p.isFresh) count++;
++    }
++    return count;
++  }
++
++  int masteredIn(String category) {
++    var count = 0;
++    for (final w in words) {
++      if (w.category != category) continue;
++      final p = progress[w.id];
++      if (p != null && p.isMastered) count++;
++    }
++    return count;
++  }
++
++  WordGameState copyWith({
++    bool? loading,
++    List<WordCard>? words,
++    Map<String, WordProgress>? progress,
++    WordGamePhase? phase,
++    String? categoryKey,
++    bool clearCategory = false,
++    List<SessionCard>? queue,
++    int? total,
++    AnswerFeedback? feedback,
++    VocabCheckResult? lastCheck,
++    bool clearCheck = false,
++    int? hintLevel,
++    int? lives,
++    int? score,
++    int? combo,
++    int? bestCombo,
++    int? correctCount,
++    int? wrongCount,
++    Set<String>? learnedIds,
++    List<WordCard>? missed,
++    int? throwSeed,
++    DateTime? startedAt,
++    DateTime? finishedAt,
++    bool clearFinished = false,
++  }) {
++    return WordGameState(
++      loading: loading ?? this.loading,
++      words: words ?? this.words,
++      progress: progress ?? this.progress,
++      phase: phase ?? this.phase,
++      categoryKey: clearCategory ? null : (categoryKey ?? this.categoryKey),
++      queue: queue ?? this.queue,
++      total: total ?? this.total,
++      feedback: feedback ?? this.feedback,
++      lastCheck: clearCheck ? null : (lastCheck ?? this.lastCheck),
++      hintLevel: hintLevel ?? this.hintLevel,
++      lives: lives ?? this.lives,
++      score: score ?? this.score,
++      combo: combo ?? this.combo,
++      bestCombo: bestCombo ?? this.bestCombo,
++      correctCount: correctCount ?? this.correctCount,
++      wrongCount: wrongCount ?? this.wrongCount,
++      learnedIds: learnedIds ?? this.learnedIds,
++      missed: missed ?? this.missed,
++      throwSeed: throwSeed ?? this.throwSeed,
++      startedAt: startedAt ?? this.startedAt,
++      finishedAt: clearFinished ? null : (finishedAt ?? this.finishedAt),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/answer_bar.dart b/lib/feat/wordgame/ui/widgets/answer_bar.dart
+new file mode 100644
+index 0000000..f644621
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/answer_bar.dart
+@@ -0,0 +1,276 @@
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/localization/app_strings.dart';
++import '../../../../core/theme/app_palette.dart';
++import '../word_game_strings.dart';
++
++class AnswerBar extends StatefulWidget {
++  const AnswerBar({
++    super.key,
++    required this.strings,
++    required this.locked,
++    required this.showNext,
++    required this.hintEnabled,
++    required this.onSubmit,
++    required this.onNext,
++    required this.onHint,
++    required this.resetToken,
++  });
++
++  final int resetToken;
++  final AppStrings strings;
++  final bool locked;
++  final bool showNext;
++  final bool hintEnabled;
++  final ValueChanged<String> onSubmit;
++  final VoidCallback onNext;
++  final VoidCallback onHint;
++
++  @override
++  State<AnswerBar> createState() => _AnswerBarState();
++}
++
++class _AnswerBarState extends State<AnswerBar> {
++  static const List<String> _specials = ['ä', 'ö', 'ü', 'ß'];
++
++  final TextEditingController _controller = TextEditingController();
++  final FocusNode _focus = FocusNode();
++
++  @override
++  void didUpdateWidget(covariant AnswerBar oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    if (oldWidget.resetToken != widget.resetToken) {
++      _controller.clear();
++    }
++  }
++
++  @override
++  void dispose() {
++    _controller.dispose();
++    _focus.dispose();
++    super.dispose();
++  }
++
++  void _insert(String char) {
++    if (widget.locked) return;
++    HapticFeedback.selectionClick();
++    final value = _controller.value;
++    final start = value.selection.start < 0
++        ? value.text.length
++        : value.selection.start;
++    final end = value.selection.end < 0 ? value.text.length : value.selection.end;
++    final text = value.text.replaceRange(start, end, char);
++    _controller.value = TextEditingValue(
++      text: text,
++      selection: TextSelection.collapsed(offset: start + char.length),
++    );
++  }
++
++  void _submit() {
++    if (widget.showNext) {
++      widget.onNext();
++      return;
++    }
++    widget.onSubmit(_controller.text);
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Container(
++      padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
++      decoration: BoxDecoration(
++        color: palette.card,
++        border: Border(top: BorderSide(color: palette.border)),
++      ),
++      child: Column(
++        mainAxisSize: MainAxisSize.min,
++        children: [
++          Row(
++            mainAxisAlignment: MainAxisAlignment.center,
++            children: [
++              for (final char in _specials)
++                Padding(
++                  padding: const EdgeInsets.symmetric(horizontal: 5),
++                  child: _KeyChip(label: char, onTap: () => _insert(char)),
++                ),
++            ],
++          ),
++          const SizedBox(height: 10),
++          Row(
++            children: [
++              _RoundAction(
++                icon: Icons.lightbulb_rounded,
++                tooltip: WordGameStrings.text(widget.strings, 'hint'),
++                enabled: widget.hintEnabled && !widget.locked,
++                onTap: widget.onHint,
++              ),
++              const SizedBox(width: 10),
++              Expanded(
++                child: TextField(
++                  controller: _controller,
++                  focusNode: _focus,
++                  autofocus: true,
++                  readOnly: widget.locked,
++                  textDirection: TextDirection.ltr,
++                  textAlign: TextAlign.center,
++                  textCapitalization: TextCapitalization.none,
++                  autocorrect: false,
++                  enableSuggestions: false,
++                  textInputAction: TextInputAction.done,
++                  onSubmitted: (_) => _submit(),
++                  style: TextStyle(
++                    fontFamily: AppTextStyles.font,
++                    fontSize: 19,
++                    fontWeight: FontWeight.w700,
++                    color: palette.text,
++                  ),
++                  decoration: InputDecoration(
++                    hintText: WordGameStrings.text(widget.strings, 'inputHint'),
++                    hintStyle: TextStyle(
++                      fontFamily: AppTextStyles.font,
++                      color: palette.hint,
++                    ),
++                    filled: true,
++                    fillColor: palette.fieldFill,
++                    contentPadding: const EdgeInsets.symmetric(
++                      horizontal: 16,
++                      vertical: 14,
++                    ),
++                    border: OutlineInputBorder(
++                      borderRadius: BorderRadius.circular(18),
++                      borderSide: BorderSide.none,
++                    ),
++                  ),
++                ),
++              ),
++              const SizedBox(width: 10),
++              _SubmitButton(
++                label: WordGameStrings.text(
++                  widget.strings,
++                  widget.showNext ? 'next' : 'check',
++                ),
++                onTap: _submit,
++              ),
++            ],
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _KeyChip extends StatelessWidget {
++  const _KeyChip({required this.label, required this.onTap});
++
++  final String label;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Material(
++      color: palette.surface,
++      borderRadius: BorderRadius.circular(12),
++      child: InkWell(
++        borderRadius: BorderRadius.circular(12),
++        onTap: onTap,
++        child: SizedBox(
++          width: 46,
++          height: 38,
++          child: Center(
++            child: Text(
++              label,
++              style: TextStyle(
++                fontFamily: AppTextStyles.font,
++                fontSize: 18,
++                fontWeight: FontWeight.w800,
++                color: palette.text,
++              ),
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class _RoundAction extends StatelessWidget {
++  const _RoundAction({
++    required this.icon,
++    required this.tooltip,
++    required this.enabled,
++    required this.onTap,
++  });
++
++  final IconData icon;
++  final String tooltip;
++  final bool enabled;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Tooltip(
++      message: tooltip,
++      child: Material(
++        color: enabled ? AppColors.gold.withValues(alpha: 0.2) : palette.surface,
++        shape: const CircleBorder(),
++        child: InkWell(
++          customBorder: const CircleBorder(),
++          onTap: enabled
++              ? () {
++                  HapticFeedback.selectionClick();
++                  onTap();
++                }
++              : null,
++          child: Padding(
++            padding: const EdgeInsets.all(13),
++            child: Icon(
++              icon,
++              size: 22,
++              color: enabled ? AppColors.goldDeep : palette.hint,
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class _SubmitButton extends StatelessWidget {
++  const _SubmitButton({required this.label, required this.onTap});
++
++  final String label;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Material(
++      color: palette.primary,
++      borderRadius: BorderRadius.circular(18),
++      child: InkWell(
++        borderRadius: BorderRadius.circular(18),
++        onTap: onTap,
++        child: Container(
++          height: 50,
++          padding: const EdgeInsets.symmetric(horizontal: 18),
++          alignment: Alignment.center,
++          child: Text(
++            label,
++            style: TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontSize: 15,
++              fontWeight: FontWeight.w800,
++              color: palette.onPrimary,
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/category_tile.dart b/lib/feat/wordgame/ui/widgets/category_tile.dart
+new file mode 100644
+index 0000000..b8c207b
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/category_tile.dart
+@@ -0,0 +1,111 @@
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/localization/app_strings.dart';
++import '../../../../core/theme/app_palette.dart';
++import '../../data/models/word_category.dart';
++import '../word_game_strings.dart';
++
++class CategoryTile extends StatelessWidget {
++  const CategoryTile({
++    super.key,
++    required this.category,
++    required this.strings,
++    required this.learned,
++    required this.mastered,
++    required this.total,
++    required this.onTap,
++  });
++
++  final WordCategory category;
++  final AppStrings strings;
++  final int learned;
++  final int mastered;
++  final int total;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final learnedFraction = total == 0 ? 0.0 : learned / total;
++    final masteredFraction = total == 0 ? 0.0 : mastered / total;
++
++    return Material(
++      color: palette.card,
++      borderRadius: BorderRadius.circular(24),
++      child: InkWell(
++        borderRadius: BorderRadius.circular(24),
++        onTap: () {
++          HapticFeedback.selectionClick();
++          onTap();
++        },
++        child: Container(
++          padding: const EdgeInsets.all(16),
++          decoration: BoxDecoration(
++            borderRadius: BorderRadius.circular(24),
++            border: Border.all(color: palette.border),
++          ),
++          child: Column(
++            crossAxisAlignment: CrossAxisAlignment.start,
++            mainAxisAlignment: MainAxisAlignment.spaceBetween,
++            children: [
++              Text(category.emoji, style: const TextStyle(fontSize: 34)),
++              Text(
++                category.name(strings.code),
++                maxLines: 2,
++                overflow: TextOverflow.ellipsis,
++                style: TextStyle(
++                  fontFamily: AppTextStyles.font,
++                  fontSize: 15,
++                  fontWeight: FontWeight.w800,
++                  height: 1.3,
++                  color: palette.text,
++                ),
++              ),
++              Column(
++                crossAxisAlignment: CrossAxisAlignment.start,
++                children: [
++                  ClipRRect(
++                    borderRadius: BorderRadius.circular(6),
++                    child: Stack(
++                      children: [
++                        LinearProgressIndicator(
++                          value: learnedFraction,
++                          minHeight: 7,
++                          backgroundColor: palette.border,
++                          valueColor: AlwaysStoppedAnimation(
++                            AppColors.gold.withValues(alpha: 0.55),
++                          ),
++                        ),
++                        LinearProgressIndicator(
++                          value: masteredFraction,
++                          minHeight: 7,
++                          backgroundColor: Colors.transparent,
++                          valueColor: const AlwaysStoppedAnimation(
++                            AppColors.success,
++                          ),
++                        ),
++                      ],
++                    ),
++                  ),
++                  const SizedBox(height: 6),
++                  Text(
++                    WordGameStrings.ofPair(strings, learned, total),
++                    style: TextStyle(
++                      fontFamily: AppTextStyles.font,
++                      fontSize: 12,
++                      fontWeight: FontWeight.w600,
++                      color: palette.textSecondary,
++                    ),
++                  ),
++                ],
++              ),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/diff_text.dart b/lib/feat/wordgame/ui/widgets/diff_text.dart
+new file mode 100644
+index 0000000..88b112d
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/diff_text.dart
+@@ -0,0 +1,60 @@
++import 'package:flutter/material.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../vocabulary/data/vocab_answer_checker.dart';
++
++class DiffText extends StatelessWidget {
++  const DiffText({
++    super.key,
++    required this.chars,
++    required this.baseColor,
++    required this.fontSize,
++    required this.isExpected,
++  });
++
++  final List<DiffChar> chars;
++  final Color baseColor;
++  final double fontSize;
++  final bool isExpected;
++
++  @override
++  Widget build(BuildContext context) {
++    final base = TextStyle(
++      fontFamily: AppTextStyles.font,
++      fontSize: fontSize,
++      fontWeight: FontWeight.w800,
++      color: baseColor,
++    );
++    return Text.rich(
++      TextSpan(
++        children: [
++          for (final item in chars)
++            TextSpan(text: item.char, style: _styleFor(item.kind, base)),
++        ],
++      ),
++      textAlign: TextAlign.center,
++      textDirection: TextDirection.ltr,
++    );
++  }
++
++  TextStyle _styleFor(DiffKind kind, TextStyle base) {
++    switch (kind) {
++      case DiffKind.equal:
++        return base;
++      case DiffKind.wrong:
++      case DiffKind.missing:
++        return base.copyWith(
++          color: isExpected ? AppColors.success : AppColors.error,
++          decoration: TextDecoration.underline,
++          decorationColor: isExpected ? AppColors.success : AppColors.error,
++        );
++      case DiffKind.extra:
++        return base.copyWith(
++          color: AppColors.error,
++          decoration: TextDecoration.lineThrough,
++          decorationColor: AppColors.error,
++        );
++    }
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/discard_pile.dart b/lib/feat/wordgame/ui/widgets/discard_pile.dart
+new file mode 100644
+index 0000000..cd442c4
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/discard_pile.dart
+@@ -0,0 +1,42 @@
++import 'dart:math' as math;
++
++import 'package:flutter/material.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/theme/app_palette.dart';
++
++class DiscardPile extends StatelessWidget {
++  const DiscardPile({super.key, required this.count});
++
++  final int count;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final shown = count > 6 ? 6 : count;
++    return SizedBox(
++      width: 64,
++      height: 64,
++      child: Stack(
++        alignment: Alignment.center,
++        children: [
++          for (var i = 0; i < shown; i++)
++            Transform.rotate(
++              angle: math.sin(i * 2.3 + 1) * 0.5,
++              child: Container(
++                width: 34,
++                height: 46,
++                decoration: BoxDecoration(
++                  color: i.isEven ? palette.card : palette.surface,
++                  borderRadius: BorderRadius.circular(7),
++                  border: Border.all(
++                    color: i == shown - 1 ? AppColors.gold : palette.border,
++                  ),
++                ),
++              ),
++            ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/game_hud.dart b/lib/feat/wordgame/ui/widgets/game_hud.dart
+new file mode 100644
+index 0000000..4fed157
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/game_hud.dart
+@@ -0,0 +1,172 @@
++import 'package:flutter/material.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/theme/app_palette.dart';
++import '../../logic/word_game_state.dart';
++
++class GameHud extends StatelessWidget {
++  const GameHud({super.key, required this.state, required this.onClose});
++
++  final WordGameState state;
++  final VoidCallback onClose;
++
++  double get _progress {
++    if (state.total == 0) return 0;
++    var remaining = 0.0;
++    for (final card in state.queue) {
++      remaining += card.stage == CardStage.recall && card.wasFresh ? 0.5 : 1.0;
++    }
++    final value = 1 - remaining / state.total;
++    if (value < 0) return 0;
++    if (value > 1) return 1;
++    return value;
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Padding(
++      padding: const EdgeInsets.fromLTRB(12, 8, 16, 0),
++      child: Column(
++        children: [
++          Row(
++            children: [
++              IconButton(
++                onPressed: onClose,
++                icon: Icon(Icons.close_rounded, color: palette.text),
++              ),
++              Expanded(
++                child: ClipRRect(
++                  borderRadius: BorderRadius.circular(8),
++                  child: TweenAnimationBuilder<double>(
++                    tween: Tween<double>(end: _progress),
++                    duration: const Duration(milliseconds: 450),
++                    curve: Curves.easeOutCubic,
++                    builder: (context, value, _) => LinearProgressIndicator(
++                      value: value,
++                      minHeight: 12,
++                      backgroundColor: palette.border,
++                      valueColor: const AlwaysStoppedAnimation(AppColors.gold),
++                    ),
++                  ),
++                ),
++              ),
++              const SizedBox(width: 12),
++              _Hearts(lives: state.lives),
++            ],
++          ),
++          const SizedBox(height: 6),
++          Row(
++            mainAxisAlignment: MainAxisAlignment.spaceBetween,
++            children: [
++              _ScoreChip(score: state.score),
++              _ComboBadge(combo: state.combo),
++            ],
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _Hearts extends StatelessWidget {
++  const _Hearts({required this.lives});
++
++  final int lives;
++
++  @override
++  Widget build(BuildContext context) {
++    return Row(
++      mainAxisSize: MainAxisSize.min,
++      children: [
++        const Icon(Icons.favorite_rounded, color: AppColors.red, size: 22),
++        const SizedBox(width: 4),
++        AnimatedSwitcher(
++          duration: const Duration(milliseconds: 300),
++          transitionBuilder: (child, animation) =>
++              ScaleTransition(scale: animation, child: child),
++          child: Text(
++            '$lives',
++            key: ValueKey(lives),
++            style: TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontSize: 17,
++              fontWeight: FontWeight.w800,
++              color: context.colors.text,
++            ),
++          ),
++        ),
++      ],
++    );
++  }
++}
++
++class _ScoreChip extends StatelessWidget {
++  const _ScoreChip({required this.score});
++
++  final int score;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Padding(
++      padding: const EdgeInsetsDirectional.only(start: 12),
++      child: TweenAnimationBuilder<int>(
++        tween: IntTween(end: score),
++        duration: const Duration(milliseconds: 500),
++        builder: (context, value, _) => Row(
++          children: [
++            const Icon(Icons.stars_rounded, color: AppColors.goldDeep, size: 20),
++            const SizedBox(width: 6),
++            Text(
++              '$value',
++              style: TextStyle(
++                fontFamily: AppTextStyles.font,
++                fontSize: 16,
++                fontWeight: FontWeight.w800,
++                color: palette.text,
++              ),
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class _ComboBadge extends StatelessWidget {
++  const _ComboBadge({required this.combo});
++
++  final int combo;
++
++  @override
++  Widget build(BuildContext context) {
++    return AnimatedSwitcher(
++      duration: const Duration(milliseconds: 350),
++      transitionBuilder: (child, animation) => ScaleTransition(
++        scale: CurvedAnimation(parent: animation, curve: Curves.elasticOut),
++        child: FadeTransition(opacity: animation, child: child),
++      ),
++      child: combo >= 2
++          ? Container(
++              key: ValueKey(combo),
++              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
++              decoration: BoxDecoration(
++                color: AppColors.red.withValues(alpha: 0.12),
++                borderRadius: BorderRadius.circular(999),
++              ),
++              child: Text(
++                '🔥 x$combo',
++                style: const TextStyle(
++                  fontFamily: AppTextStyles.font,
++                  fontSize: 14,
++                  fontWeight: FontWeight.w800,
++                  color: AppColors.red,
++                ),
++              ),
++            )
++          : const SizedBox(key: ValueKey('none'), height: 28),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/german_word_text.dart b/lib/feat/wordgame/ui/widgets/german_word_text.dart
+new file mode 100644
+index 0000000..ea40ab5
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/german_word_text.dart
+@@ -0,0 +1,69 @@
++import 'package:flutter/material.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../data/models/word_card.dart';
++
++Color articleColor(String article) => switch (article) {
++  'der' => AppColors.info,
++  'die' => AppColors.red,
++  _ => AppColors.success,
++};
++
++String hintMask(String german, int level) {
++  final parts = <String>[];
++  for (var i = 0; i < german.length; i++) {
++    final char = german[i];
++    if (char == ' ') {
++      parts.add(' ');
++    } else {
++      parts.add(i < level ? char : '_');
++    }
++  }
++  return parts.join(' ');
++}
++
++class GermanWordText extends StatelessWidget {
++  const GermanWordText({
++    super.key,
++    required this.word,
++    required this.fontSize,
++    required this.color,
++    this.colorArticle = true,
++  });
++
++  final WordCard word;
++  final double fontSize;
++  final Color color;
++  final bool colorArticle;
++
++  @override
++  Widget build(BuildContext context) {
++    final base = TextStyle(
++      fontFamily: AppTextStyles.font,
++      fontSize: fontSize,
++      fontWeight: FontWeight.w800,
++      height: 1.25,
++      color: color,
++    );
++    final article = word.article;
++    return Text.rich(
++      TextSpan(
++        children: [
++          if (article != null) ...[
++            TextSpan(
++              text: article,
++              style: base.copyWith(
++                color: colorArticle ? articleColor(article) : color,
++              ),
++            ),
++            TextSpan(text: ' ', style: base),
++          ],
++          TextSpan(text: word.bare, style: base),
++        ],
++      ),
++      textAlign: TextAlign.center,
++      textDirection: TextDirection.ltr,
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/session_summary.dart b/lib/feat/wordgame/ui/widgets/session_summary.dart
+new file mode 100644
+index 0000000..5e55ac4
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/session_summary.dart
+@@ -0,0 +1,261 @@
++import 'package:flutter/material.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/localization/app_strings.dart';
++import '../../../../core/theme/app_palette.dart';
++import '../../data/models/word_card.dart';
++import '../../logic/word_game_state.dart';
++import '../word_game_strings.dart';
++import 'german_word_text.dart';
++
++class SessionSummary extends StatelessWidget {
++  const SessionSummary({
++    super.key,
++    required this.state,
++    required this.strings,
++    required this.onListen,
++    required this.onPlayAgain,
++    required this.onBack,
++  });
++
++  final WordGameState state;
++  final AppStrings strings;
++  final ValueChanged<String> onListen;
++  final VoidCallback onPlayAgain;
++  final VoidCallback onBack;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final outOfLives = state.lives <= 0;
++    final percent = (state.accuracy * 100).round();
++
++    return ListView(
++      padding: const EdgeInsets.fromLTRB(20, 28, 20, 24),
++      children: [
++        TweenAnimationBuilder<double>(
++          tween: Tween<double>(begin: 0, end: 1),
++          duration: const Duration(milliseconds: 700),
++          curve: Curves.elasticOut,
++          builder: (context, value, child) =>
++              Transform.scale(scale: value, child: child),
++          child: Text(
++            outOfLives ? '💔' : '🏆',
++            textAlign: TextAlign.center,
++            style: const TextStyle(fontSize: 72),
++          ),
++        ),
++        const SizedBox(height: 12),
++        Text(
++          WordGameStrings.text(
++            strings,
++            outOfLives ? 'summaryOver' : 'summaryDone',
++          ),
++          textAlign: TextAlign.center,
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 26,
++            fontWeight: FontWeight.w800,
++            color: palette.text,
++          ),
++        ),
++        const SizedBox(height: 22),
++        Row(
++          children: [
++            _Stat(
++              label: WordGameStrings.text(strings, 'score'),
++              value: '${state.score}',
++              color: AppColors.goldDeep,
++            ),
++            const SizedBox(width: 10),
++            _Stat(
++              label: WordGameStrings.text(strings, 'accuracy'),
++              value: '$percent%',
++              color: AppColors.success,
++            ),
++            const SizedBox(width: 10),
++            _Stat(
++              label: WordGameStrings.text(strings, 'bestCombo'),
++              value: '🔥 ${state.bestCombo}',
++              color: AppColors.red,
++            ),
++          ],
++        ),
++        const SizedBox(height: 14),
++        _Banner(
++          text:
++              '${WordGameStrings.text(strings, 'newWords')}: ${state.learnedIds.length}',
++        ),
++        if (state.missed.isNotEmpty) ...[
++          const SizedBox(height: 22),
++          Text(
++            WordGameStrings.text(strings, 'toReview'),
++            style: TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontSize: 15,
++              fontWeight: FontWeight.w800,
++              color: palette.textSecondary,
++            ),
++          ),
++          const SizedBox(height: 10),
++          for (final word in state.missed)
++            _MissedRow(word: word, onListen: () => onListen(word.german)),
++        ],
++        const SizedBox(height: 26),
++        FilledButton(
++          onPressed: onPlayAgain,
++          style: FilledButton.styleFrom(
++            backgroundColor: palette.primary,
++            foregroundColor: palette.onPrimary,
++            minimumSize: const Size.fromHeight(54),
++            shape: RoundedRectangleBorder(
++              borderRadius: BorderRadius.circular(18),
++            ),
++          ),
++          child: Text(
++            WordGameStrings.text(strings, 'playAgain'),
++            style: const TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontSize: 16,
++              fontWeight: FontWeight.w800,
++            ),
++          ),
++        ),
++        const SizedBox(height: 10),
++        TextButton(
++          onPressed: onBack,
++          child: Text(
++            WordGameStrings.text(strings, 'back'),
++            style: TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontWeight: FontWeight.w700,
++              color: palette.textSecondary,
++            ),
++          ),
++        ),
++      ],
++    );
++  }
++}
++
++class _Stat extends StatelessWidget {
++  const _Stat({required this.label, required this.value, required this.color});
++
++  final String label;
++  final String value;
++  final Color color;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Expanded(
++      child: Container(
++        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 6),
++        decoration: BoxDecoration(
++          color: palette.card,
++          borderRadius: BorderRadius.circular(20),
++          border: Border.all(color: palette.border),
++        ),
++        child: Column(
++          children: [
++            Text(
++              value,
++              style: TextStyle(
++                fontFamily: AppTextStyles.font,
++                fontSize: 20,
++                fontWeight: FontWeight.w800,
++                color: color,
++              ),
++            ),
++            const SizedBox(height: 4),
++            Text(
++              label,
++              textAlign: TextAlign.center,
++              style: TextStyle(
++                fontFamily: AppTextStyles.font,
++                fontSize: 11.5,
++                fontWeight: FontWeight.w600,
++                color: palette.textSecondary,
++              ),
++            ),
++          ],
++        ),
++      ),
++    );
++  }
++}
++
++class _Banner extends StatelessWidget {
++  const _Banner({required this.text});
++
++  final String text;
++
++  @override
++  Widget build(BuildContext context) {
++    return Container(
++      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
++      decoration: BoxDecoration(
++        color: AppColors.gold.withValues(alpha: 0.16),
++        borderRadius: BorderRadius.circular(18),
++      ),
++      child: Text(
++        text,
++        textAlign: TextAlign.center,
++        style: const TextStyle(
++          fontFamily: AppTextStyles.font,
++          fontSize: 14,
++          fontWeight: FontWeight.w800,
++          color: AppColors.goldDeep,
++        ),
++      ),
++    );
++  }
++}
++
++class _MissedRow extends StatelessWidget {
++  const _MissedRow({required this.word, required this.onListen});
++
++  final WordCard word;
++  final VoidCallback onListen;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Container(
++      margin: const EdgeInsets.only(bottom: 8),
++      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
++      decoration: BoxDecoration(
++        color: palette.card,
++        borderRadius: BorderRadius.circular(16),
++        border: Border.all(color: palette.border),
++      ),
++      child: Row(
++        children: [
++          Expanded(
++            child: Align(
++              alignment: AlignmentDirectional.centerStart,
++              child: GermanWordText(
++                word: word,
++                fontSize: 18,
++                color: palette.text,
++              ),
++            ),
++          ),
++          Text(
++            word.arabic,
++            style: TextStyle(
++              fontFamily: AppTextStyles.font,
++              fontSize: 14,
++              color: palette.textSecondary,
++            ),
++          ),
++          IconButton(
++            onPressed: onListen,
++            icon: const Icon(Icons.volume_up_rounded, color: AppColors.goldDeep),
++          ),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/thrown_card.dart b/lib/feat/wordgame/ui/widgets/thrown_card.dart
+new file mode 100644
+index 0000000..c32b785
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/thrown_card.dart
+@@ -0,0 +1,108 @@
++import 'dart:math' as math;
++
++import 'package:flutter/material.dart';
++
++class ThrownCard extends StatefulWidget {
++  const ThrownCard({
++    super.key,
++    required this.seed,
++    required this.exiting,
++    required this.shakeToken,
++    required this.child,
++  });
++
++  final int seed;
++  final bool exiting;
++  final int shakeToken;
++  final Widget child;
++
++  @override
++  State<ThrownCard> createState() => _ThrownCardState();
++}
++
++class _ThrownCardState extends State<ThrownCard> with TickerProviderStateMixin {
++  late final AnimationController _in = AnimationController(
++    vsync: this,
++    duration: const Duration(milliseconds: 640),
++  );
++  late final AnimationController _out = AnimationController(
++    vsync: this,
++    duration: const Duration(milliseconds: 460),
++  );
++  late final AnimationController _shake = AnimationController(
++    vsync: this,
++    duration: const Duration(milliseconds: 460),
++  );
++
++  late final double _fromX;
++  late final double _fromY;
++  late final double _fromTurn;
++  late final double _restTurn;
++  late final double _exitTurn;
++
++  @override
++  void initState() {
++    super.initState();
++    final random = math.Random(widget.seed);
++    final side = random.nextBool() ? 1.0 : -1.0;
++    _fromX = side * (1.0 + random.nextDouble() * 0.5);
++    _fromY = -0.35 + random.nextDouble() * 0.7;
++    _fromTurn = side * (0.5 + random.nextDouble() * 0.6);
++    _restTurn = (random.nextDouble() - 0.5) * 0.08;
++    _exitTurn = -side * (0.3 + random.nextDouble() * 0.4);
++    _in.forward();
++  }
++
++  @override
++  void didUpdateWidget(covariant ThrownCard oldWidget) {
++    super.didUpdateWidget(oldWidget);
++    if (widget.exiting && !oldWidget.exiting) {
++      _out.forward(from: 0);
++    }
++    if (widget.shakeToken != oldWidget.shakeToken) {
++      _shake.forward(from: 0);
++    }
++  }
++
++  @override
++  void dispose() {
++    _in.dispose();
++    _out.dispose();
++    _shake.dispose();
++    super.dispose();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    return LayoutBuilder(
++      builder: (context, constraints) {
++        final width = constraints.maxWidth.isFinite ? constraints.maxWidth : 360.0;
++        final height =
++            constraints.maxHeight.isFinite ? constraints.maxHeight : 420.0;
++        return AnimatedBuilder(
++          animation: Listenable.merge([_in, _out, _shake]),
++          child: widget.child,
++          builder: (context, child) {
++            final entry = Curves.easeOutBack.transform(_in.value);
++            final inverse = 1 - entry;
++            final leave = Curves.easeIn.transform(_out.value);
++            final shakeDx =
++                math.sin(_shake.value * math.pi * 6) * 14 * (1 - _shake.value);
++            final turn = _fromTurn * inverse + _restTurn * entry + _exitTurn * leave;
++            final opacity = math.min(1.0, _in.value * 3) * (1 - leave);
++            return Opacity(
++              opacity: opacity,
++              child: Transform.translate(
++                offset: Offset(
++                  _fromX * width * inverse + shakeDx,
++                  _fromY * height * inverse - leave * height * 0.8,
++                ),
++                child: Transform.rotate(angle: turn, child: child),
++              ),
++            );
++          },
++        );
++      },
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/word_card_face.dart b/lib/feat/wordgame/ui/widgets/word_card_face.dart
+new file mode 100644
+index 0000000..4438da7
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/word_card_face.dart
+@@ -0,0 +1,329 @@
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/localization/app_strings.dart';
++import '../../../../core/theme/app_palette.dart';
++import '../../../vocabulary/data/vocab_answer_checker.dart';
++import '../../data/models/word_category.dart';
++import '../../logic/word_game_state.dart';
++import '../word_game_strings.dart';
++import 'diff_text.dart';
++import 'german_word_text.dart';
++
++class WordCardFace extends StatelessWidget {
++  const WordCardFace({
++    super.key,
++    required this.card,
++    required this.feedback,
++    required this.check,
++    required this.hintLevel,
++    required this.strings,
++    required this.onListen,
++  });
++
++  final SessionCard card;
++  final AnswerFeedback feedback;
++  final VocabCheckResult? check;
++  final int hintLevel;
++  final AppStrings strings;
++  final VoidCallback onListen;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final word = card.word;
++    final category = WordCategory.byKey(word.category);
++    final learn = card.stage == CardStage.learn;
++
++    return Container(
++      constraints: const BoxConstraints(maxWidth: 380, minHeight: 300),
++      decoration: BoxDecoration(
++        color: palette.card,
++        borderRadius: BorderRadius.circular(30),
++        border: Border.all(color: palette.border),
++        boxShadow: const [
++          BoxShadow(
++            color: Color(0x26000000),
++            blurRadius: 28,
++            offset: Offset(0, 14),
++          ),
++        ],
++      ),
++      clipBehavior: Clip.antiAlias,
++      child: Column(
++        mainAxisSize: MainAxisSize.min,
++        children: [
++          const _FlagStripe(),
++          Padding(
++            padding: const EdgeInsets.fromLTRB(20, 16, 20, 22),
++            child: Column(
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                Row(
++                  children: [
++                    _Chip(
++                      label:
++                          '${category?.emoji ?? ''} ${category?.name(strings.code) ?? ''}',
++                      color: palette.textSecondary,
++                      background: palette.surface,
++                    ),
++                    const Spacer(),
++                    _Chip(
++                      label: WordGameStrings.text(
++                        strings,
++                        learn ? 'stageLearn' : 'stageRecall',
++                      ),
++                      color: learn ? AppColors.goldDeep : AppColors.red,
++                      background: (learn ? AppColors.gold : AppColors.red)
++                          .withValues(alpha: 0.14),
++                    ),
++                  ],
++                ),
++                const SizedBox(height: 26),
++                Text(
++                  word.arabic,
++                  textAlign: TextAlign.center,
++                  style: TextStyle(
++                    fontFamily: AppTextStyles.font,
++                    fontSize: 30,
++                    fontWeight: FontWeight.w800,
++                    height: 1.35,
++                    color: palette.text,
++                  ),
++                ),
++                const SizedBox(height: 22),
++                _Body(
++                  card: card,
++                  feedback: feedback,
++                  check: check,
++                  hintLevel: hintLevel,
++                  strings: strings,
++                  onListen: onListen,
++                ),
++              ],
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _Body extends StatelessWidget {
++  const _Body({
++    required this.card,
++    required this.feedback,
++    required this.check,
++    required this.hintLevel,
++    required this.strings,
++    required this.onListen,
++  });
++
++  final SessionCard card;
++  final AnswerFeedback feedback;
++  final VocabCheckResult? check;
++  final int hintLevel;
++  final AppStrings strings;
++  final VoidCallback onListen;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final word = card.word;
++    final learn = card.stage == CardStage.learn;
++    final result = check;
++
++    if (feedback == AnswerFeedback.wrong && result != null) {
++      return Column(
++        children: [
++          Text(
++            WordGameStrings.text(strings, 'wrongTitle'),
++            style: _label(AppColors.error),
++          ),
++          const SizedBox(height: 14),
++          _Labeled(
++            label: WordGameStrings.text(strings, 'yourAnswer'),
++            child: DiffText(
++              chars: result.actualDiff,
++              baseColor: palette.textSecondary,
++              fontSize: 22,
++              isExpected: false,
++            ),
++          ),
++          const SizedBox(height: 12),
++          _Labeled(
++            label: WordGameStrings.text(strings, 'correctAnswer'),
++            child: DiffText(
++              chars: result.expectedDiff,
++              baseColor: palette.text,
++              fontSize: 26,
++              isExpected: true,
++            ),
++          ),
++          const SizedBox(height: 8),
++          _ListenButton(onTap: onListen),
++        ],
++      );
++    }
++
++    if (feedback == AnswerFeedback.correct) {
++      return Column(
++        children: [
++          const Icon(Icons.check_circle_rounded, color: AppColors.success, size: 34),
++          const SizedBox(height: 8),
++          GermanWordText(word: word, fontSize: 30, color: palette.text),
++        ],
++      );
++    }
++
++    if (learn) {
++      return Column(
++        children: [
++          GermanWordText(word: word, fontSize: 32, color: palette.text),
++          const SizedBox(height: 10),
++          _ListenButton(onTap: onListen),
++          const SizedBox(height: 6),
++          Text(
++            WordGameStrings.text(strings, 'copyIt'),
++            textAlign: TextAlign.center,
++            style: _label(palette.textSecondary),
++          ),
++        ],
++      );
++    }
++
++    return Column(
++      children: [
++        Text(
++          hintMask(word.german, hintLevel),
++          textAlign: TextAlign.center,
++          textDirection: TextDirection.ltr,
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 26,
++            fontWeight: FontWeight.w700,
++            letterSpacing: 2,
++            color: palette.hint,
++          ),
++        ),
++        const SizedBox(height: 10),
++        Text(
++          WordGameStrings.text(strings, 'typeIt'),
++          style: _label(palette.textSecondary),
++        ),
++      ],
++    );
++  }
++
++  TextStyle _label(Color color) => TextStyle(
++    fontFamily: AppTextStyles.font,
++    fontSize: 13,
++    fontWeight: FontWeight.w700,
++    color: color,
++  );
++}
++
++class _Labeled extends StatelessWidget {
++  const _Labeled({required this.label, required this.child});
++
++  final String label;
++  final Widget child;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Column(
++      children: [
++        Text(
++          label,
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 11.5,
++            fontWeight: FontWeight.w600,
++            color: palette.hint,
++          ),
++        ),
++        const SizedBox(height: 2),
++        child,
++      ],
++    );
++  }
++}
++
++class _ListenButton extends StatelessWidget {
++  const _ListenButton({required this.onTap});
++
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    return Material(
++      color: AppColors.gold.withValues(alpha: 0.18),
++      shape: const CircleBorder(),
++      child: InkWell(
++        customBorder: const CircleBorder(),
++        onTap: () {
++          HapticFeedback.selectionClick();
++          onTap();
++        },
++        child: const Padding(
++          padding: EdgeInsets.all(10),
++          child: Icon(Icons.volume_up_rounded, color: AppColors.goldDeep, size: 24),
++        ),
++      ),
++    );
++  }
++}
++
++class _Chip extends StatelessWidget {
++  const _Chip({
++    required this.label,
++    required this.color,
++    required this.background,
++  });
++
++  final String label;
++  final Color color;
++  final Color background;
++
++  @override
++  Widget build(BuildContext context) {
++    return Container(
++      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
++      decoration: BoxDecoration(
++        color: background,
++        borderRadius: BorderRadius.circular(999),
++      ),
++      child: Text(
++        label,
++        style: TextStyle(
++          fontFamily: AppTextStyles.font,
++          fontSize: 12,
++          fontWeight: FontWeight.w700,
++          color: color,
++        ),
++      ),
++    );
++  }
++}
++
++class _FlagStripe extends StatelessWidget {
++  const _FlagStripe();
++
++  @override
++  Widget build(BuildContext context) {
++    return const SizedBox(
++      height: 6,
++      child: Row(
++        textDirection: TextDirection.ltr,
++        children: [
++          Expanded(child: ColoredBox(color: AppColors.ink, child: SizedBox.expand())),
++          Expanded(child: ColoredBox(color: AppColors.red, child: SizedBox.expand())),
++          Expanded(child: ColoredBox(color: AppColors.gold, child: SizedBox.expand())),
++        ],
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/widgets/word_game_banner.dart b/lib/feat/wordgame/ui/widgets/word_game_banner.dart
+new file mode 100644
+index 0000000..9f7476e
+--- /dev/null
++++ b/lib/feat/wordgame/ui/widgets/word_game_banner.dart
+@@ -0,0 +1,84 @@
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++
++import '../../../../core/const/app_colors.dart';
++import '../../../../core/const/app_text_styles.dart';
++import '../../../../core/localization/app_strings.dart';
++import '../word_game_strings.dart';
++
++class WordGameBanner extends StatelessWidget {
++  const WordGameBanner({super.key, required this.onTap});
++
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final strings = context.strings;
++    return Material(
++      color: Colors.transparent,
++      child: InkWell(
++        borderRadius: BorderRadius.circular(26),
++        onTap: () {
++          HapticFeedback.mediumImpact();
++          onTap();
++        },
++        child: Ink(
++          padding: const EdgeInsets.all(18),
++          decoration: BoxDecoration(
++            borderRadius: BorderRadius.circular(26),
++            gradient: const LinearGradient(
++              begin: Alignment.topRight,
++              end: Alignment.bottomLeft,
++              colors: [AppColors.ink, Color(0xFF3A1F1C), AppColors.red],
++            ),
++            boxShadow: [
++              BoxShadow(
++                color: AppColors.red.withValues(alpha: 0.28),
++                blurRadius: 22,
++                offset: const Offset(0, 10),
++              ),
++            ],
++          ),
++          child: Row(
++            children: [
++              const Text('🃏', style: TextStyle(fontSize: 44)),
++              const SizedBox(width: 14),
++              Expanded(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    Text(
++                      WordGameStrings.text(strings, 'bannerTitle'),
++                      style: const TextStyle(
++                        fontFamily: AppTextStyles.font,
++                        fontSize: 17,
++                        fontWeight: FontWeight.w800,
++                        color: Colors.white,
++                      ),
++                    ),
++                    const SizedBox(height: 4),
++                    Text(
++                      WordGameStrings.text(strings, 'bannerSub'),
++                      style: const TextStyle(
++                        fontFamily: AppTextStyles.font,
++                        fontSize: 12.5,
++                        height: 1.5,
++                        color: Color(0xFFE6E0D6),
++                      ),
++                    ),
++                  ],
++                ),
++              ),
++              const SizedBox(width: 8),
++              const CircleAvatar(
++                radius: 20,
++                backgroundColor: AppColors.gold,
++                child: Icon(Icons.play_arrow_rounded, color: AppColors.ink),
++              ),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/word_categories_screen.dart b/lib/feat/wordgame/ui/word_categories_screen.dart
+new file mode 100644
+index 0000000..b87637c
+--- /dev/null
++++ b/lib/feat/wordgame/ui/word_categories_screen.dart
+@@ -0,0 +1,339 @@
++import 'package:flutter/material.dart';
++import 'package:flutter_bloc/flutter_bloc.dart';
++import 'package:skeletonizer/skeletonizer.dart';
++
++import '../../../core/const/app_colors.dart';
++import '../../../core/const/app_text_styles.dart';
++import '../../../core/localization/app_strings.dart';
++import '../../../core/theme/app_palette.dart';
++import '../../../core/utils/responsive_extension.dart';
++import '../data/models/word_category.dart';
++import '../data/word_game_repo.dart';
++import '../logic/word_game_cubit.dart';
++import '../logic/word_game_state.dart';
++import 'widgets/category_tile.dart';
++import 'word_game_screen.dart';
++import 'word_game_strings.dart';
++
++class WordCategoriesScreen extends StatelessWidget {
++  const WordCategoriesScreen({super.key, required this.onSessionDone});
++
++  final ValueChanged<int> onSessionDone;
++
++  @override
++  Widget build(BuildContext context) {
++    return BlocProvider<WordGameCubit>(
++      create: (_) => WordGameCubit(WordGameRepo())..load(),
++      child: _CategoriesView(onSessionDone: onSessionDone),
++    );
++  }
++}
++
++class _CategoriesView extends StatelessWidget {
++  const _CategoriesView({required this.onSessionDone});
++
++  final ValueChanged<int> onSessionDone;
++
++  Future<void> _play(BuildContext context, String? categoryKey) async {
++    final cubit = context.read<WordGameCubit>();
++    if (cubit.state.loading) return;
++    cubit.start(categoryKey);
++    if (cubit.state.phase != WordGamePhase.playing) return;
++    await Navigator.of(context).push(
++      MaterialPageRoute<void>(
++        builder: (_) => BlocProvider<WordGameCubit>.value(
++          value: cubit,
++          child: WordGameScreen(
++            onSessionDone: onSessionDone,
++            onPlayAgain: () => cubit.start(categoryKey),
++          ),
++        ),
++      ),
++    );
++    if (!cubit.isClosed) cubit.backToMenu();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = context.strings;
++
++    return Scaffold(
++      backgroundColor: palette.background,
++      appBar: AppBar(
++        backgroundColor: palette.background,
++        elevation: 0,
++        scrolledUnderElevation: 0,
++        iconTheme: IconThemeData(color: palette.text),
++        title: Text(
++          WordGameStrings.text(strings, 'title'),
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 20,
++            fontWeight: FontWeight.w800,
++            color: palette.text,
++          ),
++        ),
++      ),
++      body: SafeArea(
++        child: AdaptiveContentWrapper(
++          child: BlocBuilder<WordGameCubit, WordGameState>(
++            builder: (context, state) {
++              final now = DateTime.now();
++              return Skeletonizer(
++                enabled: state.loading,
++                child: CustomScrollView(
++                  physics: const BouncingScrollPhysics(),
++                  slivers: [
++                    SliverPadding(
++                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
++                      sliver: SliverToBoxAdapter(
++                        child: _ProgressHero(
++                          strings: strings,
++                          learned: state.learnedCount(),
++                          mastered: state.masteredCount(),
++                          total: state.words.length,
++                          due: state.dueCount(now),
++                        ),
++                      ),
++                    ),
++                    SliverPadding(
++                      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
++                      sliver: SliverToBoxAdapter(
++                        child: _MixedButton(
++                          strings: strings,
++                          due: state.dueCount(now),
++                          onTap: () => _play(context, null),
++                        ),
++                      ),
++                    ),
++                    SliverPadding(
++                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 10),
++                      sliver: SliverToBoxAdapter(
++                        child: Text(
++                          WordGameStrings.text(strings, 'categories'),
++                          style: TextStyle(
++                            fontFamily: AppTextStyles.font,
++                            fontSize: 16,
++                            fontWeight: FontWeight.w800,
++                            color: palette.text,
++                          ),
++                        ),
++                      ),
++                    ),
++                    SliverPadding(
++                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
++                      sliver: SliverGrid(
++                        gridDelegate:
++                            const SliverGridDelegateWithFixedCrossAxisCount(
++                              crossAxisCount: 2,
++                              mainAxisSpacing: 12,
++                              crossAxisSpacing: 12,
++                              childAspectRatio: 1.05,
++                            ),
++                        delegate: SliverChildBuilderDelegate((context, index) {
++                          final category = WordCategory.all[index];
++                          return CategoryTile(
++                            category: category,
++                            strings: strings,
++                            learned: state.learnedIn(category.key),
++                            mastered: state.masteredIn(category.key),
++                            total: state.loading
++                                ? 50
++                                : state.totalIn(category.key),
++                            onTap: () => _play(context, category.key),
++                          );
++                        }, childCount: WordCategory.all.length),
++                      ),
++                    ),
++                  ],
++                ),
++              );
++            },
++          ),
++        ),
++      ),
++    );
++  }
++}
++
++class _ProgressHero extends StatelessWidget {
++  const _ProgressHero({
++    required this.strings,
++    required this.learned,
++    required this.mastered,
++    required this.total,
++    required this.due,
++  });
++
++  final AppStrings strings;
++  final int learned;
++  final int mastered;
++  final int total;
++  final int due;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final fraction = total == 0 ? 0.0 : learned / total;
++
++    return Container(
++      padding: const EdgeInsets.all(18),
++      decoration: BoxDecoration(
++        color: palette.card,
++        borderRadius: BorderRadius.circular(26),
++        border: Border.all(color: palette.border),
++      ),
++      child: Row(
++        children: [
++          SizedBox(
++            width: 78,
++            height: 78,
++            child: Stack(
++              alignment: Alignment.center,
++              children: [
++                SizedBox.expand(
++                  child: CircularProgressIndicator(
++                    value: fraction,
++                    strokeWidth: 8,
++                    strokeCap: StrokeCap.round,
++                    backgroundColor: palette.border,
++                    valueColor: const AlwaysStoppedAnimation(AppColors.gold),
++                  ),
++                ),
++                Text(
++                  '${(fraction * 100).round()}%',
++                  style: TextStyle(
++                    fontFamily: AppTextStyles.font,
++                    fontSize: 17,
++                    fontWeight: FontWeight.w800,
++                    color: palette.text,
++                  ),
++                ),
++              ],
++            ),
++          ),
++          const SizedBox(width: 18),
++          Expanded(
++            child: Row(
++              mainAxisAlignment: MainAxisAlignment.spaceAround,
++              children: [
++                _Number(
++                  label: WordGameStrings.text(strings, 'learned'),
++                  value: '$learned',
++                  color: AppColors.goldDeep,
++                ),
++                _Number(
++                  label: WordGameStrings.text(strings, 'mastered'),
++                  value: '$mastered',
++                  color: AppColors.success,
++                ),
++                _Number(
++                  label: WordGameStrings.text(strings, 'dueToday'),
++                  value: '$due',
++                  color: AppColors.red,
++                ),
++              ],
++            ),
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _Number extends StatelessWidget {
++  const _Number({required this.label, required this.value, required this.color});
++
++  final String label;
++  final String value;
++  final Color color;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Column(
++      mainAxisSize: MainAxisSize.min,
++      children: [
++        Text(
++          value,
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 22,
++            fontWeight: FontWeight.w800,
++            color: color,
++          ),
++        ),
++        const SizedBox(height: 2),
++        Text(
++          label,
++          style: TextStyle(
++            fontFamily: AppTextStyles.font,
++            fontSize: 12,
++            fontWeight: FontWeight.w600,
++            color: palette.textSecondary,
++          ),
++        ),
++      ],
++    );
++  }
++}
++
++class _MixedButton extends StatelessWidget {
++  const _MixedButton({
++    required this.strings,
++    required this.due,
++    required this.onTap,
++  });
++
++  final AppStrings strings;
++  final int due;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    return Material(
++      color: palette.primary,
++      borderRadius: BorderRadius.circular(22),
++      child: InkWell(
++        borderRadius: BorderRadius.circular(22),
++        onTap: onTap,
++        child: Padding(
++          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
++          child: Row(
++            children: [
++              const Text('🎲', style: TextStyle(fontSize: 30)),
++              const SizedBox(width: 14),
++              Expanded(
++                child: Column(
++                  crossAxisAlignment: CrossAxisAlignment.start,
++                  children: [
++                    Text(
++                      WordGameStrings.text(strings, 'mixed'),
++                      style: TextStyle(
++                        fontFamily: AppTextStyles.font,
++                        fontSize: 16,
++                        fontWeight: FontWeight.w800,
++                        color: palette.onPrimary,
++                      ),
++                    ),
++                    Text(
++                      WordGameStrings.text(strings, 'mixedSub'),
++                      style: TextStyle(
++                        fontFamily: AppTextStyles.font,
++                        fontSize: 12.5,
++                        color: palette.onPrimary.withValues(alpha: 0.7),
++                      ),
++                    ),
++                  ],
++                ),
++              ),
++              const Icon(Icons.play_circle_fill_rounded, color: AppColors.gold, size: 36),
++            ],
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/word_game_screen.dart b/lib/feat/wordgame/ui/word_game_screen.dart
+new file mode 100644
+index 0000000..f648cf0
+--- /dev/null
++++ b/lib/feat/wordgame/ui/word_game_screen.dart
+@@ -0,0 +1,212 @@
++import 'dart:async';
++
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_bloc/flutter_bloc.dart';
++
++import '../../../core/localization/app_strings.dart';
++import '../../../core/theme/app_palette.dart';
++import '../../../core/utils/responsive_extension.dart';
++import '../../vocabulary/data/repo/german_pronunciation_player.dart';
++import '../../vocabulary/data/repo/vocab_repo.dart';
++import '../logic/word_game_cubit.dart';
++import '../logic/word_game_state.dart';
++import 'widgets/answer_bar.dart';
++import 'widgets/discard_pile.dart';
++import 'widgets/game_hud.dart';
++import 'widgets/session_summary.dart';
++import 'widgets/thrown_card.dart';
++import 'widgets/word_card_face.dart';
++
++class WordGameScreen extends StatefulWidget {
++  const WordGameScreen({
++    super.key,
++    required this.onSessionDone,
++    required this.onPlayAgain,
++  });
++
++  final ValueChanged<int> onSessionDone;
++  final VoidCallback onPlayAgain;
++
++  @override
++  State<WordGameScreen> createState() => _WordGameScreenState();
++}
++
++class _WordGameScreenState extends State<WordGameScreen> {
++  late final GermanPronunciationPlayer _player;
++  int _shakeToken = 0;
++  bool _exiting = false;
++  bool _reported = false;
++  Timer? _advance;
++
++  @override
++  void initState() {
++    super.initState();
++    final repo = VocabRepo();
++    _player = GermanPronunciationPlayer(
++      fetchAudio: repo.fetchNaturalPronunciation,
++    );
++    WidgetsBinding.instance.addPostFrameCallback((_) {
++      if (!mounted) return;
++      final card = context.read<WordGameCubit>().state.current;
++      if (card != null && card.stage == CardStage.learn) {
++        _speak(card.word.german);
++      }
++    });
++  }
++
++  @override
++  void dispose() {
++    _advance?.cancel();
++    _player.dispose();
++    super.dispose();
++  }
++
++  void _speak(String german) {
++    unawaited(_player.speak(german));
++  }
++
++  void _onState(BuildContext context, WordGameState state) {
++    if (state.phase == WordGamePhase.summary) {
++      if (!_reported) {
++        _reported = true;
++        HapticFeedback.mediumImpact();
++        widget.onSessionDone(state.sessionMinutes);
++      }
++      return;
++    }
++    final card = state.current;
++    if (card == null) return;
++
++    if (state.feedback == AnswerFeedback.correct) {
++      HapticFeedback.lightImpact();
++      setState(() => _exiting = true);
++      _speak(card.word.german);
++      _advance?.cancel();
++      _advance = Timer(const Duration(milliseconds: 1100), () {
++        if (!mounted) return;
++        setState(() => _exiting = false);
++        context.read<WordGameCubit>().next();
++      });
++    } else if (state.feedback == AnswerFeedback.wrong) {
++      HapticFeedback.heavyImpact();
++      setState(() => _shakeToken++);
++      Timer(const Duration(milliseconds: 500), () {
++        if (mounted) _speak(card.word.german);
++      });
++    } else if (card.stage == CardStage.learn) {
++      _speak(card.word.german);
++    }
++  }
++
++  bool _listen(WordGameState previous, WordGameState current) {
++    return previous.phase != current.phase ||
++        previous.feedback != current.feedback ||
++        previous.throwSeed != current.throwSeed;
++  }
++
++  void _playAgain() {
++    setState(() {
++      _reported = false;
++      _exiting = false;
++    });
++    widget.onPlayAgain();
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final palette = context.colors;
++    final strings = context.strings;
++    final cubit = context.read<WordGameCubit>();
++
++    return Scaffold(
++      backgroundColor: palette.background,
++      body: SafeArea(
++        child: AdaptiveContentWrapper(
++          child: BlocConsumer<WordGameCubit, WordGameState>(
++            listenWhen: _listen,
++            listener: _onState,
++            builder: (context, state) {
++              if (state.phase == WordGamePhase.summary) {
++                return SessionSummary(
++                  state: state,
++                  strings: strings,
++                  onListen: _speak,
++                  onPlayAgain: _playAgain,
++                  onBack: () {
++                    cubit.backToMenu();
++                    Navigator.of(context).maybePop();
++                  },
++                );
++              }
++              final card = state.current;
++              if (card == null) {
++                return const SizedBox.shrink();
++              }
++              final locked = state.feedback != AnswerFeedback.none;
++              return Column(
++                children: [
++                  GameHud(
++                    state: state,
++                    onClose: () => Navigator.of(context).maybePop(),
++                  ),
++                  Expanded(
++                    child: Stack(
++                      children: [
++                        PositionedDirectional(
++                          start: 16,
++                          bottom: 8,
++                          child: DiscardPile(count: state.total - state.remaining),
++                        ),
++                        Center(
++                          child: Padding(
++                            padding: const EdgeInsets.symmetric(
++                              horizontal: 20,
++                              vertical: 12,
++                            ),
++                            child: FittedBox(
++                              fit: BoxFit.scaleDown,
++                              child: SizedBox(
++                                width: 380,
++                                child: ThrownCard(
++                                  key: ValueKey(
++                                    '${state.throwSeed}-${card.word.id}-${card.stage.name}',
++                                  ),
++                                  seed: state.throwSeed,
++                                  exiting: _exiting,
++                                  shakeToken: _shakeToken,
++                                  child: WordCardFace(
++                                    card: card,
++                                    feedback: state.feedback,
++                                    check: state.lastCheck,
++                                    hintLevel: state.hintLevel,
++                                    strings: strings,
++                                    onListen: () => _speak(card.word.german),
++                                  ),
++                                ),
++                              ),
++                            ),
++                          ),
++                        ),
++                      ],
++                    ),
++                  ),
++                  AnswerBar(
++                    resetToken: state.throwSeed,
++                    strings: strings,
++                    locked: locked,
++                    showNext: state.feedback == AnswerFeedback.wrong,
++                    hintEnabled: card.stage == CardStage.recall,
++                    onSubmit: cubit.submit,
++                    onNext: cubit.next,
++                    onHint: cubit.useHint,
++                  ),
++                ],
++              );
++            },
++          ),
++        ),
++      ),
++    );
++  }
++}
+diff --git a/lib/feat/wordgame/ui/word_game_strings.dart b/lib/feat/wordgame/ui/word_game_strings.dart
+new file mode 100644
+index 0000000..63417d2
+--- /dev/null
++++ b/lib/feat/wordgame/ui/word_game_strings.dart
+@@ -0,0 +1,131 @@
++import '../../../core/localization/app_strings.dart';
++
++class WordGameStrings {
++  WordGameStrings._();
++
++  static const _values = {
++    'ar': {
++      'title': 'لعبة الكلمات',
++      'bannerTitle': 'العب واحفظ الكلمات',
++      'bannerSub': 'كروت بتتفرمي عليك، اكتب الكلمة بالألماني واتعلمها وإنت بتلعب.',
++      'categories': 'اختار فئة',
++      'mixed': 'مراجعة مختلطة',
++      'mixedSub': 'كلمات من كل الفئات',
++      'progressTitle': 'تقدمك',
++      'learned': 'اتعلمت',
++      'mastered': 'اتقنت',
++      'dueToday': 'للمراجعة',
++      'words': '{a} / {b}',
++      'stageLearn': 'تعلّم',
++      'stageRecall': 'تذكّر',
++      'copyIt': 'اسمع الكلمة واكتبها بنفسك',
++      'typeIt': 'اكتبها بالألماني',
++      'inputHint': 'اكتب هنا...',
++      'check': 'تحقق',
++      'next': 'التالي',
++      'hint': 'تلميح',
++      'listen': 'استمع',
++      'correctTitle': 'ممتاز! 🎉',
++      'wrongTitle': 'قريب! شوف الفرق',
++      'correctAnswer': 'الصح',
++      'yourAnswer': 'إجابتك',
++      'summaryDone': 'جولة ناجحة!',
++      'summaryOver': 'خلصت المحاولات',
++      'score': 'النقاط',
++      'accuracy': 'الدقة',
++      'bestCombo': 'أعلى كومبو',
++      'newWords': 'كلمات جديدة اتعلمتها',
++      'toReview': 'محتاجة مراجعة',
++      'playAgain': 'العب تاني',
++      'back': 'رجوع للفئات',
++      'noCards': 'مفيش كلمات متاحة دلوقتي.',
++      'umlaut': 'حروف ألمانية',
++    },
++    'en': {
++      'title': 'Word game',
++      'bannerTitle': 'Play and memorize words',
++      'bannerSub':
++          'Cards are thrown at you. Type the German word and learn while you play.',
++      'categories': 'Pick a category',
++      'mixed': 'Mixed review',
++      'mixedSub': 'Words from every category',
++      'progressTitle': 'Your progress',
++      'learned': 'Learned',
++      'mastered': 'Mastered',
++      'dueToday': 'Due',
++      'words': '{a} / {b}',
++      'stageLearn': 'Learn',
++      'stageRecall': 'Recall',
++      'copyIt': 'Listen and type the word yourself',
++      'typeIt': 'Type it in German',
++      'inputHint': 'Type here...',
++      'check': 'Check',
++      'next': 'Next',
++      'hint': 'Hint',
++      'listen': 'Listen',
++      'correctTitle': 'Great! 🎉',
++      'wrongTitle': 'Close! See the difference',
++      'correctAnswer': 'Correct',
++      'yourAnswer': 'Your answer',
++      'summaryDone': 'Round complete!',
++      'summaryOver': 'Out of lives',
++      'score': 'Score',
++      'accuracy': 'Accuracy',
++      'bestCombo': 'Best combo',
++      'newWords': 'New words learned',
++      'toReview': 'Needs review',
++      'playAgain': 'Play again',
++      'back': 'Back to categories',
++      'noCards': 'No cards available right now.',
++      'umlaut': 'German letters',
++    },
++    'de': {
++      'title': 'Wörterspiel',
++      'bannerTitle': 'Spielen und Wörter lernen',
++      'bannerSub':
++          'Karten fliegen auf dich zu. Tippe das deutsche Wort und lerne spielerisch.',
++      'categories': 'Kategorie wählen',
++      'mixed': 'Gemischte Wiederholung',
++      'mixedSub': 'Wörter aus allen Kategorien',
++      'progressTitle': 'Dein Fortschritt',
++      'learned': 'Gelernt',
++      'mastered': 'Gemeistert',
++      'dueToday': 'Fällig',
++      'words': '{a} / {b}',
++      'stageLearn': 'Lernen',
++      'stageRecall': 'Erinnern',
++      'copyIt': 'Hör zu und tippe das Wort selbst',
++      'typeIt': 'Auf Deutsch tippen',
++      'inputHint': 'Hier tippen...',
++      'check': 'Prüfen',
++      'next': 'Weiter',
++      'hint': 'Tipp',
++      'listen': 'Anhören',
++      'correctTitle': 'Super! 🎉',
++      'wrongTitle': 'Fast! Sieh den Unterschied',
++      'correctAnswer': 'Richtig',
++      'yourAnswer': 'Deine Antwort',
++      'summaryDone': 'Runde geschafft!',
++      'summaryOver': 'Keine Leben mehr',
++      'score': 'Punkte',
++      'accuracy': 'Genauigkeit',
++      'bestCombo': 'Beste Serie',
++      'newWords': 'Neue Wörter gelernt',
++      'toReview': 'Zum Wiederholen',
++      'playAgain': 'Nochmal spielen',
++      'back': 'Zurück zu den Kategorien',
++      'noCards': 'Gerade sind keine Karten verfügbar.',
++      'umlaut': 'Deutsche Buchstaben',
++    },
++  };
++
++  static String text(AppStrings strings, String key) {
++    return _values[strings.code]?[key] ?? _values['en']![key]!;
++  }
++
++  static String ofPair(AppStrings strings, Object a, Object b) {
++    return text(strings, 'words')
++        .replaceFirst('{a}', '$a')
++        .replaceFirst('{b}', '$b');
++  }
++}
+diff --git a/pubspec.yaml b/pubspec.yaml
+index 484f48a..3643c03 100644
+--- a/pubspec.yaml
++++ b/pubspec.yaml
+@@ -42,6 +42,7 @@ flutter:
+   assets:
+     - assets/images/
+     - assets/courses/
++    - assets/words/
+ 
+   fonts:
+     - family: IBMPlexArabic
+diff --git a/supabase/migrations/20261203000000_word_game_progress.sql b/supabase/migrations/20261203000000_word_game_progress.sql
+new file mode 100644
+index 0000000..aaea741
+--- /dev/null
++++ b/supabase/migrations/20261203000000_word_game_progress.sql
+@@ -0,0 +1,36 @@
++create table if not exists public.word_game_progress (
++  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
++  word_id text not null,
++  box smallint not null default 0 check (box between 0 and 5),
++  correct_count integer not null default 0 check (correct_count >= 0),
++  wrong_count integer not null default 0 check (wrong_count >= 0),
++  due_at timestamptz,
++  last_seen_at timestamptz,
++  mastered_at timestamptz,
++  updated_at timestamptz not null default now(),
++  primary key (user_id, word_id)
++);
++
++create index if not exists word_game_progress_user_due_idx
++  on public.word_game_progress (user_id, due_at);
++
++alter table public.word_game_progress enable row level security;
++
++create policy word_game_progress_select_own on public.word_game_progress
++  for select to authenticated
++  using ((select auth.uid()) = user_id);
++
++create policy word_game_progress_insert_own on public.word_game_progress
++  for insert to authenticated
++  with check ((select auth.uid()) = user_id);
++
++create policy word_game_progress_update_own on public.word_game_progress
++  for update to authenticated
++  using ((select auth.uid()) = user_id)
++  with check ((select auth.uid()) = user_id);
++
++create policy word_game_progress_delete_own on public.word_game_progress
++  for delete to authenticated
++  using ((select auth.uid()) = user_id);
++
++grant select, insert, update, delete on public.word_game_progress to authenticated;
+diff --git a/test/word_game_test.dart b/test/word_game_test.dart
+new file mode 100644
+index 0000000..1d17ac2
+--- /dev/null
++++ b/test/word_game_test.dart
+@@ -0,0 +1,65 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:deutschawy/feat/wordgame/data/models/word_card.dart';
++import 'package:deutschawy/feat/wordgame/data/models/word_progress.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  test('word bank asset is valid and ids are unique', () {
++    final raw = File('assets/words/a1_words.json').readAsStringSync();
++    final decoded = jsonDecode(raw) as Map<String, dynamic>;
++    final words = [
++      for (final item in decoded['words'] as List)
++        WordCard.fromJson(Map<String, dynamic>.from(item as Map)),
++    ];
++    expect(words.length, greaterThan(1000));
++    expect(words.map((word) => word.id).toSet().length, words.length);
++    for (final word in words) {
++      expect(word.german.trim(), isNotEmpty);
++      expect(word.arabic.trim(), isNotEmpty);
++    }
++  });
++
++  test('article detection splits noun and article', () {
++    const noun = WordCard(
++      id: 'x_001',
++      german: 'der Tisch',
++      arabic: 'الطاولة',
++      category: 'home',
++    );
++    const verb = WordCard(
++      id: 'x_002',
++      german: 'gehen',
++      arabic: 'يذهب',
++      category: 'verbs',
++    );
++    expect(noun.article, 'der');
++    expect(noun.bare, 'Tisch');
++    expect(noun.isNoun, isTrue);
++    expect(verb.article, isNull);
++    expect(verb.bare, 'gehen');
++  });
++
++  test('leitner box moves up on success and falls back on failure', () {
++    final now = DateTime(2026, 12, 3, 10);
++    var progress = WordProgress(wordId: 'x_001', updatedAt: now);
++    expect(progress.isFresh, isTrue);
++
++    progress = progress.answered(right: true, now: now);
++    expect(progress.box, 1);
++    expect(progress.dueAt, now.add(const Duration(days: 1)));
++    expect(progress.isDue(now), isFalse);
++    expect(progress.isDue(now.add(const Duration(days: 2))), isTrue);
++
++    for (var i = 0; i < 6; i++) {
++      progress = progress.answered(right: true, now: now);
++    }
++    expect(progress.box, WordProgress.maxBox);
++    expect(progress.isMastered, isTrue);
++    expect(progress.masteredAt, isNotNull);
++
++    progress = progress.answered(right: false, now: now);
++    expect(progress.box, 3);
++  });
++}

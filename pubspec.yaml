@@ -42,6 +42,7 @@ flutter:
   assets:
     - assets/images/
     - assets/courses/
+    - assets/words/
 
   fonts:
     - family: IBMPlexArabic

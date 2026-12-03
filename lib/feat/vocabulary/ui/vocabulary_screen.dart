@@ -13,6 +13,9 @@ import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
+import '../../home/logic/home_cubit.dart';
+import '../../wordgame/ui/widgets/word_game_banner.dart';
+import '../../wordgame/ui/word_categories_screen.dart';
 import '../data/models/vocab_entry.dart';
 import '../data/repo/german_pronunciation_player.dart';
 import '../logic/vocab_cubit.dart';
@@ -139,6 +142,17 @@ class _VocabularyViewState extends State<_VocabularyView>
     }
   }
 
+  void _openWordGame() {
+    final home = context.read<HomeCubit>();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WordCategoriesScreen(
+          onSessionDone: (minutes) => home.addStudyMinutes(minutes),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
@@ -181,6 +195,12 @@ class _VocabularyViewState extends State<_VocabularyView>
                     padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
                     sliver: SliverToBoxAdapter(
                       child: _Header(onAdd: _addEntry),
+                    ),
+                  ),
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 0),
+                    sliver: SliverToBoxAdapter(
+                      child: WordGameBanner(onTap: _openWordGame),
                     ),
                   ),
                   if (!state.loading && state.entries.isNotEmpty)

@@ -52,8 +52,7 @@ class _AuthScaffoldState extends State<AuthScaffold>
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
-    final showImage = widget.image != null && !context.isKeyboardVisible;
-    final canPop = Navigator.of(context).canPop();
+        final canPop = Navigator.of(context).canPop();
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
@@ -95,19 +94,11 @@ class _AuthScaffoldState extends State<AuthScaffold>
                     child: Column(
                       children: [
                         if (widget.image != null)
-                          AnimatedCrossFade(
-                            duration: const Duration(milliseconds: 220),
-                            sizeCurve: Curves.easeOutCubic,
-                            crossFadeState: showImage
-                                ? CrossFadeState.showFirst
-                                : CrossFadeState.showSecond,
-                            firstChild: _FloatingImage(
+                          RepaintBoundary(
+                            child: _FloatingImage(
                               image: widget.image!,
                               height: widget.imageHeight.h,
                               float: _float,
-                            ),
-                            secondChild: const SizedBox(
-                              width: double.infinity,
                             ),
                           ),
                         FadeSlideIn(
