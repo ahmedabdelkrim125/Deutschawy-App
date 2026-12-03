@@ -13,6 +13,8 @@ class VocabRepo {
   VocabRepo({http.Client? client}) : _client = client ?? http.Client();
 
   static const _entriesKey = 'vocabulary_entries_v1';
+  static const _dirtyIdsKey = 'vocabulary_dirty_ids_v1';
+  static const _deletedIdsKey = 'vocabulary_deleted_ids_v1';
   static const _translationCacheKey = 'vocabulary_translation_cache_v1';
   static const _audioCacheKey = 'vocabulary_audio_cache_v1';
   static const _timeout = Duration(seconds: 15);
@@ -23,15 +25,58 @@ class VocabRepo {
   String get _scopedEntriesKey =>
       SupabaseService.instance.scopedStorageKey(_entriesKey);
 
+  String get _scopedDirtyKey =>
+      SupabaseService.instance.scopedStorageKey(_dirtyIdsKey);
+
+  String get _scopedDeletedKey =>
+      SupabaseService.instance.scopedStorageKey(_deletedIdsKey);
+
   Future<List<VocabEntry>> load() async {
     final prefs = await SharedPreferences.getInstance();
-    final local = _decodeEntries(prefs.getString(_scopedEntriesKey));
+    var local = _decodeEntries(prefs.getString(_scopedEntriesKey));
+    final dirtyIds = Set<String>.from(
+      prefs.getStringList(_scopedDirtyKey) ?? const [],
+    );
+    final deletedIds = Set<String>.from(
+      prefs.getStringList(_scopedDeletedKey) ?? const [],
+    );
 
     final client = SupabaseService.instance.client;
     final userId = SupabaseService.instance.currentUserId;
+
+    // Migrate any pre-login unscoped local entries into the authenticated scope.
+    if (userId != null && _scopedEntriesKey != _entriesKey) {
+      final legacy = _decodeEntries(prefs.getString(_entriesKey));
+      if (legacy.isNotEmpty) {
+        final byId = {for (final e in local) e.id: e};
+        for (final item in legacy) {
+          if (!deletedIds.contains(item.id) && !byId.containsKey(item.id)) {
+            byId[item.id] = item;
+            dirtyIds.add(item.id);
+          }
+        }
+        local = byId.values.toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+        await _saveLocal(prefs, local);
+        await prefs.setStringList(_scopedDirtyKey, dirtyIds.toList());
+        await prefs.remove(_entriesKey);
+      }
+    }
+
     if (client == null || userId == null) return local;
 
     try {
+      if (deletedIds.isNotEmpty) {
+        await client
+            .from('vocab_entries')
+            .delete()
+            .eq('user_id', userId)
+            .inFilter('client_entry_id', deletedIds.toList())
+            .timeout(const Duration(seconds: 10));
+        deletedIds.clear();
+        await prefs.setStringList(_scopedDeletedKey, const []);
+      }
+
       final rows = await client
           .from('vocab_entries')
           .select()
@@ -39,14 +84,41 @@ class VocabRepo {
           .order('created_at', ascending: false)
           .timeout(const Duration(seconds: 10));
 
-      if (rows.isEmpty && local.isNotEmpty) {
-        await _saveRemote(client, userId, local);
-        return local;
+      final remote = <VocabEntry>[];
+      for (final row in rows) {
+        final parsed = _tryFromRow(Map<String, dynamic>.from(row as Map));
+        if (parsed != null && !deletedIds.contains(parsed.id)) {
+          remote.add(parsed);
+        }
       }
 
-      final remote = [for (final row in rows) _fromRow(row)];
-      await _saveLocal(prefs, remote);
-      return remote;
+      final remoteById = {for (final entry in remote) entry.id: entry};
+      final mergedById = <String, VocabEntry>{...remoteById};
+      final toPush = <VocabEntry>[];
+
+      for (final entry in local) {
+        if (deletedIds.contains(entry.id)) continue;
+        final remoteEntry = remoteById[entry.id];
+        if (remoteEntry == null) {
+          // Local entry was not yet synced (e.g. added offline or prior error): keep & push it.
+          mergedById[entry.id] = entry;
+          toPush.add(entry);
+        } else if (dirtyIds.contains(entry.id)) {
+          mergedById[entry.id] = entry;
+          toPush.add(entry);
+        }
+      }
+
+      if (toPush.isNotEmpty) {
+        await _upsertRows(client, userId, toPush);
+        dirtyIds.removeAll([for (final e in toPush) e.id]);
+        await prefs.setStringList(_scopedDirtyKey, dirtyIds.toList());
+      }
+
+      final merged = mergedById.values.toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      await _saveLocal(prefs, merged);
+      return merged;
     } catch (error) {
       debugPrint('VocabRepo Supabase load fallback to local cache: $error');
       return local;
@@ -61,9 +133,88 @@ class VocabRepo {
     final userId = SupabaseService.instance.currentUserId;
     if (client == null || userId == null) return;
     try {
-      await _saveRemote(client, userId, entries);
+      await _upsertRows(client, userId, entries);
+      await prefs.setStringList(_scopedDirtyKey, const []);
     } catch (error) {
+      final dirty = <String>{
+        ...(prefs.getStringList(_scopedDirtyKey) ?? const []),
+        for (final entry in entries) entry.id,
+      };
+      await prefs.setStringList(_scopedDirtyKey, dirty.toList());
       debugPrint('VocabRepo Supabase save warning (queued locally): $error');
+    }
+  }
+
+  Future<void> upsertEntry(
+    VocabEntry entry,
+    List<VocabEntry> allEntries,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await _saveLocal(prefs, allEntries);
+
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) {
+      final dirty = <String>{
+        ...(prefs.getStringList(_scopedDirtyKey) ?? const []),
+        entry.id,
+      };
+      await prefs.setStringList(_scopedDirtyKey, dirty.toList());
+      return;
+    }
+
+    try {
+      await _upsertRows(client, userId, [entry]);
+      final dirty = Set<String>.from(
+        prefs.getStringList(_scopedDirtyKey) ?? const [],
+      )..remove(entry.id);
+      await prefs.setStringList(_scopedDirtyKey, dirty.toList());
+    } catch (error) {
+      final dirty = <String>{
+        ...(prefs.getStringList(_scopedDirtyKey) ?? const []),
+        entry.id,
+      };
+      await prefs.setStringList(_scopedDirtyKey, dirty.toList());
+      debugPrint('VocabRepo Supabase upsert warning (queued locally): $error');
+    }
+  }
+
+  Future<void> deleteEntry(
+    String entryId,
+    List<VocabEntry> remainingEntries,
+  ) async {
+    final prefs = await SharedPreferences.getInstance();
+    await _saveLocal(prefs, remainingEntries);
+    final dirty = Set<String>.from(
+      prefs.getStringList(_scopedDirtyKey) ?? const [],
+    )..remove(entryId);
+    await prefs.setStringList(_scopedDirtyKey, dirty.toList());
+
+    final client = SupabaseService.instance.client;
+    final userId = SupabaseService.instance.currentUserId;
+    if (client == null || userId == null) {
+      final deleted = <String>{
+        ...(prefs.getStringList(_scopedDeletedKey) ?? const []),
+        entryId,
+      };
+      await prefs.setStringList(_scopedDeletedKey, deleted.toList());
+      return;
+    }
+
+    try {
+      await client
+          .from('vocab_entries')
+          .delete()
+          .eq('user_id', userId)
+          .eq('client_entry_id', entryId)
+          .timeout(const Duration(seconds: 10));
+    } catch (error) {
+      final deleted = <String>{
+        ...(prefs.getStringList(_scopedDeletedKey) ?? const []),
+        entryId,
+      };
+      await prefs.setStringList(_scopedDeletedKey, deleted.toList());
+      debugPrint('VocabRepo Supabase delete warning (queued locally): $error');
     }
   }
 
@@ -80,102 +231,116 @@ class VocabRepo {
     }
   }
 
-  Future<void> _saveLocal(
-    SharedPreferences prefs,
-    List<VocabEntry> entries,
-  ) {
+  Future<void> _saveLocal(SharedPreferences prefs, List<VocabEntry> entries) {
     return prefs.setString(
       _scopedEntriesKey,
       jsonEncode([for (final entry in entries) entry.toJson()]),
     );
   }
 
-  Future<void> _saveRemote(
+  Future<void> _upsertRows(
     SupabaseClient client,
     String userId,
     List<VocabEntry> entries,
   ) async {
-    if (entries.isNotEmpty) {
-      final rows = [
-        for (final entry in entries)
-          {
-            'user_id': userId,
-            'client_entry_id': entry.id,
-            'text': entry.text,
-            'level': entry.level,
-            'kind': entry.kind.name,
-            'source_language': entry.sourceLanguage.code,
-            'translations': entry.translations,
-            'reminder_every_minutes': entry.reminderEveryMinutes,
-            'next_reminder_at': entry.nextReminderAt?.toUtc().toIso8601String(),
-            'srs_repetitions': entry.srsRepetitions,
-            'srs_interval_minutes': entry.srsIntervalMinutes,
-            'srs_ease_factor': entry.srsEaseFactor,
-            'srs_lapses': entry.srsLapses,
-            'correct_streak': entry.correctStreak,
-            'next_review_at': entry.nextReviewAt?.toUtc().toIso8601String(),
-            'last_reviewed_at': entry.lastReviewedAt?.toUtc().toIso8601String(),
-            'created_at': entry.createdAt.toUtc().toIso8601String(),
-          },
-      ];
-      await client
-          .from('vocab_entries')
-          .upsert(rows, onConflict: 'user_id,client_entry_id')
-          .timeout(const Duration(seconds: 12));
-    }
-
-    final existing = await client
-        .from('vocab_entries')
-        .select('client_entry_id')
-        .eq('user_id', userId)
-        .timeout(const Duration(seconds: 10));
-    final keepIds = {for (final entry in entries) entry.id};
-    final toDelete = <String>[
-      for (final row in existing)
-        if (!keepIds.contains(row['client_entry_id'] as String))
-          row['client_entry_id'] as String,
+    if (entries.isEmpty) return;
+    final rows = [
+      for (final entry in entries)
+        {
+          'user_id': userId,
+          'client_entry_id': entry.id,
+          'text': entry.text,
+          'level': entry.level,
+          'kind': entry.kind.name,
+          'source_language': entry.sourceLanguage.code,
+          'translations': entry.translations,
+          'reminder_every_minutes': entry.reminderEveryMinutes,
+          'next_reminder_at': entry.nextReminderAt?.toUtc().toIso8601String(),
+          'srs_repetitions': entry.srsRepetitions,
+          'srs_interval_minutes': entry.srsIntervalMinutes,
+          'srs_ease_factor': entry.srsEaseFactor,
+          'srs_lapses': entry.srsLapses,
+          'correct_streak': entry.correctStreak,
+          'next_review_at': entry.nextReviewAt?.toUtc().toIso8601String(),
+          'last_reviewed_at': entry.lastReviewedAt?.toUtc().toIso8601String(),
+          'created_at': entry.createdAt.toUtc().toIso8601String(),
+        },
     ];
-    if (toDelete.isNotEmpty) {
-      await client
-          .from('vocab_entries')
-          .delete()
-          .eq('user_id', userId)
-          .inFilter('client_entry_id', toDelete);
-    }
+    await client
+        .from('vocab_entries')
+        .upsert(rows, onConflict: 'user_id,client_entry_id')
+        .timeout(const Duration(seconds: 12));
   }
 
-  VocabEntry _fromRow(Map<String, dynamic> row) {
-    return VocabEntry(
-      id: row['client_entry_id'] as String,
-      text: row['text'] as String,
-      level: row['level'] as String,
-      kind: VocabularyKind.values.byName(row['kind'] as String),
-      sourceLanguage: VocabularyLanguage.fromCode(
-        row['source_language'] as String,
-      ),
-      translations: Map<String, String>.from(
-        row['translations'] as Map? ?? const {},
-      ),
-      reminderEveryMinutes:
-          (row['reminder_every_minutes'] as num?)?.toInt() ?? 0,
-      nextReminderAt: DateTime.tryParse(
-        row['next_reminder_at'] as String? ?? '',
-      )?.toLocal(),
-      createdAt:
-          DateTime.tryParse(row['created_at'] as String? ?? '')?.toLocal() ??
-          DateTime.fromMillisecondsSinceEpoch(0),
-      srsRepetitions: (row['srs_repetitions'] as num?)?.toInt() ?? 0,
-      srsIntervalMinutes: (row['srs_interval_minutes'] as num?)?.toInt() ?? 0,
-      srsEaseFactor: (row['srs_ease_factor'] as num?)?.toDouble() ?? 2.5,
-      srsLapses: (row['srs_lapses'] as num?)?.toInt() ?? 0,
-      correctStreak: (row['correct_streak'] as num?)?.toInt() ?? 0,
-      nextReviewAt: DateTime.tryParse(
-        row['next_review_at'] as String? ?? '',
-      )?.toLocal(),
-      lastReviewedAt: DateTime.tryParse(
-        row['last_reviewed_at'] as String? ?? '',
-      )?.toLocal(),
-    );
+  VocabEntry? _tryFromRow(Map<String, dynamic> row) {
+    try {
+      final id = row['client_entry_id']?.toString() ?? '';
+      final text = row['text']?.toString() ?? '';
+      if (id.isEmpty || text.isEmpty) return null;
+
+      final kindRaw = (row['kind']?.toString() ?? 'word').toLowerCase();
+      final kind = kindRaw == 'dailyphrase' || kindRaw == 'daily_phrase'
+          ? VocabularyKind.dailyPhrase
+          : VocabularyKind.word;
+
+      final langCode = (row['source_language']?.toString() ?? 'de')
+          .toLowerCase();
+      final sourceLanguage = VocabularyLanguage.values.firstWhere(
+        (l) => l.code == langCode,
+        orElse: () => VocabularyLanguage.german,
+      );
+
+      final rawTranslations = row['translations'];
+      Map<String, String> translations = const {};
+      if (rawTranslations is Map) {
+        translations = {
+          for (final entry in rawTranslations.entries)
+            if (entry.value != null)
+              entry.key.toString(): entry.value.toString(),
+        };
+      } else if (rawTranslations is String && rawTranslations.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(rawTranslations);
+          if (decoded is Map) {
+            translations = {
+              for (final entry in decoded.entries)
+                if (entry.value != null)
+                  entry.key.toString(): entry.value.toString(),
+            };
+          }
+        } catch (_) {}
+      }
+
+      return VocabEntry(
+        id: id,
+        text: text,
+        level: row['level']?.toString() ?? 'A1',
+        kind: kind,
+        sourceLanguage: sourceLanguage,
+        translations: translations,
+        reminderEveryMinutes:
+            (row['reminder_every_minutes'] as num?)?.toInt() ?? 0,
+        nextReminderAt: DateTime.tryParse(
+          row['next_reminder_at']?.toString() ?? '',
+        )?.toLocal(),
+        createdAt:
+            DateTime.tryParse(row['created_at']?.toString() ?? '')?.toLocal() ??
+            DateTime.fromMillisecondsSinceEpoch(0),
+        srsRepetitions: (row['srs_repetitions'] as num?)?.toInt() ?? 0,
+        srsIntervalMinutes: (row['srs_interval_minutes'] as num?)?.toInt() ?? 0,
+        srsEaseFactor: (row['srs_ease_factor'] as num?)?.toDouble() ?? 2.5,
+        srsLapses: (row['srs_lapses'] as num?)?.toInt() ?? 0,
+        correctStreak: (row['correct_streak'] as num?)?.toInt() ?? 0,
+        nextReviewAt: DateTime.tryParse(
+          row['next_review_at']?.toString() ?? '',
+        )?.toLocal(),
+        lastReviewedAt: DateTime.tryParse(
+          row['last_reviewed_at']?.toString() ?? '',
+        )?.toLocal(),
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<String> translate({
@@ -303,12 +468,11 @@ class VocabRepo {
       if (response == null ||
           response.statusCode != 200 ||
           response.bodyBytes.isEmpty) {
-        final fallbackUri = Uri.https('translate.google.com', '/translate_tts', {
-          'ie': 'UTF-8',
-          'client': 'tw-ob',
-          'tl': 'de',
-          'q': chunk,
-        });
+        final fallbackUri = Uri.https(
+          'translate.google.com',
+          '/translate_tts',
+          {'ie': 'UTF-8', 'client': 'tw-ob', 'tl': 'de', 'q': chunk},
+        );
         try {
           response = await _client
               .get(

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../const/app_text_styles.dart';
 import '../theme/app_palette.dart';
 import '../utils/responsive_extension.dart';
+import 'app_skeleton.dart';
 
 enum AppButtonVariant { filled, outlined, soft, text }
 
@@ -150,10 +151,11 @@ class _AppButtonState extends State<AppButton> {
   Widget _content(Color foreground) {
     if (widget.isLoading) {
       return Center(
-        child: SizedBox(
-          width: 24.r,
-          height: 24.r,
-          child: CircularProgressIndicator(strokeWidth: 2.4, color: foreground),
+        child: SkeletonLabel(
+          text: widget.label,
+          color: foreground.withValues(alpha: 0.35),
+          style: (widget.textStyle ?? AppTextStyles.buttonLabel(context))
+              .copyWith(color: foreground),
         ),
       );
     }

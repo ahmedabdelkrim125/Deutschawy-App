@@ -10,6 +10,7 @@ import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_skeleton.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/drawn_check.dart';
 import '../../data/anki_scheduler.dart';
@@ -460,13 +461,10 @@ class _AnkiFlashCard extends StatelessWidget {
               ActionChip(
                 onPressed: loadingAudio ? null : onPronounce,
                 avatar: loadingAudio
-                    ? SizedBox(
-                        width: 14.r,
-                        height: 14.r,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: palette.accent,
-                        ),
+                    ? SkeletonPill(
+                        width: 14,
+                        height: 12,
+                        color: palette.accent.withValues(alpha: 0.35),
                       )
                     : Icon(
                         playing

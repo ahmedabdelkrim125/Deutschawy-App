@@ -3,20 +3,24 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:solar_icons/solar_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/const/app_colors.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/course_catalog.dart';
 import '../data/course_continue.dart';
 import '../data/models/course_level.dart';
 import '../data/models/course_lesson.dart';
 import '../data/models/course_track.dart';
+import '../data/repo/course_reminder_service.dart';
 import '../logic/courses_cubit.dart';
 import '../logic/courses_state.dart';
 import 'course_navigation.dart';
 import 'course_strings.dart';
 import 'widgets/course_motion.dart';
+import 'widgets/course_reminder_sheet.dart';
 import 'widgets/watch_ring.dart';
 
 class CourseDetailsScreen extends StatefulWidget {
@@ -31,6 +35,73 @@ class CourseDetailsScreen extends StatefulWidget {
 class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
   final Set<String> _expanded = {};
   bool _seeded = false;
+  CourseReminderConfig? _reminder;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadReminder();
+  }
+
+  Future<void> _loadReminder() async {
+    final cfg = await CourseReminderService.instance.getForCourse(
+      widget.courseId,
+    );
+    if (mounted) setState(() => _reminder = cfg);
+  }
+
+  Future<void> _openReminder(CourseTrack course) async {
+    final updated = await showCourseReminderSheet(
+      context,
+      course: course,
+      existing: _reminder,
+    );
+    if (updated != null && mounted) {
+      setState(() => _reminder = updated);
+    }
+  }
+
+  Future<void> _confirmDelete(CourseTrack course) async {
+    if (course.isBuiltIn) return;
+    final palette = context.colors;
+    final strings = CourseStrings.of(context);
+    final cubit = context.read<CoursesCubit>();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: palette.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22.r),
+        ),
+        title: Text(
+          strings.deleteCourse,
+          style: AppTextStyles.cardTitle(dialogContext),
+        ),
+        content: Text(
+          strings.deleteCourseConfirm,
+          style: AppTextStyles.caption(dialogContext),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(strings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.red),
+            child: Text(strings.deleteCourse),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final deleted = await cubit.deleteCourse(course.id);
+    if (deleted && mounted) {
+      AppSnackBar.show(context, strings.courseDeleted);
+      Navigator.of(context).pop();
+    }
+  }
 
   Future<void> _openLink(String link) async {
     final success = await launchUrl(
@@ -53,6 +124,10 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
     final palette = context.colors;
     final strings = CourseStrings.of(context);
 
+    final currentCourse = context.watch<CoursesCubit>().courseById(
+      widget.courseId,
+    );
+
     return Scaffold(
       backgroundColor: palette.background,
       appBar: AppBar(
@@ -62,6 +137,31 @@ class _CourseDetailsScreenState extends State<CourseDetailsScreen> {
           strings.title,
           style: AppTextStyles.fieldLabel(context).copyWith(fontSize: 17.sp),
         ),
+        actions: [
+          if (currentCourse != null) ...[
+            IconButton(
+              onPressed: () => _openReminder(currentCourse),
+              tooltip: strings.reminderSetTitle,
+              icon: Icon(
+                _reminder?.enabled == true
+                    ? SolarIconsBold.bellBing
+                    : SolarIconsOutline.bell,
+                color: _reminder?.enabled == true
+                    ? palette.accent
+                    : palette.text,
+              ),
+            ),
+            if (!currentCourse.isBuiltIn)
+              IconButton(
+                onPressed: () => _confirmDelete(currentCourse),
+                tooltip: strings.deleteCourse,
+                icon: Icon(
+                  SolarIconsOutline.trashBinTrash,
+                  color: AppColors.red,
+                ),
+              ),
+          ],
+        ],
       ),
       body: SafeArea(
         top: false,
@@ -403,9 +503,29 @@ class _EmptyLevel extends StatelessWidget {
           if (loading)
             Padding(
               padding: EdgeInsets.only(bottom: 10.h),
-              child: LinearProgressIndicator(
-                color: palette.accent,
-                backgroundColor: palette.accent.withValues(alpha: .12),
+              child: AppSkeleton(
+                child: Column(
+                  children: [
+                    for (var i = 0; i < 2; i++)
+                      Container(
+                        height: 60.h,
+                        margin: EdgeInsets.only(bottom: 8.h),
+                        padding: EdgeInsets.all(12.r),
+                        decoration: BoxDecoration(
+                          color: palette.card,
+                          borderRadius: BorderRadius.circular(16.r),
+                          border: Border.all(color: palette.border),
+                        ),
+                        child: const Row(
+                          children: [
+                            CircleAvatar(radius: 16),
+                            SizedBox(width: 12),
+                            Expanded(child: Text('Lesson title loading')),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           Text(

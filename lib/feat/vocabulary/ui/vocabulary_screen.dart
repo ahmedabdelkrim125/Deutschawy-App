@@ -11,6 +11,7 @@ import '../../../core/localization/app_strings.dart';
 import '../../../core/localization/main_strings.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/vocab_entry.dart';
 import '../data/repo/german_pronunciation_player.dart';
@@ -1036,13 +1037,10 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
                   ActionChip(
                     onPressed: widget.busy ? null : () => _translate(language),
                     avatar: widget.busy
-                        ? SizedBox(
-                            width: 14.r,
-                            height: 14.r,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: palette.accent,
-                            ),
+                        ? SkeletonPill(
+                            width: 14,
+                            height: 12,
+                            color: palette.accent.withValues(alpha: 0.35),
                           )
                         : Icon(SolarIconsOutline.translation, size: 16.r),
                     label: Text(_languageLabel(language)),
@@ -1055,13 +1053,10 @@ class _VocabEntryCardState extends State<_VocabEntryCard> {
                     ? _player.pause
                     : _play,
                 avatar: _loadingAudio
-                    ? SizedBox(
-                        width: 14.r,
-                        height: 14.r,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: palette.accent,
-                        ),
+                    ? SkeletonPill(
+                        width: 14,
+                        height: 12,
+                        color: palette.accent.withValues(alpha: 0.35),
                       )
                     : Icon(
                         _playing

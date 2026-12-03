@@ -11,6 +11,7 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/course_continue.dart';
 import '../data/models/course_lesson.dart';
@@ -486,12 +487,15 @@ class _YoutubeVideoScreenState extends State<YoutubeVideoScreen>
                             errorBuilder: (_, _, _) => const SizedBox.shrink(),
                           ),
                           Center(
-                            child: SizedBox(
-                              width: 30.r,
-                              height: 30.r,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: Colors.white,
+                            child: AppSkeleton(
+                              color: Colors.white24,
+                              child: Container(
+                                width: 64.r,
+                                height: 64.r,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white24,
+                                ),
                               ),
                             ),
                           ),
@@ -1084,10 +1088,11 @@ class _CenterControls extends StatelessWidget {
               child: buffering
                   ? Padding(
                       key: const ValueKey('buffer'),
-                      padding: EdgeInsets.all(19.r),
-                      child: const CircularProgressIndicator(
-                        strokeWidth: 3,
-                        color: Colors.white,
+                      padding: EdgeInsets.all(14.r),
+                      child: const SkeletonPill(
+                        width: 28,
+                        height: 16,
+                        color: Colors.white38,
                       ),
                     )
                   : Icon(

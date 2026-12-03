@@ -50,12 +50,17 @@ class DeutschawyApp extends StatelessWidget {
                     final overlay = isDark
                         ? SystemUiOverlayStyle.light
                         : SystemUiOverlayStyle.dark;
-                    return AnnotatedRegion<SystemUiOverlayStyle>(
-                      value: overlay.copyWith(
-                        statusBarColor: Colors.transparent,
-                      ),
-                      child: ResponsiveInit(
-                        child: child ?? const SizedBox.shrink(),
+                    return GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTap: () =>
+                          FocusManager.instance.primaryFocus?.unfocus(),
+                      child: AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: overlay.copyWith(
+                          statusBarColor: Colors.transparent,
+                        ),
+                        child: ResponsiveInit(
+                          child: child ?? const SizedBox.shrink(),
+                        ),
                       ),
                     );
                   },

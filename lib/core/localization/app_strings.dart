@@ -117,6 +117,10 @@ class AppStrings {
   String get signOutAllDevices => _t('signOutAllDevices');
   String get syncNow => _t('syncNow');
   String get syncSuccess => _t('syncSuccess');
+  String get loggingIn => _t('loggingIn');
+  String get loggingInHint1 => _t('loggingInHint1');
+  String get loggingInHint2 => _t('loggingInHint2');
+  String get loggingInHint3 => _t('loggingInHint3');
 
   static const Map<String, Map<String, String>> _values = {
     'ar': {
@@ -207,6 +211,10 @@ class AppStrings {
       'signOutAllDevices': 'تسجيل الخروج من كل الأجهزة',
       'syncNow': 'مزامنة البيانات الآن',
       'syncSuccess': 'تمت مزامنة بياناتك مع السحابة بنجاح.',
+      'loggingIn': 'جاري تسجيل الدخول...',
+      'loggingInHint1': 'بنطمن على بيانات حسابك بأمان',
+      'loggingInHint2': 'بنحضّرلك كورساتك وكلماتك المحفوظة',
+      'loggingInHint3': 'ثواني وهنكمّل رحلة الألماني!',
     },
     'en': {
       'appNamePrefix': 'Deutsch',
@@ -300,6 +308,10 @@ class AppStrings {
       'signOutAllDevices': 'Sign out from all devices',
       'syncNow': 'Sync now',
       'syncSuccess': 'Your data is synced with the cloud.',
+      'loggingIn': 'Signing you in...',
+      'loggingInHint1': 'Verifying your account securely',
+      'loggingInHint2': 'Loading your courses and saved words',
+      'loggingInHint3': 'Almost ready to continue learning!',
     },
     'de': {
       'appNamePrefix': 'Deutsch',
@@ -401,6 +413,10 @@ class AppStrings {
       'signOutAllDevices': 'Auf allen Geräten abmelden',
       'syncNow': 'Jetzt synchronisieren',
       'syncSuccess': 'Deine Daten wurden mit der Cloud synchronisiert.',
+      'loggingIn': 'Anmeldung läuft...',
+      'loggingInHint1': 'Kontodaten werden sicher geprüft',
+      'loggingInHint2': 'Deine Kurse und Wörter werden geladen',
+      'loggingInHint3': 'Gleich geht deine Lernreise weiter!',
     },
   };
 }

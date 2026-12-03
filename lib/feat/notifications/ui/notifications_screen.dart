@@ -10,6 +10,7 @@ import '../../../core/notifications/app_notification_item.dart';
 import '../../../core/notifications/firebase_notification_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../vocabulary/data/models/vocab_entry.dart';
 import '../../vocabulary/logic/vocab_cubit.dart';
@@ -129,9 +130,35 @@ class NotificationsScreen extends StatelessWidget {
                           if (state.loading &&
                               state.entries.isEmpty &&
                               inbox.isEmpty) {
-                            return Center(
-                              child: CircularProgressIndicator(
-                                color: palette.accent,
+                            return AppSkeleton(
+                              child: ListView.builder(
+                                physics: const NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.fromLTRB(
+                                  20.w,
+                                  6.h,
+                                  20.w,
+                                  28.h,
+                                ),
+                                itemCount: 4,
+                                itemBuilder: (_, _) => Container(
+                                  height: 92.h,
+                                  margin: EdgeInsets.only(bottom: 12.h),
+                                  padding: EdgeInsets.all(16.r),
+                                  decoration: BoxDecoration(
+                                    color: palette.card,
+                                    borderRadius: BorderRadius.circular(20.r),
+                                    border: Border.all(color: palette.border),
+                                  ),
+                                  child: const Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text('Notification Title Placeholder'),
+                                      Spacer(),
+                                      Text('Reminder details and time'),
+                                    ],
+                                  ),
+                                ),
                               ),
                             );
                           }

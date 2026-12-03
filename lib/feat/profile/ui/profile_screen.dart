@@ -17,6 +17,7 @@ import '../../../core/supabase/supabase_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/theme_cubit.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../../auth/data/auth_service.dart';
 import '../../courses/logic/courses_cubit.dart';
@@ -1039,13 +1040,9 @@ class _FirebaseFeedbackSheetState extends State<_FirebaseFeedbackSheet> {
                   ),
                 ),
                 child: _sending
-                    ? SizedBox(
-                        width: 20.r,
-                        height: 20.r,
-                        child: const CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                    ? SkeletonLabel(
+                        text: strings.profileFeedbackSend,
+                        color: Colors.white38,
                       )
                     : Text(strings.profileFeedbackSend),
               ),
@@ -1241,15 +1238,18 @@ class _AccountSecurityCardState extends State<_AccountSecurityCard> {
                     ),
                   ),
                   icon: _syncing
-                      ? SizedBox(
-                          width: 16.r,
-                          height: 16.r,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
+                      ? SkeletonPill(
+                          width: 16,
+                          height: 12,
+                          color: palette.accent.withValues(alpha: 0.35),
                         )
                       : Icon(SolarIconsOutline.refresh, size: 18.r),
-                  label: Text(strings.syncNow),
+                  label: _syncing
+                      ? SkeletonLabel(
+                          text: strings.syncNow,
+                          color: palette.accent.withValues(alpha: 0.35),
+                        )
+                      : Text(strings.syncNow),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -1267,16 +1267,18 @@ class _AccountSecurityCardState extends State<_AccountSecurityCard> {
                     ),
                   ),
                   icon: _signingOut
-                      ? SizedBox(
-                          width: 16.r,
-                          height: 16.r,
-                          child: const CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.red,
-                          ),
+                      ? SkeletonPill(
+                          width: 16,
+                          height: 12,
+                          color: AppColors.red.withValues(alpha: 0.35),
                         )
                       : Icon(SolarIconsOutline.logout_2, size: 18.r),
-                  label: Text(strings.signOut),
+                  label: _signingOut
+                      ? SkeletonLabel(
+                          text: strings.signOut,
+                          color: AppColors.red.withValues(alpha: 0.35),
+                        )
+                      : Text(strings.signOut),
                 ),
               ),
             ],

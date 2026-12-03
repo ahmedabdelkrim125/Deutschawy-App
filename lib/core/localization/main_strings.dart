@@ -57,6 +57,10 @@ extension MainStrings on AppStrings {
   }
 
   String get comingSoon => _m('comingSoon');
+  String get comingSoonTitle => _m('comingSoonTitle');
+  String get comingSoonSubtitle => _m('comingSoonSubtitle');
+  String get comingSoonOpportunitiesDesc => _m('comingSoonOpportunitiesDesc');
+  String get comingSoonBackHome => _m('comingSoonBackHome');
 
   String get profileTitle => _m('profileTitle');
   String get profileSubtitle => _m('profileSubtitle');
@@ -235,6 +239,11 @@ const Map<String, Map<String, String>> _mainValues = {
     'homeAnkiDueSub': '{n} كلمة مستحقة الآن',
     'homeWeeklyPulse': 'نشاط الأسبوع',
     'comingSoon': 'هتتضاف قريب',
+    'comingSoonTitle': 'الميزة دي هتنزل قريب!',
+    'comingSoonSubtitle': 'بنجهزلك تجربة قوية ومختلفة في التحديث الجاي.',
+    'comingSoonOpportunitiesDesc':
+        'قريباً هتقدر تتابع أحدث فرص الأوسبيلدونغ والشغل بالألماني وتفلترها حسب مجالك بسهولة.',
+    'comingSoonBackHome': 'ارجع للرئيسية',
     'opportunitiesTitle': 'فرص الأوسبيلدونغ والشغل',
     'opportunitiesSubtitle':
         'أحدث الفرص بتتحدث لوحدها، اختار المجال وفلتر زي ما تحب.',
@@ -322,6 +331,11 @@ const Map<String, Map<String, String>> _mainValues = {
     'homeAnkiDueSub': '{n} words due now',
     'homeWeeklyPulse': 'Weekly pulse',
     'comingSoon': 'Coming soon',
+    'comingSoonTitle': 'This feature is coming soon!',
+    'comingSoonSubtitle': 'We are crafting something special for an upcoming update.',
+    'comingSoonOpportunitiesDesc':
+        'Soon you will browse verified Ausbildung and German-speaking jobs filtered by your field.',
+    'comingSoonBackHome': 'Back to Home',
     'opportunitiesTitle': 'Ausbildung & work',
     'opportunitiesSubtitle':
         'The latest openings, refreshed live. Pick a field and filter as you like.',
@@ -410,6 +424,11 @@ const Map<String, Map<String, String>> _mainValues = {
     'homeAnkiDueSub': '{n} Wörter fällig',
     'homeWeeklyPulse': 'Wochenaktivität',
     'comingSoon': 'Kommt bald',
+    'comingSoonTitle': 'Diese Funktion kommt bald!',
+    'comingSoonSubtitle': 'Wir arbeiten an etwas Besonderem für das nächste Update.',
+    'comingSoonOpportunitiesDesc':
+        'Bald findest du hier aktuelle Ausbildungs- und Jobchancen passend zu deinem Fachbereich.',
+    'comingSoonBackHome': 'Zur Startseite',
     'opportunitiesTitle': 'Ausbildung & Arbeit',
     'opportunitiesSubtitle':
         'Die neuesten Angebote, live aktualisiert. Wähle ein Feld und filtere nach Wunsch.',

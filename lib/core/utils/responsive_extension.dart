@@ -187,7 +187,6 @@ class ResponsiveInit extends StatelessWidget {
     final size = MediaQuery.sizeOf(context);
     final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
     final orientation = MediaQuery.orientationOf(context);
-    final textScaler = MediaQuery.textScalerOf(context);
 
     ResponsiveSizer.instance.init(
       size,
@@ -199,13 +198,9 @@ class ResponsiveInit extends StatelessWidget {
       maxDesktopContentWidth: maxDesktopContentWidth,
     );
 
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: textScaler.clamp(
-          minScaleFactor: minTextScale,
-          maxScaleFactor: maxTextScale,
-        ),
-      ),
+    return MediaQuery.withClampedTextScaling(
+      minScaleFactor: minTextScale,
+      maxScaleFactor: maxTextScale,
       child: KeyedSubtree(
         key: ValueKey('${size.width}x${size.height}-$orientation'),
         child: child,

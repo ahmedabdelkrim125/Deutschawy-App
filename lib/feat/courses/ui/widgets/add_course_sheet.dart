@@ -7,6 +7,7 @@ import '../../../../core/const/app_colors.dart';
 import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_skeleton.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../data/course_smart_organizer.dart';
 import '../../data/repo/courses_repo.dart';
@@ -242,20 +243,14 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                         ),
                       ),
                       icon: _analyzing
-                          ? SizedBox(
-                              width: 16.r,
-                              height: 16.r,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: palette.accent,
-                              ),
-                            )
+                          ? SkeletonPill(width: 16, height: 14, color: palette.accent.withValues(alpha: 0.35))
                           : Icon(SolarIconsOutline.stars, size: 18.r),
-                      label: Text(
-                        _analyzing
-                            ? strings.analyzingLink
-                            : strings.analyzeLink,
-                      ),
+                      label: _analyzing
+                          ? SkeletonLabel(
+                              text: strings.analyzingLink,
+                              color: palette.accent.withValues(alpha: 0.35),
+                            )
+                          : Text(strings.analyzeLink),
                     ),
                     SizedBox(height: 12.h),
                     _CourseTextField(
@@ -265,7 +260,28 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                       controller: _nameController,
                       validator: (_) => null,
                     ),
-                    if (organized != null && preview != null) ...[
+                    if (_analyzing) ...[
+                      SizedBox(height: 14.h),
+                      AppSkeleton(
+                        child: Container(
+                          height: 112.h,
+                          padding: EdgeInsets.all(14.r),
+                          decoration: BoxDecoration(
+                            color: palette.surface,
+                            borderRadius: BorderRadius.circular(18.r),
+                            border: Border.all(color: palette.border),
+                          ),
+                          child: const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('24 lessons · 3.5 hours'),
+                              Spacer(),
+                              Text('Level A1 (12)   Level A2 (12)'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ] else if (organized != null && preview != null) ...[
                       SizedBox(height: 14.h),
                       _SmartPreviewCard(
                         preview: preview,
@@ -343,21 +359,10 @@ class _AddCourseSheetState extends State<AddCourseSheet> {
                         child: AnimatedSwitcher(
                           duration: const Duration(milliseconds: 180),
                           child: state.saving
-                              ? Row(
+                              ? SkeletonLabel(
                                   key: const ValueKey('saving'),
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    SizedBox(
-                                      width: 19.r,
-                                      height: 19.r,
-                                      child: const CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    ),
-                                    SizedBox(width: 10.w),
-                                    Text(strings.importing),
-                                  ],
+                                  text: strings.importing,
+                                  color: Colors.white38,
                                 )
                               : Row(
                                   key: const ValueKey('save'),

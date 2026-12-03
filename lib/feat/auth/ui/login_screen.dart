@@ -13,6 +13,7 @@ import '../../../core/widgets/app_snackbar.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/fade_slide_in.dart';
 import '../data/auth_service.dart';
+import 'widgets/auth_loading_dialog.dart';
 import 'widgets/auth_scaffold.dart';
 import 'widgets/auth_switch_prompt.dart';
 
@@ -38,26 +39,37 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Future<void> _submit() async {
     if (_loading) return;
-    FocusScope.of(context).unfocus();
     if (!_formKey.currentState!.validate()) {
       HapticFeedback.mediumImpact();
       return;
     }
     HapticFeedback.lightImpact();
+    FocusManager.instance.primaryFocus?.unfocus();
     final strings = context.strings;
     final email = _email.text.trim();
     setState(() => _loading = true);
+    var dialogOpen = true;
+    showAuthLoadingDialog(context).whenComplete(() => dialogOpen = false);
+    void closeDialog() {
+      if (dialogOpen && mounted) {
+        dialogOpen = false;
+        Navigator.of(context, rootNavigator: true).pop();
+      }
+    }
+
     try {
       await AuthService.instance.signInWithEmail(
         email: email,
         password: _password.text,
         strings: strings,
       );
+      closeDialog();
       if (!mounted) return;
       Navigator.of(
         context,
       ).pushNamedAndRemoveUntil(AppRoutes.home, (route) => false);
     } on AuthFailure catch (error) {
+      closeDialog();
       if (!mounted) return;
       AppSnackBar.show(context, error.message);
       if (error.isEmailNotConfirmed) {
@@ -77,7 +89,11 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
         );
       }
+    } catch (_) {
+      closeDialog();
+      if (mounted) AppSnackBar.show(context, strings.authGenericError);
     } finally {
+      closeDialog();
       if (mounted) setState(() => _loading = false);
     }
   }

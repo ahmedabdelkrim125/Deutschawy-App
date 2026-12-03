@@ -9,18 +9,20 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/localization/app_strings.dart';
 import '../../../core/localization/locale_cubit.dart';
+import '../../../core/localization/main_strings.dart';
 import '../../../core/notifications/firebase_notification_service.dart';
 import '../../../core/routes/app_routes.dart';
 import '../../../core/supabase/supabase_service.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/theme/theme_cubit.dart';
+import '../../../core/widgets/coming_soon_page.dart';
+import '../../courses/data/repo/course_reminder_service.dart';
 import '../../courses/data/repo/courses_repo.dart';
 import '../../courses/logic/courses_cubit.dart';
 import '../../courses/ui/courses_screen.dart';
 import '../../home/data/repo/home_repo.dart';
 import '../../home/logic/home_cubit.dart';
 import '../../home/ui/home_screen.dart';
-import '../../opportunities/ui/opportunities_screen.dart';
 import '../../profile/ui/profile_screen.dart';
 import '../../vocabulary/data/repo/study_reminder_service.dart';
 import '../../vocabulary/data/repo/vocab_repo.dart';
@@ -79,6 +81,13 @@ class _MainScreenState extends State<MainScreen> {
       unawaited(
         FirebaseNotificationService.instance.syncAnnouncementsFromSupabase(),
       );
+      if (mounted) {
+        unawaited(
+          CourseReminderService.instance.rescheduleActive(
+            localeCode: context.read<LocaleCubit>().state.languageCode,
+          ),
+        );
+      }
     } catch (_) {}
   }
 
@@ -99,14 +108,24 @@ class _MainScreenState extends State<MainScreen> {
     });
   }
 
-  Widget _pageFor(MainTabModel tab) {
+  Widget _pageFor(MainTabModel tab, AppStrings strings) {
     return switch (tab.id) {
       MainTabId.home => HomeScreen(
         onOpenCourses: () => _select(_indexFor(MainTabId.courses)),
         onOpenWords: () => _select(_indexFor(MainTabId.words)),
       ),
       MainTabId.courses => const CoursesScreen(),
-      MainTabId.opportunities => const OpportunitiesScreen(),
+      MainTabId.opportunities => ComingSoonPage(
+        featureTitle: strings.tabOpportunities,
+        icon: tab.activeIcon,
+        description: strings.comingSoonOpportunitiesDesc,
+        highlights: [
+          strings.kindAusbildung,
+          strings.kindRemote,
+          strings.fieldGerman,
+        ],
+        onAction: () => _select(_indexFor(MainTabId.home)),
+      ),
       MainTabId.words => const VocabularyScreen(),
       MainTabId.profile => const ProfileScreen(),
     };
@@ -141,9 +160,16 @@ class _MainScreenState extends State<MainScreen> {
             state.entries.length,
           );
         },
-        child: Material(
-          type: MaterialType.transparency,
-          child: GlassScaffold(
+        child: PopScope(
+          canPop: _index == 0,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop && _index != 0) {
+              _select(0);
+            }
+          },
+          child: Material(
+            type: MaterialType.transparency,
+            child: GlassScaffold(
             background: ColoredBox(color: palette.background),
             backgroundColor: palette.background,
             statusBarStyle: GlassStatusBarStyle.auto,
@@ -155,7 +181,7 @@ class _MainScreenState extends State<MainScreen> {
                       key: ValueKey(_tabs[i].id),
                       child: _MainPage(
                         selected: i == _index,
-                        child: _pageFor(_tabs[i]),
+                        child: _pageFor(_tabs[i], strings),
                       ),
                     ),
               ],
@@ -191,6 +217,7 @@ class _MainScreenState extends State<MainScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

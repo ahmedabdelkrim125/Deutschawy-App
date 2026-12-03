@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../home/logic/home_cubit.dart';
 import '../data/models/course_lesson.dart';
 import '../data/models/course_track.dart';
+import '../data/repo/course_reminder_service.dart';
 import '../data/repo/courses_repo.dart';
 import 'courses_state.dart';
 
@@ -312,12 +313,17 @@ class CoursesCubit extends Cubit<CoursesState> {
     );
   }
 
-  Future<void> deleteCourse(String courseId) async {
+  Future<bool> deleteCourse(String courseId) async {
+    final target = courseById(courseId);
+    if (target == null || target.isBuiltIn) return false;
     final courses = state.courses
         .where((course) => course.id != courseId)
         .toList();
     await _repo.save(courses);
+    await CourseReminderService.instance.removeCourseReminder(courseId);
+    await _homeCubit.deleteCourse(courseId);
     emit(state.copyWith(courses: courses));
+    return true;
   }
 
   CourseTrack? courseById(String courseId) {

@@ -239,11 +239,31 @@ class HomeCubit extends Cubit<HomeState> {
   HomeData _touch(HomeData data, DateTime now) {
     final today = dayKey(now);
     if (data.lastActive == today) return data;
-    final yesterday = dayKey(
-      DateTime(now.year, now.month, now.day).subtract(const Duration(days: 1)),
+    final todayDate = DateTime(now.year, now.month, now.day);
+    final yesterday = dayKey(todayDate.subtract(const Duration(days: 1)));
+    final twoDaysAgo = dayKey(todayDate.subtract(const Duration(days: 2)));
+
+    var next = 1;
+    var shields = data.streakShields;
+    if (data.lastActive == yesterday) {
+      next = data.streak + 1;
+    } else if (data.lastActive == twoDaysAgo &&
+        data.streak > 0 &&
+        shields > 0) {
+      // Streak shield protects a single missed day.
+      shields -= 1;
+      next = data.streak + 1;
+    }
+    if (next > 0 && next % 7 == 0 && shields < 3) {
+      shields += 1;
+    }
+    final best = next > data.bestStreak ? next : data.bestStreak;
+    return data.copyWith(
+      streak: next,
+      bestStreak: best,
+      streakShields: shields,
+      lastActive: today,
     );
-    final next = data.lastActive == yesterday ? data.streak + 1 : 1;
-    return data.copyWith(streak: next, lastActive: today);
   }
 
   Future<void> _commit(HomeData data, DateTime now) async {

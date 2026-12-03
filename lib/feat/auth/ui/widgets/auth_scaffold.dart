@@ -53,21 +53,24 @@ class _AuthScaffoldState extends State<AuthScaffold>
   Widget build(BuildContext context) {
     final palette = context.colors;
     final showImage = widget.image != null && !context.isKeyboardVisible;
+    final canPop = Navigator.of(context).canPop();
 
-    return Scaffold(
-      body: Stack(
-        children: [
-          SafeArea(
-            child: AdaptiveContentWrapper(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 24.w,
-                      vertical: 12.h,
-                    ),
-                    child: Row(
-                      children: [
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+      child: Scaffold(
+        body: SafeArea(
+          child: AdaptiveContentWrapper(
+            child: Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 24.w,
+                    vertical: 12.h,
+                  ),
+                  child: Row(
+                    children: [
+                      if (canPop)
                         AppCircleButton(
                           onTap: () => Navigator.of(context).maybePop(),
                           child: Icon(
@@ -76,74 +79,72 @@ class _AuthScaffoldState extends State<AuthScaffold>
                             color: palette.text,
                           ),
                         ),
-                        const Spacer(),
-                        const LanguageButton(),
-                        SizedBox(width: 10.w),
-                        const ThemeToggleButton(),
+                      const Spacer(),
+                      const LanguageButton(),
+                      SizedBox(width: 10.w),
+                      const ThemeToggleButton(),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    keyboardDismissBehavior:
+                        ScrollViewKeyboardDismissBehavior.onDrag,
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(horizontal: 24.w),
+                    child: Column(
+                      children: [
+                        if (widget.image != null)
+                          AnimatedCrossFade(
+                            duration: const Duration(milliseconds: 220),
+                            sizeCurve: Curves.easeOutCubic,
+                            crossFadeState: showImage
+                                ? CrossFadeState.showFirst
+                                : CrossFadeState.showSecond,
+                            firstChild: _FloatingImage(
+                              image: widget.image!,
+                              height: widget.imageHeight.h,
+                              float: _float,
+                            ),
+                            secondChild: const SizedBox(
+                              width: double.infinity,
+                            ),
+                          ),
+                        FadeSlideIn(
+                          index: 1,
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 250),
+                            child: Column(
+                              key: ValueKey<String>(widget.title),
+                              children: [
+                                Text(
+                                  widget.title,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyles.onboardingTitle(context),
+                                ),
+                                SizedBox(height: 10.h),
+                                Text(
+                                  widget.subtitle,
+                                  textAlign: TextAlign.center,
+                                  style: AppTextStyles.onboardingSubtitle(
+                                    context,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 28.h),
+                        ...widget.children,
+                        SizedBox(height: 24.h),
                       ],
                     ),
                   ),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      keyboardDismissBehavior:
-                          ScrollViewKeyboardDismissBehavior.onDrag,
-                      physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.symmetric(horizontal: 24.w),
-                      child: Column(
-                        children: [
-                          FadeSlideIn(
-                            index: 0,
-                            child: AnimatedSize(
-                              duration: const Duration(milliseconds: 320),
-                              curve: Curves.easeOutCubic,
-                              alignment: Alignment.topCenter,
-                              child: showImage
-                                  ? _FloatingImage(
-                                      image: widget.image!,
-                                      height: widget.imageHeight.h,
-                                      float: _float,
-                                    )
-                                  : const SizedBox(width: double.infinity),
-                            ),
-                          ),
-                          FadeSlideIn(
-                            index: 1,
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 350),
-                              child: Column(
-                                key: ValueKey<String>(widget.title),
-                                children: [
-                                  Text(
-                                    widget.title,
-                                    textAlign: TextAlign.center,
-                                    style: AppTextStyles.onboardingTitle(
-                                      context,
-                                    ),
-                                  ),
-                                  SizedBox(height: 10.h),
-                                  Text(
-                                    widget.subtitle,
-                                    textAlign: TextAlign.center,
-                                    style: AppTextStyles.onboardingSubtitle(
-                                      context,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 28.h),
-                          ...widget.children,
-                          SizedBox(height: 24.h),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
@@ -164,30 +165,38 @@ class _FloatingImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.colors;
 
-    return AnimatedBuilder(
-      animation: float,
-      builder: (context, _) {
-        final bob = math.sin(float.value * 2 * math.pi);
+    return RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: float,
+        child: Image.asset(
+          image,
+          height: height,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+        ),
+        builder: (context, cachedImage) {
+          final bob = math.sin(float.value * 2 * math.pi);
 
-        return Column(
-          children: [
-            Transform.translate(
-              offset: Offset(0, bob * 7.h),
-              child: Image.asset(image, height: height, fit: BoxFit.contain),
-            ),
-            SizedBox(height: 8.h),
-            Container(
-              width: 120.w * (1 - 0.1 * bob),
-              height: 10.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(40.r),
-                color: palette.text.withValues(alpha: 0.08),
+          return Column(
+            children: [
+              Transform.translate(
+                offset: Offset(0, bob * 7.h),
+                child: cachedImage,
               ),
-            ),
-            SizedBox(height: 22.h),
-          ],
-        );
-      },
+              SizedBox(height: 8.h),
+              Container(
+                width: 120.w * (1 - 0.1 * bob),
+                height: 10.h,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(40.r),
+                  color: palette.text.withValues(alpha: 0.08),
+                ),
+              ),
+              SizedBox(height: 22.h),
+            ],
+          );
+        },
+      ),
     );
   }
 }

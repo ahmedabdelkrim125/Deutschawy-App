@@ -5,6 +5,7 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/home_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_skeleton.dart';
 import '../../../../core/widgets/fade_slide_in.dart';
 import '../../courses/data/models/course_track.dart';
 import '../../courses/logic/courses_cubit.dart';
@@ -15,6 +16,7 @@ import '../../vocabulary/logic/vocab_cubit.dart';
 import '../logic/home_cubit.dart';
 import '../logic/home_state.dart';
 import 'sheets/badges_sheet.dart';
+import 'sheets/streak_quest_sheet.dart';
 import 'widgets/home_badge_card.dart';
 import 'widgets/home_continue_card.dart';
 import 'widgets/home_goal_card.dart';
@@ -131,10 +133,14 @@ class _HomeViewState extends State<_HomeView> {
   void _openWeek() =>
       showHomeSheet<void>(context, builder: (_) => const HomeWeekChart());
 
+  void _openStreakQuest() => showHomeSheet<void>(
+    context,
+    builder: (_) => StreakQuestSheet(onStartSession: _startSession),
+  );
+
   @override
   Widget build(BuildContext context) {
     final strings = context.strings;
-    final palette = context.colors;
 
     return BlocListener<HomeCubit, HomeState>(
       listenWhen: (a, b) => b.celebrate != null && a.celebrate != b.celebrate,
@@ -151,9 +157,7 @@ class _HomeViewState extends State<_HomeView> {
               buildWhen: (a, b) => a.loaded != b.loaded,
               builder: (context, state) {
                 if (!state.loaded) {
-                  return Center(
-                    child: CircularProgressIndicator(color: palette.accent),
-                  );
+                  return const _HomeLoadingSkeleton();
                 }
                 return SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
@@ -171,14 +175,7 @@ class _HomeViewState extends State<_HomeView> {
                       FadeSlideIn(
                         index: 2,
                         child: HomeStatsRow(
-                          onStreakTap: () {
-                            final streak = context
-                                .read<HomeCubit>()
-                                .state
-                                .data
-                                .streakAt(DateTime.now());
-                            homeToast(context, strings.statStreakValue(streak));
-                          },
+                          onStreakTap: _openStreakQuest,
                           onWordsTap: widget.onOpenWords,
                           onHoursTap: _openWeek,
                         ),
@@ -209,6 +206,89 @@ class _HomeViewState extends State<_HomeView> {
               },
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeLoadingSkeleton extends StatelessWidget {
+  const _HomeLoadingSkeleton();
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = context.colors;
+
+    Widget card({required double height, EdgeInsetsGeometry? margin}) {
+      return Container(
+        height: height,
+        width: double.infinity,
+        margin: margin ?? EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+        padding: EdgeInsets.all(18.r),
+        decoration: BoxDecoration(
+          color: palette.card,
+          borderRadius: BorderRadius.circular(24.r),
+          border: Border.all(color: palette.border),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Deutschawy Title Placeholder'),
+            SizedBox(height: 10.h),
+            const Text('Secondary progress summary text'),
+          ],
+        ),
+      );
+    }
+
+    return AppSkeleton(
+      child: SingleChildScrollView(
+        physics: const NeverScrollableScrollPhysics(),
+        child: Column(
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 16.h),
+              child: const Row(
+                children: [
+                  CircleAvatar(radius: 24),
+                  SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Welcome back learner'),
+                        SizedBox(height: 6),
+                        Text('Ready to continue?'),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            card(height: 150.h),
+            Padding(
+              padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 16.h),
+              child: Row(
+                children: [
+                  for (var i = 0; i < 3; i++) ...[
+                    if (i > 0) SizedBox(width: 10.w),
+                    Expanded(
+                      child: Container(
+                        height: 98.h,
+                        decoration: BoxDecoration(
+                          color: palette.card,
+                          borderRadius: BorderRadius.circular(22.r),
+                          border: Border.all(color: palette.border),
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            card(height: 112.h),
+            card(height: 132.h),
+          ],
         ),
       ),
     );

@@ -73,6 +73,25 @@ class CourseStrings {
   String get smartSplitHint => _value('smartSplitHint');
   String get courseNameOptional => _value('courseNameOptional');
   String get previewStages => _value('previewStages');
+  String get deleteCourse => _value('deleteCourse');
+  String get deleteCourseConfirm => _value('deleteCourseConfirm');
+  String get courseDeleted => _value('courseDeleted');
+  String get reminderSetTitle => _value('reminderSetTitle');
+  String get reminderSetSubtitle => _value('reminderSetSubtitle');
+  String get reminderPickTime => _value('reminderPickTime');
+  String get reminderDaily => _value('reminderDaily');
+  String get reminderEvery2Days => _value('reminderEvery2Days');
+  String get reminderWeekly => _value('reminderWeekly');
+  String get reminderCustomMinutes => _value('reminderCustomMinutes');
+  String get reminderSave => _value('reminderSave');
+  String get reminderDisable => _value('reminderDisable');
+  String get reminderSendNow => _value('reminderSendNow');
+  String get reminderSavedToast => _value('reminderSavedToast');
+  String get reminderDisabledToast => _value('reminderDisabledToast');
+  String get reminderSentNowToast => _value('reminderSentNowToast');
+  String get reminderPermissionDenied => _value('reminderPermissionDenied');
+  String get reminderActive => _value('reminderActive');
+  String get builtInCore => _value('builtInCore');
   String watchedOf(int a, int b) =>
       _value('watchedOf').replaceAll('{a}', '$a').replaceAll('{b}', '$b');
   String lessonsDone(int a, int b) =>
@@ -111,6 +130,25 @@ class CourseStrings {
       'smartSplitHint': 'تنظيم الدروس في مراحل متدرجة لمتابعة أسهل',
       'courseNameOptional': 'اسم الكورس (اختياري — يُملأ تلقائيًا)',
       'previewStages': 'التقسيم المقترح للكورس:',
+      'deleteCourse': 'حذف الكورس',
+      'deleteCourseConfirm': 'متأكد إنك عايز تحذف الكورس ده؟ هيتم حذف تقدّمك فيه نهائيًا.',
+      'courseDeleted': 'تم حذف الكورس.',
+      'reminderSetTitle': 'تذكير مذاكرة الكورس',
+      'reminderSetSubtitle': 'اختر الميعاد المناسب وهنفكرك تذاكر الكورس ده بانتظام.',
+      'reminderPickTime': 'ميعاد الإشعار',
+      'reminderDaily': 'يوميًا في الميعاد ده',
+      'reminderEvery2Days': 'كل يومين',
+      'reminderWeekly': 'أسبوعيًا',
+      'reminderCustomMinutes': 'كل عدة دقائق',
+      'reminderSave': 'تفعيل التذكير',
+      'reminderDisable': 'إيقاف التذكير',
+      'reminderSendNow': 'ابعت إشعار دلوقتي',
+      'reminderSavedToast': 'تم ضبط تذكير الكورس بنجاح!',
+      'reminderDisabledToast': 'تم إيقاف تذكير الكورس.',
+      'reminderSentNowToast': 'تم إرسال إشعار المذاكرة!',
+      'reminderPermissionDenied': 'اسمح بالإشعارات لتفعيل تذكير الكورس.',
+      'reminderActive': 'تذكير',
+      'builtInCore': 'أساسي',
       'cancel': 'إلغاء',
       'save': 'إضافة الكورس',
       'error': 'تعذّر إكمال الطلب. تحقق من اتصال الإنترنت والرابط.',
@@ -179,6 +217,25 @@ class CourseStrings {
       'smartSplitHint': 'Group lessons into progressive levels automatically',
       'courseNameOptional': 'Course name (optional — auto-detected)',
       'previewStages': 'Suggested structure:',
+      'deleteCourse': 'Delete course',
+      'deleteCourseConfirm': 'Delete this custom course? Your progress for it will be removed.',
+      'courseDeleted': 'Course deleted.',
+      'reminderSetTitle': 'Course Study Reminder',
+      'reminderSetSubtitle': 'Choose your preferred time and we will remind you to study this course.',
+      'reminderPickTime': 'Notification time',
+      'reminderDaily': 'Daily at this time',
+      'reminderEvery2Days': 'Every 2 days',
+      'reminderWeekly': 'Weekly',
+      'reminderCustomMinutes': 'Every X minutes',
+      'reminderSave': 'Save reminder',
+      'reminderDisable': 'Turn off reminder',
+      'reminderSendNow': 'Send notification now',
+      'reminderSavedToast': 'Course reminder scheduled!',
+      'reminderDisabledToast': 'Course reminder turned off.',
+      'reminderSentNowToast': 'Study reminder sent!',
+      'reminderPermissionDenied': 'Allow notifications to enable course reminders.',
+      'reminderActive': 'Reminder',
+      'builtInCore': 'Core',
       'cancel': 'Cancel',
       'save': 'Add course',
       'error': 'Could not complete the request. Check the URL and connection.',
@@ -247,6 +304,25 @@ class CourseStrings {
       'smartSplitHint': 'Lektionen automatisch in Etappen gliedern',
       'courseNameOptional': 'Kursname (optional – automatisch erkannt)',
       'previewStages': 'Vorgeschlagene Struktur:',
+      'deleteCourse': 'Kurs löschen',
+      'deleteCourseConfirm': 'Diesen eigenen Kurs löschen? Dein Fortschritt wird entfernt.',
+      'courseDeleted': 'Kurs gelöscht.',
+      'reminderSetTitle': 'Kurs-Lernerinnerung',
+      'reminderSetSubtitle': 'Wähle deine Wunschzeit für regelmäßige Erinnerungen.',
+      'reminderPickTime': 'Benachrichtigungszeit',
+      'reminderDaily': 'Täglich um diese Zeit',
+      'reminderEvery2Days': 'Alle 2 Tage',
+      'reminderWeekly': 'Wöchentlich',
+      'reminderCustomMinutes': 'Alle X Minuten',
+      'reminderSave': 'Erinnerung speichern',
+      'reminderDisable': 'Erinnerung aus',
+      'reminderSendNow': 'Jetzt erinnern',
+      'reminderSavedToast': 'Kurserinnerung geplant!',
+      'reminderDisabledToast': 'Kurserinnerung deaktiviert.',
+      'reminderSentNowToast': 'Lernerinnerung gesendet!',
+      'reminderPermissionDenied': 'Erlaube Benachrichtigungen für Kurserinnerungen.',
+      'reminderActive': 'Erinnerung',
+      'builtInCore': 'Basis',
       'cancel': 'Abbrechen',
       'save': 'Kurs hinzufügen',
       'error': 'Anfrage fehlgeschlagen. Prüfe URL und Internetverbindung.',

@@ -4,6 +4,7 @@ import 'package:solar_icons/solar_icons.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
 import '../../../core/widgets/app_snackbar.dart';
 import '../data/models/course_lesson.dart';
 import 'course_strings.dart';
@@ -158,13 +159,9 @@ class _CourseQuizDialogState extends State<CourseQuizDialog> {
                   foregroundColor: Colors.white,
                 ),
                 child: _submitting
-                    ? SizedBox(
-                        width: 18.r,
-                        height: 18.r,
-                        child: const CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                    ? SkeletonLabel(
+                        text: strings.quizSubmit,
+                        color: Colors.white38,
                       )
                     : Text(
                         _questionIndex == _questions.length - 1

@@ -83,7 +83,7 @@ class VocabCubit extends Cubit<VocabState> {
     );
     final entries = [entry, ...state.entries];
     try {
-      await _repo.save(entries);
+      await _repo.upsertEntry(entry, entries);
     } catch (error) {
       emit(state.copyWith(error: error.toString()));
       return false;
@@ -119,7 +119,7 @@ class VocabCubit extends Cubit<VocabState> {
         if (item.id == entry.id) updated else item,
     ];
     try {
-      await _repo.save(entries);
+      await _repo.upsertEntry(updated, entries);
       emit(
         state.copyWith(
           entries: entries,
@@ -149,7 +149,7 @@ class VocabCubit extends Cubit<VocabState> {
       for (final item in state.entries)
         if (item.id == entry.id) updated else item,
     ];
-    await _repo.save(entries);
+    await _repo.upsertEntry(updated, entries);
     emit(state.copyWith(entries: entries, clearError: true));
     return updated;
   }
@@ -179,7 +179,7 @@ class VocabCubit extends Cubit<VocabState> {
   Future<void> remove(VocabEntry entry) async {
     final entries = state.entries.where((item) => item.id != entry.id).toList();
     await _reminders.cancel(entry.id);
-    await _repo.save(entries);
+    await _repo.deleteEntry(entry.id, entries);
     emit(state.copyWith(entries: entries, clearError: true));
   }
 
@@ -199,7 +199,7 @@ class VocabCubit extends Cubit<VocabState> {
         for (final item in state.entries)
           if (item.id == entry.id) updated else item,
       ];
-      await _repo.save(entries);
+      await _repo.upsertEntry(updated, entries);
       emit(
         state.copyWith(
           entries: entries,

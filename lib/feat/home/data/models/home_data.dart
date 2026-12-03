@@ -16,6 +16,8 @@ class HomeData {
     this.minutesByDay = const {},
     this.lecturesByDay = const {},
     this.streak = 0,
+    this.bestStreak = 0,
+    this.streakShields = 0,
     this.lastActive = '',
     this.knownWords = const [],
     this.wordCursor = 0,
@@ -32,6 +34,8 @@ class HomeData {
   final Map<String, int> minutesByDay;
   final Map<String, int> lecturesByDay;
   final int streak;
+  final int bestStreak;
+  final int streakShields;
   final String lastActive;
   final List<String> knownWords;
   final int wordCursor;
@@ -51,6 +55,8 @@ class HomeData {
     Map<String, int>? minutesByDay,
     Map<String, int>? lecturesByDay,
     int? streak,
+    int? bestStreak,
+    int? streakShields,
     String? lastActive,
     List<String>? knownWords,
     int? wordCursor,
@@ -67,6 +73,8 @@ class HomeData {
       minutesByDay: minutesByDay ?? this.minutesByDay,
       lecturesByDay: lecturesByDay ?? this.lecturesByDay,
       streak: streak ?? this.streak,
+      bestStreak: bestStreak ?? this.bestStreak,
+      streakShields: streakShields ?? this.streakShields,
       lastActive: lastActive ?? this.lastActive,
       knownWords: knownWords ?? this.knownWords,
       wordCursor: wordCursor ?? this.wordCursor,
@@ -125,6 +133,8 @@ class HomeData {
     'minutesByDay': minutesByDay,
     'lecturesByDay': lecturesByDay,
     'streak': streak,
+    'bestStreak': bestStreak,
+    'streakShields': streakShields,
     'lastActive': lastActive,
     'knownWords': knownWords,
     'wordCursor': wordCursor,
@@ -151,6 +161,8 @@ class HomeData {
       minutesByDay: ints(json['minutesByDay']),
       lecturesByDay: ints(json['lecturesByDay']),
       streak: (json['streak'] as num?)?.toInt() ?? 0,
+      bestStreak: (json['bestStreak'] as num?)?.toInt() ?? 0,
+      streakShields: (json['streakShields'] as num?)?.toInt() ?? 0,
       lastActive: json['lastActive'] as String? ?? '',
       knownWords: List<String>.from(json['knownWords'] as List? ?? []),
       wordCursor: (json['wordCursor'] as num?)?.toInt() ?? 0,

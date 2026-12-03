@@ -157,6 +157,23 @@ extension HomeStrings on AppStrings {
       _h('quizProgress').replaceAll('{i}', n(i)).replaceAll('{t}', n(total));
   String quizResult(int score, int total) =>
       _h('quizResult').replaceAll('{s}', n(score)).replaceAll('{t}', n(total));
+
+  String get streakQuestTitle => _h('streakQuestTitle');
+  String get streakQuestSub => _h('streakQuestSub');
+  String get streakBest => _h('streakBest');
+  String get streakShields => _h('streakShields');
+  String get streakWeekMap => _h('streakWeekMap');
+  String get streakMilestones => _h('streakMilestones');
+  String get streakKeepGoing => _h('streakKeepGoing');
+  String get streakUnlocked => _h('streakUnlocked');
+  String streakDaysTarget(int days) =>
+      _h('streakDaysTarget').replaceAll('{d}', n(days));
+  String get streakRankStarter => _h('streakRankStarter');
+  String get streakRankWeek => _h('streakRankWeek');
+  String get streakRankTwoWeeks => _h('streakRankTwoWeeks');
+  String get streakRankMonth => _h('streakRankMonth');
+  String get streakRankMaster => _h('streakRankMaster');
+  String get streakRankEagle => _h('streakRankEagle');
 }
 
 const Map<String, Map<String, String>> _homeValues = {
@@ -264,6 +281,21 @@ const Map<String, Map<String, String>> _homeValues = {
     'allLetters': 'كل الحروف',
     'letterTitle': 'حرف {l}',
     'letterSub': 'صوت الحروف مع أمثلة بسيطة',
+    'streakQuestTitle': 'تحدي الاستريك المستمر',
+    'streakQuestSub': 'كل يوم تذاكر فيه بيولّع شعلة جديدة ويكسبك دروع حماية!',
+    'streakBest': 'أطول استريك',
+    'streakShields': 'دروع الحماية',
+    'streakWeekMap': 'شعلات الأسبوع ده',
+    'streakMilestones': 'خريطة الإنجازات والألقاب',
+    'streakKeepGoing': 'كمّل مذاكرة دلوقتي',
+    'streakUnlocked': 'مفتوح',
+    'streakDaysTarget': '{d} أيام متتالية',
+    'streakRankStarter': 'شعلة البداية',
+    'streakRankWeek': 'محارب الأسبوع (+درع)',
+    'streakRankTwoWeeks': 'نجم أسبوعين',
+    'streakRankMonth': 'أسطورة الشهر (+درع)',
+    'streakRankMaster': 'ماستر الألماني',
+    'streakRankEagle': 'النسر الألماني',
   },
   'en': {
     'defaultName': 'friend',
@@ -369,6 +401,21 @@ const Map<String, Map<String, String>> _homeValues = {
     'allLetters': 'All letters',
     'letterTitle': 'Letter {l}',
     'letterSub': 'Letter sounds with simple examples',
+    'streakQuestTitle': 'Streak Quest',
+    'streakQuestSub': 'Study daily to ignite flames, earn shields, and climb ranks!',
+    'streakBest': 'Best streak',
+    'streakShields': 'Streak shields',
+    'streakWeekMap': "This week's flames",
+    'streakMilestones': 'Consistency Milestones',
+    'streakKeepGoing': 'Keep studying now',
+    'streakUnlocked': 'Unlocked',
+    'streakDaysTarget': '{d} days in a row',
+    'streakRankStarter': 'First Spark',
+    'streakRankWeek': 'Week Warrior (+Shield)',
+    'streakRankTwoWeeks': 'Fortnight Star',
+    'streakRankMonth': 'Month Legend (+Shield)',
+    'streakRankMaster': 'German Master',
+    'streakRankEagle': 'German Eagle',
   },
   'de': {
     'defaultName': 'Freund',
@@ -474,5 +521,20 @@ const Map<String, Map<String, String>> _homeValues = {
     'allLetters': 'Alle Buchstaben',
     'letterTitle': 'Buchstabe {l}',
     'letterSub': 'Laute mit einfachen Beispielen',
+    'streakQuestTitle': 'Serien-Quest',
+    'streakQuestSub': 'Lerne täglich für Flammen, Schutzschilde und neue Ränge!',
+    'streakBest': 'Beste Serie',
+    'streakShields': 'Schutzschilde',
+    'streakWeekMap': 'Flammen dieser Woche',
+    'streakMilestones': 'Meilensteine',
+    'streakKeepGoing': 'Jetzt weiterlernen',
+    'streakUnlocked': 'Freigeschaltet',
+    'streakDaysTarget': '{d} Tage am Stück',
+    'streakRankStarter': 'Erster Funke',
+    'streakRankWeek': 'Wochenkrieger (+Schild)',
+    'streakRankTwoWeeks': '14-Tage-Stern',
+    'streakRankMonth': 'Monatslegende (+Schild)',
+    'streakRankMaster': 'Deutsch-Meister',
+    'streakRankEagle': 'Bundesadler',
   },
 };

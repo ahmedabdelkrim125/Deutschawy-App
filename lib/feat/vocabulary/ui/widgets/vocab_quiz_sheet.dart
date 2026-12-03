@@ -10,6 +10,7 @@ import '../../../../core/const/app_text_styles.dart';
 import '../../../../core/localization/app_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_skeleton.dart';
 import '../../../../core/widgets/app_snackbar.dart';
 import '../../../../core/widgets/drawn_check.dart';
 import '../../data/anki_scheduler.dart';
@@ -465,13 +466,10 @@ class _VocabQuizSheetState extends State<VocabQuizSheet> {
                           ),
                         ),
                         icon: _loadingAudio
-                            ? SizedBox(
-                                width: 16.r,
-                                height: 16.r,
-                                child: const CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
+                            ? const SkeletonPill(
+                                width: 16,
+                                height: 12,
+                                color: Colors.white38,
                               )
                             : Icon(
                                 _playing

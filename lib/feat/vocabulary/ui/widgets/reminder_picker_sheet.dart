@@ -8,6 +8,7 @@ import '../../../../core/localization/app_strings.dart';
 import '../../../../core/localization/main_strings.dart';
 import '../../../../core/theme/app_palette.dart';
 import '../../../../core/utils/responsive_extension.dart';
+import '../../../../core/widgets/app_skeleton.dart';
 import '../../data/models/vocab_entry.dart';
 import '../../logic/vocab_cubit.dart';
 import '../vocabulary_strings.dart';
@@ -448,13 +449,9 @@ class _ReminderEditSheetState extends State<ReminderEditSheet> {
                   ),
                 ),
                 child: _saving
-                    ? SizedBox(
-                        width: 20.r,
-                        height: 20.r,
-                        child: const CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
+                    ? SkeletonLabel(
+                        text: tr('save'),
+                        color: Colors.white38,
                       )
                     : Text(tr('save')),
               ),

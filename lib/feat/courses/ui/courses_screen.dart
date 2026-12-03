@@ -3,31 +3,64 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../core/const/app_colors.dart';
 import '../../../core/const/app_text_styles.dart';
 import '../../../core/theme/app_palette.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_skeleton.dart';
+import '../../../core/widgets/app_snackbar.dart';
 import '../data/course_continue.dart';
 import '../data/models/course_track.dart';
+import '../data/repo/course_reminder_service.dart';
 import '../logic/courses_cubit.dart';
 import '../logic/courses_state.dart';
+import 'course_details_screen.dart';
 import 'course_navigation.dart';
 import 'course_strings.dart';
 import 'widgets/add_course_sheet.dart';
+import 'widgets/course_reminder_sheet.dart';
 import 'widgets/coverage_bar.dart';
 import 'widgets/course_motion.dart';
 import 'widgets/watch_ring.dart';
 
-class CoursesScreen extends StatelessWidget {
+class CoursesScreen extends StatefulWidget {
   const CoursesScreen({super.key});
 
   @override
+  State<CoursesScreen> createState() => _CoursesScreenState();
+}
+
+class _CoursesScreenState extends State<CoursesScreen> {
+  Map<String, CourseReminderConfig> _reminders = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _loadReminders();
+  }
+
+  Future<void> _loadReminders() async {
+    final all = await CourseReminderService.instance.loadAll();
+    if (mounted) setState(() => _reminders = all);
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const _CoursesView();
+    return _CoursesView(
+      reminders: _reminders,
+      onRemindersChanged: _loadReminders,
+    );
   }
 }
 
 class _CoursesView extends StatelessWidget {
-  const _CoursesView();
+  const _CoursesView({
+    required this.reminders,
+    required this.onRemindersChanged,
+  });
+
+  final Map<String, CourseReminderConfig> reminders;
+  final VoidCallback onRemindersChanged;
 
   Future<void> _addCourse(BuildContext context) async {
     final cubit = context.read<CoursesCubit>();
@@ -44,9 +77,64 @@ class _CoursesView extends StatelessWidget {
     );
   }
 
+  Future<void> _openReminder(BuildContext context, CourseTrack course) async {
+    final updated = await showCourseReminderSheet(
+      context,
+      course: course,
+      existing: reminders[course.id],
+    );
+    if (updated != null) {
+      onRemindersChanged();
+    }
+  }
+
+  Future<void> _confirmDelete(BuildContext context, CourseTrack course) async {
+    if (course.isBuiltIn) return;
+    final palette = context.colors;
+    final strings = CourseStrings.of(context);
+    final cubit = context.read<CoursesCubit>();
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: palette.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(22.r),
+        ),
+        title: Text(
+          strings.deleteCourse,
+          style: AppTextStyles.cardTitle(dialogContext),
+        ),
+        content: Text(
+          strings.deleteCourseConfirm,
+          style: AppTextStyles.caption(dialogContext),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(strings.cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.red),
+            child: Text(strings.deleteCourse),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final deleted = await cubit.deleteCourse(course.id);
+    if (deleted && context.mounted) {
+      onRemindersChanged();
+      AppSnackBar.show(context, strings.courseDeleted);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = context.colors;
+    final strings = CourseStrings.of(context);
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -71,18 +159,22 @@ class _CoursesView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (state.loading)
+                  if (state.loading && state.courses.isNotEmpty)
                     SliverPadding(
                       padding: EdgeInsets.fromLTRB(20.w, 14.h, 20.w, 0),
                       sliver: SliverToBoxAdapter(
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(99.r),
-                          child: LinearProgressIndicator(
-                            color: palette.accent,
-                            backgroundColor: palette.accent.withValues(
-                              alpha: .12,
+                        child: AppSkeleton(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14.w,
+                              vertical: 12.h,
                             ),
-                            minHeight: 3,
+                            decoration: BoxDecoration(
+                              color: palette.card,
+                              borderRadius: BorderRadius.circular(18.r),
+                              border: Border.all(color: palette.border),
+                            ),
+                            child: Text(strings.loading),
                           ),
                         ),
                       ),
@@ -148,7 +240,24 @@ class _CoursesView extends StatelessWidget {
                             child: RepaintBoundary(
                               child: _CourseCard(
                                 course: course,
-                                onTap: () => openCourse(context, course.id),
+                                reminder: reminders[course.id],
+                                onTap: () async {
+                                  await Navigator.of(context).push(
+                                    courseRoute<void>(
+                                      BlocProvider.value(
+                                        value: context.read<CoursesCubit>(),
+                                        child: CourseDetailsScreen(
+                                          courseId: course.id,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                  onRemindersChanged();
+                                },
+                                onReminder: () => _openReminder(context, course),
+                                onDelete: course.isBuiltIn
+                                    ? null
+                                    : () => _confirmDelete(context, course),
                               ),
                             ),
                           );
@@ -544,10 +653,19 @@ class _AddCourseButton extends StatelessWidget {
 }
 
 class _CourseCard extends StatelessWidget {
-  const _CourseCard({required this.course, required this.onTap});
+  const _CourseCard({
+    required this.course,
+    required this.onTap,
+    required this.onReminder,
+    this.reminder,
+    this.onDelete,
+  });
 
   final CourseTrack course;
+  final CourseReminderConfig? reminder;
   final VoidCallback onTap;
+  final VoidCallback onReminder;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -562,6 +680,12 @@ class _CourseCard extends StatelessWidget {
         ? strings.loading
         : '${hours.toStringAsFixed(hours < 10 ? 1 : 0)} ${strings.hours}';
     final percent = (course.progress * 100).round();
+    final reminderActive = reminder?.enabled == true;
+    final reminderTime = reminderActive
+        ? MaterialLocalizations.of(context).formatTimeOfDay(
+            TimeOfDay(hour: reminder!.hour, minute: reminder!.minute),
+          )
+        : null;
 
     return Pressable(
       onTap: onTap,
@@ -624,13 +748,29 @@ class _CourseCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(
-                  strings.code == 'ar'
-                      ? SolarIconsOutline.altArrowLeft
-                      : SolarIconsOutline.altArrowRight,
-                  color: palette.hint,
-                  size: 22.r,
+                IconButton(
+                  onPressed: onReminder,
+                  tooltip: strings.reminderSetTitle,
+                  visualDensity: VisualDensity.compact,
+                  icon: Icon(
+                    reminderActive
+                        ? SolarIconsBold.bellBing
+                        : SolarIconsOutline.bell,
+                    color: reminderActive ? palette.accent : palette.textSecondary,
+                    size: 20.r,
+                  ),
                 ),
+                if (onDelete != null)
+                  IconButton(
+                    onPressed: onDelete,
+                    tooltip: strings.deleteCourse,
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      SolarIconsOutline.trashBinTrash,
+                      color: palette.error,
+                      size: 20.r,
+                    ),
+                  ),
               ],
             ),
             SizedBox(height: 14.h),
@@ -651,6 +791,11 @@ class _CourseCard extends StatelessWidget {
                   icon: SolarIconsOutline.squareAcademicCap,
                   label: hoursText,
                 ),
+                if (reminderActive && reminderTime != null)
+                  _InfoChip(
+                    icon: SolarIconsBold.bell,
+                    label: '${strings.reminderActive} · $reminderTime',
+                  ),
               ],
             ),
           ],
@@ -756,7 +901,7 @@ class _CourseSkeletonCard extends StatelessWidget {
           Spacer(),
           Text('5 levels   ·   120 lessons'),
           SizedBox(height: 12),
-          LinearProgressIndicator(value: .4),
+          Bone.text(width: 220),
         ],
       ),
     );
